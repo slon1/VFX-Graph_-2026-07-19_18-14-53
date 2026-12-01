@@ -2526,7 +2526,7 @@ public static class M3DDemoTools
         AssetDatabase.SaveAssetIfDirty(asset);
     }
 
-    private static void CreateBoidsHashP400cScene(string scenePath, string assetPath)
+    private static void CreateBoidsHashP400cScene(string scenePath, string assetPath, string hostName = "M3D Boids Hash P400c")
     {
         var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
         Camera camera = Camera.main;
@@ -2539,7 +2539,7 @@ public static class M3DDemoTools
         camera.gameObject.AddComponent<FPSDisplay>();
 
         EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(assetPath);
-        GameObject host = new GameObject("M3D Boids Hash P400c");
+        GameObject host = new GameObject(hostName);
         SimulationWorld world = host.AddComponent<SimulationWorld>();
         SerializedObject worldSo = new SerializedObject(world);
         worldSo.FindProperty("effect").objectReferenceValue = asset;
@@ -3178,6 +3178,192 @@ public static class M3DDemoTools
         else
         {
             ConfigureTwoTeamsFieldSource(asset);
+        }
+
+        AssetDatabase.CreateAsset(asset, path);
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+    }
+
+    [MenuItem("Tools/M3D/Create Boids Hash G3 Effects")]
+    public static void CreateBoidsHashG3Effects()
+    {
+        if (!AssetDatabase.IsValidFolder(EffectsFolder))
+        {
+            AssetDatabase.CreateFolder("Assets", "Effects");
+        }
+
+        CreateG3Field("Hash", hashRefresh: 3, diagnosticUnused: true, conditionalWrap: false, collectSorted: false, scatterSorted: false);
+        CreateG3Field("HashCW", hashRefresh: 3, diagnosticUnused: true, conditionalWrap: true, collectSorted: false, scatterSorted: false);
+        CreateG3Field("SortC", hashRefresh: 3, diagnosticUnused: false, conditionalWrap: false, collectSorted: true, scatterSorted: false);
+        CreateG3Field("SortCP", hashRefresh: 3, diagnosticUnused: false, conditionalWrap: false, collectSorted: true, scatterSorted: true);
+        CreateG3Field("SortCP_H6", hashRefresh: 6, diagnosticUnused: false, conditionalWrap: false, collectSorted: true, scatterSorted: true);
+        CreateG3Field("SortCP_H12", hashRefresh: 12, diagnosticUnused: false, conditionalWrap: false, collectSorted: true, scatterSorted: true);
+        CreateG3Field("SortCP_CW", hashRefresh: 3, diagnosticUnused: false, conditionalWrap: true, collectSorted: true, scatterSorted: true);
+        CreateG3Base();
+        CreateG3Scaled(0.875f, "306k");
+        CreateG3Scaled(1.125f, "506k");
+
+        EnableInBuild(
+            "Assets/Scenes/Boids_Hash_P400c_Field_Press_K3_U2R2_Hash.unity",
+            "Assets/Scenes/Boids_Hash_P400c_Field_Press_K3_U2R2_HashCW.unity",
+            "Assets/Scenes/Boids_Hash_P400c_Field_Press_K3_U2R2_SortC.unity",
+            "Assets/Scenes/Boids_Hash_P400c_Field_Press_K3_U2R2_SortCP.unity",
+            "Assets/Scenes/Boids_Hash_P400c_Field_Press_K3_U2R2_SortCP_H6.unity",
+            "Assets/Scenes/Boids_Hash_P400c_Field_Press_K3_U2R2_SortCP_H12.unity",
+            "Assets/Scenes/Boids_Hash_P400c_Field_Press_K3_U2R2_SortCP_CW.unity",
+            "Assets/Scenes/Boids_Hash_P400c_BaseCW.unity",
+            "Assets/Scenes/Boids_Hash_P306k_Press_K3_U2R2_SortCP.unity",
+            "Assets/Scenes/Boids_Hash_P506k_Press_K3_U2R2_SortCP.unity");
+        AssetDatabase.SaveAssets();
+        Debug.Log("M3D: created G3 assets and scenes.");
+    }
+
+    private static void CreateG3Field(
+        string suffix,
+        int hashRefresh,
+        bool diagnosticUnused,
+        bool conditionalWrap,
+        bool collectSorted,
+        bool scatterSorted)
+    {
+        string asset = EffectsFolder + "/Boids_hash_P400c_field_press_K3_U2R2_" + suffix + ".asset";
+        string scene = "Assets/Scenes/Boids_Hash_P400c_Field_Press_K3_U2R2_" + suffix + ".unity";
+        CreateG3PressAsset(
+            asset, P400cExtents, hashRefresh, diagnosticUnused, conditionalWrap, collectSorted, scatterSorted,
+            perTeam: 0, spawnRadius: 0f, centerX: 0f);
+        CreateScaledScene(scene, asset, P400cCameraSize, "M3D Boids Hash P400c Press K3 U2R2 " + suffix);
+    }
+
+    private static void CreateG3Scaled(float scale, string label)
+    {
+        float world = 224f * scale;
+        float extent = world * 0.5f;
+        int perTeam = Mathf.RoundToInt(200000f * scale * scale);
+        Vector3 extents = new Vector3(extent, 0f, extent);
+        string asset = EffectsFolder + "/Boids_hash_P" + label + "_press_K3_U2R2_SortCP.asset";
+        string scene = "Assets/Scenes/Boids_Hash_P" + label + "_Press_K3_U2R2_SortCP.unity";
+        CreateG3PressAsset(
+            asset, extents, hashRefresh: 3, diagnosticUnused: false, conditionalWrap: false,
+            collectSorted: true, scatterSorted: true, perTeam, 45f * scale, 55f * scale);
+        CreateScaledScene(scene, asset, 112f * scale, "M3D Boids Hash P" + label + " Press K3 U2R2 SortCP");
+    }
+
+    private static void CreateG3Base()
+    {
+        const string path = EffectsFolder + "/Boids_hash_P400c_BaseCW.asset";
+        EffectAsset existing = AssetDatabase.LoadAssetAtPath<EffectAsset>(path);
+        if (existing != null)
+        {
+            AssetDatabase.DeleteAsset(path);
+        }
+
+        BuildSpatialHashPass hash = new BuildSpatialHashPass
+        {
+            MinCellSize = 3f,
+            UseConditionalWrap = true,
+        };
+        BoxBoundsPass box = new BoxBoundsPass();
+        EffectAsset asset = ScriptableObject.CreateInstance<EffectAsset>();
+        asset.EditorConfigure(
+            DataSourceKind.Swarm,
+            P400cSimulationSpeed,
+            new SimPass[]
+            {
+                hash,
+                new ClearVelocityPass(),
+                new BoidNeighborForcePass { MaxNeighbors = 48, CountCapHits = false },
+                new TeamHeadingSteerPass(),
+                new IntegratePass(),
+                box,
+                new HeadingToValuePass(),
+            });
+        ConfigureP400cSource(asset);
+        ApplyP400cWorld(hash, box);
+        AssetDatabase.CreateAsset(asset, path);
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+        CreateBoidsHashP400cScene("Assets/Scenes/Boids_Hash_P400c_BaseCW.unity", path, "M3D Boids Hash P400c BaseCW");
+    }
+
+    private static void CreateG3PressAsset(
+        string path,
+        Vector3 extents,
+        int hashRefresh,
+        bool diagnosticUnused,
+        bool conditionalWrap,
+        bool collectSorted,
+        bool scatterSorted,
+        int perTeam,
+        float spawnRadius,
+        float centerX)
+    {
+        EffectAsset existing = AssetDatabase.LoadAssetAtPath<EffectAsset>(path);
+        if (existing != null)
+        {
+            AssetDatabase.DeleteAsset(path);
+        }
+
+        var chain = new System.Collections.Generic.List<SimPass>
+        {
+            new BuildSpatialHashPass
+            {
+                Center = Vector3.zero,
+                Extents = extents,
+                MinCellSize = 1f,
+                Wrap = true,
+                RefreshInterval = hashRefresh,
+                DiagnosticUnused = diagnosticUnused,
+                UseConditionalWrap = conditionalWrap,
+            },
+            new FieldNeighborCollectPass
+            {
+                Mode = FieldCollectMode.Scatter,
+                Center = Vector3.zero,
+                Extents = extents,
+                TexelSize = 1f,
+                RefreshInterval = 3,
+                SortedOrder = collectSorted,
+            },
+            new FieldNeighborConvolvePass(),
+            new ClearVelocityPass(),
+            new FieldNeighborForcePass
+            {
+                Center = Vector3.zero,
+                Extents = extents,
+                TexelSize = 1f,
+                SortedOrder = false,
+            },
+            new FieldDensityPressurePass
+            {
+                Center = Vector3.zero,
+                Extents = extents,
+                PressureTexel = 0.25f,
+                Weight = 0.8f,
+                G0 = 25f,
+                Jitter = true,
+                JitterSeed = 1,
+                SortedOrder = false,
+                ScatterSorted = scatterSorted,
+                GridUpdateInterval = 2,
+                ForceInterleave = 2,
+            },
+            new TeamHeadingSteerPass(),
+            new IntegratePass(),
+            new BoxBoundsPass
+            {
+                Center = Vector3.zero,
+                Extents = extents,
+                Behaviour = BoundsBehaviour.Wrap,
+            },
+            new HeadingToValuePass(),
+        };
+        EffectAsset asset = ScriptableObject.CreateInstance<EffectAsset>();
+        asset.EditorConfigure(DataSourceKind.Swarm, P400cSimulationSpeed, chain.ToArray());
+        ConfigureP400cSource(asset);
+        if (perTeam > 0)
+        {
+            ApplyScaledSource(asset, perTeam, spawnRadius, centerX, P400cParticleSize);
         }
 
         AssetDatabase.CreateAsset(asset, path);
