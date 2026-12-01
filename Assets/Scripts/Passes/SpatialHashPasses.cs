@@ -26,6 +26,8 @@ public sealed class BuildSpatialHashPass : SimPass, IDisposable
     [SerializeField, Min(1e-3f)] private float minCellSize = 2f;
     [SerializeField] private bool wrap = true;
     [SerializeField, Min(1)] private int refreshInterval = 1;
+    [SerializeField] private bool useConditionalWrap;
+    [SerializeField] private bool diagnosticUnused;
 
     [NonSerialized] private SpatialHashSet hash;
     [NonSerialized] private int executeIndex;
@@ -60,6 +62,20 @@ public sealed class BuildSpatialHashPass : SimPass, IDisposable
     {
         get => wrap;
         set => wrap = value;
+    }
+
+    /// <summary>Replace the integer modulo in the hash wrap with one add or subtract. Off keeps the modulo.</summary>
+    public bool UseConditionalWrap
+    {
+        get => useConditionalWrap;
+        set => useConditionalWrap = value;
+    }
+
+    /// <summary>Build the hash even when no sorted consumer reads it. Field collect stays unsorted.</summary>
+    public bool DiagnosticUnused
+    {
+        get => diagnosticUnused;
+        set => diagnosticUnused = value;
     }
 
     /// <summary>Rebuild every Kth Execute. 1 is the historical every-frame build (ADR-061 §2.5).</summary>
@@ -128,6 +144,11 @@ public sealed class BuildSpatialHashPass : SimPass, IDisposable
     public override void Execute(SimContext context, float deltaTime)
     {
         LastExecuteDispatched = false;
+        if (hash != null)
+        {
+            hash.ConditionalWrap = useConditionalWrap;
+        }
+
         int interval = refreshInterval < 1 ? 1 : refreshInterval;
         bool due = interval <= 1 || (executeIndex % interval) == 0;
         executeIndex++;

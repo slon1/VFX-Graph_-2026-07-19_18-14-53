@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 
@@ -79,10 +80,57 @@ public class FieldNeighborValidatorTests
         EffectAsset effect = Effect(2, 3f);
         Assert.DoesNotThrow(() => SpatialHashValidator.Validate(withHash, effect));
 
-        ((BuildSpatialHashPass)withHash[0]).RefreshInterval = 3;
+        ((FieldNeighborCollectPass)withHash[1]).RefreshInterval = 3;
+        int[] stale = { 3, 6, 12 };
+        for (int i = 0; i < stale.Length; i++)
+        {
+            ((BuildSpatialHashPass)withHash[0]).RefreshInterval = stale[i];
+            Assert.DoesNotThrow(() => SpatialHashValidator.Validate(withHash, effect));
+        }
+
+        FieldDensityPressurePass pressure = new FieldDensityPressurePass
+        {
+            Center = Vector3.zero,
+            Extents = new Vector3(45f, 0f, 45f),
+            PressureTexel = 0.25f,
+            Weight = 0.8f,
+            G0 = 40f,
+            ScatterSorted = true,
+        };
+        var withPressure = new SimPass[withHash.Length + 4];
+        Array.Copy(withHash, withPressure, withHash.Length);
+        withPressure[withHash.Length] = new ClearVelocityPass();
+        withPressure[withHash.Length + 1] = pressure;
+        withPressure[withHash.Length + 2] = new TeamHeadingSteerPass();
+        withPressure[withHash.Length + 3] = new IntegratePass();
+        for (int i = 0; i < stale.Length; i++)
+        {
+            ((BuildSpatialHashPass)withPressure[0]).RefreshInterval = stale[i];
+            Assert.DoesNotThrow(() => SpatialHashValidator.Validate(withPressure, effect));
+        }
+
+        FieldInfo intervalField = typeof(BuildSpatialHashPass).GetField(
+            "refreshInterval", BindingFlags.Instance | BindingFlags.NonPublic);
+        intervalField.SetValue(withHash[0], 0);
         InvalidOperationException interval = Assert.Throws<InvalidOperationException>(
             () => SpatialHashValidator.Validate(withHash, effect));
         StringAssert.Contains("RefreshInterval", interval.Message);
+        UnityEngine.Object.DestroyImmediate(effect);
+    }
+
+    [Test]
+    public void DiagnosticUnused_AllowsScatterBesideAnUnusedHash()
+    {
+        SimPass[] passes =
+        {
+            Hash(),
+            Bounds(),
+            Collect(FieldCollectMode.Scatter),
+            new FieldNeighborConvolvePass(),
+        };
+        ((BuildSpatialHashPass)passes[0]).DiagnosticUnused = true;
+        EffectAsset effect = Effect(2, 3f);
+        Assert.DoesNotThrow(() => SpatialHashValidator.Validate(passes, effect));
         UnityEngine.Object.DestroyImmediate(effect);
     }
 

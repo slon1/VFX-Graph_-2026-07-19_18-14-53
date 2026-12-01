@@ -41,6 +41,53 @@ public class SpatialHashGpuTests
     }
 
     [Test]
+    public void ConditionalWrap_MatchesModuloOnFiveThousandAndWorld224()
+    {
+        Vector3 extents = new Vector3(112f, 0f, 112f);
+        SpatialHashLayout layout = SpatialHashSet.ComputeLayout(Vector3.zero, extents, 1f);
+        Assert.AreEqual(224, layout.Resolution.x);
+        Assert.AreEqual(224, layout.Resolution.y);
+        const int randomCount = 5000;
+        int res = layout.Resolution.x;
+        int boundCount = res * 2;
+        Vector3[] positions = new Vector3[randomCount + boundCount * 2];
+        Vector3[] random = RandomPositions(layout, randomCount, 19);
+        Array.Copy(random, positions, randomCount);
+        float cell = layout.CellSize.x;
+        float originX = layout.Origin.x;
+        float originZ = layout.Origin.y;
+        float midX = originX + (res * 0.5f) * cell;
+        float midZ = originZ + (res * 0.5f) * cell;
+        for (int i = 0; i < boundCount; i++)
+        {
+            int c = -res + i;
+            positions[randomCount + i] = new Vector3(originX + (c + 0.25f) * cell, 0f, midZ);
+            positions[randomCount + boundCount + i] = new Vector3(midX, 0f, originZ + (c + 0.25f) * cell);
+        }
+
+        HashBuffers modulo = Capture(extents, positions, false);
+        HashBuffers conditional = Capture(extents, positions, true);
+        Assert.AreEqual(modulo.Counts, conditional.Counts);
+        Assert.AreEqual(modulo.Starts, conditional.Starts);
+        Assert.AreEqual(modulo.ParticleCells, conditional.ParticleCells);
+        AssertSameCellContents(modulo, conditional);
+
+        for (int i = 0; i < boundCount; i++)
+        {
+            int c = -res + i;
+            int wrapped = c % res;
+            if (wrapped < 0)
+            {
+                wrapped += res;
+            }
+
+            int mid = res / 2;
+            Assert.AreEqual(mid * res + wrapped, (int)modulo.ParticleCells[randomCount + i]);
+            Assert.AreEqual(wrapped * res + mid, (int)modulo.ParticleCells[randomCount + boundCount + i]);
+        }
+    }
+
+    [Test]
     public void CellSets_MatchCpu_MultiBlock()
     {
         RunMatch(new Vector3(20f, 0f, 20f), 1f, true, 5000, 42);
@@ -248,13 +295,77 @@ public class SpatialHashGpuTests
         }
     }
 
+    private struct HashBuffers
+    {
+        public uint[] Counts;
+        public uint[] Starts;
+        public uint[] Indices;
+        public uint[] ParticleCells;
+        public int[] PositionBits;
+    }
+
+    private static void AssertSameCellContents(HashBuffers left, HashBuffers right)
+    {
+        for (int cell = 0; cell < left.Counts.Length; cell++)
+        {
+            string[] a = CellRecords(left, cell);
+            string[] b = CellRecords(right, cell);
+            Array.Sort(a, StringComparer.Ordinal);
+            Array.Sort(b, StringComparer.Ordinal);
+            Assert.AreEqual(a, b, "cell " + cell);
+        }
+    }
+
+    private static string[] CellRecords(HashBuffers hash, int cell)
+    {
+        int count = (int)hash.Counts[cell];
+        int start = (int)hash.Starts[cell];
+        var records = new string[count];
+        for (int k = 0; k < count; k++)
+        {
+            int slot = start + k;
+            records[k] = hash.Indices[slot] + ":" + hash.PositionBits[slot * 2] + ":" + hash.PositionBits[slot * 2 + 1];
+        }
+
+        return records;
+    }
+
+    private HashBuffers Capture(Vector3 extents, Vector3[] positions, bool conditionalWrap)
+    {
+        Run(extents, 1f, true, positions, null, null, conditionalWrap);
+        int cells = pass.Hash.Layout.CellCount;
+        int count = positions.Length;
+        var buffers = new HashBuffers
+        {
+            Counts = new uint[cells],
+            Starts = new uint[cells],
+            Indices = new uint[count],
+            ParticleCells = new uint[count],
+            PositionBits = new int[count * 2],
+        };
+        pass.Hash.CellCounts.GetData(buffers.Counts);
+        pass.Hash.CellStarts.GetData(buffers.Starts);
+        pass.Hash.SortedIndices.GetData(buffers.Indices);
+        pass.Hash.ParticleCells.GetData(buffers.ParticleCells);
+        Vector2[] sorted = new Vector2[count];
+        pass.Hash.SortedPositions.GetData(sorted);
+        for (int i = 0; i < count; i++)
+        {
+            buffers.PositionBits[i * 2] = BitConverter.SingleToInt32Bits(sorted[i].x);
+            buffers.PositionBits[i * 2 + 1] = BitConverter.SingleToInt32Bits(sorted[i].y);
+        }
+
+        return buffers;
+    }
+
     private void Run(
         Vector3 extents,
         float minCellSize,
         bool wrap,
         Vector3[] positions,
         Vector3[] headings,
-        uint[] teams)
+        uint[] teams,
+        bool conditionalWrap = false)
     {
         int count = positions.Length;
         particles.EnsureCapacity(count);
@@ -287,6 +398,7 @@ public class SpatialHashGpuTests
             Extents = extents,
             MinCellSize = minCellSize,
             Wrap = wrap,
+            UseConditionalWrap = conditionalWrap,
         };
 
         SimContext context = new SimContext(particles, fields, new[] { shader }, null);

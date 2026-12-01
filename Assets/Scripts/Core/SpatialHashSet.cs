@@ -36,11 +36,15 @@ public sealed class SpatialHashSet : IDisposable
     private static readonly int HashCellSizeId = Shader.PropertyToID("HashCellSize");
     private static readonly int HashResId = Shader.PropertyToID("HashRes");
     private static readonly int HashWrapId = Shader.PropertyToID("HashWrap");
+    private static readonly int HashConditionalWrapId = Shader.PropertyToID("HashConditionalWrap");
     private static readonly int HashCellCountId = Shader.PropertyToID("HashCellCount");
     private static readonly int HashBlockCountId = Shader.PropertyToID("HashBlockCount");
 
     public SpatialHashLayout Layout { get; }
     public bool Wrap { get; }
+
+    /// <summary>Set by the builder each Execute. PushParams uploads it as HashConditionalWrap.</summary>
+    public bool ConditionalWrap { get; set; }
     public int ParticleCount { get; }
 
     internal GraphicsBuffer CellCounts { get; private set; }
@@ -148,6 +152,7 @@ public sealed class SpatialHashSet : IDisposable
         cmd.SetComputeVectorParam(shader, HashCellSizeId, new Vector4(layout.CellSize.x, layout.CellSize.y, 0f, 0f));
         cmd.SetComputeIntParams(shader, HashResId, layout.Resolution.x, layout.Resolution.y, 0, 0);
         cmd.SetComputeIntParam(shader, HashWrapId, Wrap ? 1 : 0);
+        cmd.SetComputeIntParam(shader, HashConditionalWrapId, ConditionalWrap ? 1 : 0);
         cmd.SetComputeIntParam(shader, HashCellCountId, layout.CellCount);
         cmd.SetComputeIntParam(shader, HashBlockCountId, layout.BlockCount);
     }

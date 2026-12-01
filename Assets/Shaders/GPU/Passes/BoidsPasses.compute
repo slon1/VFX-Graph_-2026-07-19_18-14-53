@@ -89,7 +89,7 @@ void BoidNeighborForce(uint3 id : SV_DispatchThreadID)
         int2 nc = cell + int2(dx, dy);
         if (HashWrap != 0)
         {
-            nc = ((nc % HashRes) + HashRes) % HashRes;
+            nc = HashWrapCoord(nc);
         }
         else if (nc.x < 0 || nc.y < 0 || nc.x >= HashRes.x || nc.y >= HashRes.y)
         {

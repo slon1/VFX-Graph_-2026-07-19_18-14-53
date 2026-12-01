@@ -7,14 +7,40 @@ float2 HashSize;
 float2 HashCellSize;
 int2 HashRes;
 int HashWrap;
+int HashConditionalWrap;
 uint HashCellCount;
+
+// One add or subtract. Exact for a coordinate in [-res, 2*res).
+int HashWrapAxis(int c, int res)
+{
+    if (HashConditionalWrap != 0)
+    {
+        if (c < 0)
+        {
+            c += res;
+        }
+        else if (c >= res)
+        {
+            c -= res;
+        }
+
+        return c;
+    }
+
+    return ((c % res) + res) % res;
+}
+
+int2 HashWrapCoord(int2 c)
+{
+    return int2(HashWrapAxis(c.x, HashRes.x), HashWrapAxis(c.y, HashRes.y));
+}
 
 int2 HashCellCoord(float2 xz)
 {
     int2 c = (int2)floor((xz - HashOrigin) / HashCellSize);
     if (HashWrap != 0)
     {
-        c = ((c % HashRes) + HashRes) % HashRes;
+        c = HashWrapCoord(c);
     }
     else
     {

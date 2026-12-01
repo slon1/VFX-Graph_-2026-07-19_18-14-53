@@ -316,24 +316,23 @@ internal static class SpatialHashValidator
                     "SimulationWorld: Field Neighbor Collect SortedOrder requires Build Spatial Hash before the pass.");
             }
 
-            if (builder.RefreshInterval != collect.RefreshInterval)
-            {
-                throw new InvalidOperationException(
-                    "SimulationWorld: sorted-order hash RefreshInterval " + builder.RefreshInterval +
-                    " does not match the field RefreshInterval " + collect.RefreshInterval + ".");
-            }
-
+            RequireStaleHashInterval(builder);
             RequireSortedHash(passes, collectIndex, collect.Center, collect.Extents);
         }
         else if (builder != null)
         {
-            if (!HasSortedConsumer(passes))
+            bool sortedConsumer = HasSortedConsumer(passes);
+            if (!sortedConsumer && !builder.DiagnosticUnused)
             {
                 throw new InvalidOperationException(
                     "SimulationWorld: Field Neighbor Collect Scatter cannot sit with Build Spatial Hash.");
             }
 
-            if (builder.RefreshInterval != collect.RefreshInterval)
+            if (sortedConsumer)
+            {
+                RequireStaleHashInterval(builder);
+            }
+            else if (builder.RefreshInterval != collect.RefreshInterval)
             {
                 throw new InvalidOperationException(
                     "SimulationWorld: sorted-order hash RefreshInterval " + builder.RefreshInterval +
@@ -396,6 +395,16 @@ internal static class SpatialHashValidator
             throw new InvalidOperationException(
                 "SimulationWorld: field resolution " + layout.Resolution.x + "x" + layout.Resolution.y +
                 " is below 2*ceil(R/t)+2 = " + wrapSpan + ".");
+        }
+    }
+
+    private static void RequireStaleHashInterval(BuildSpatialHashPass builder)
+    {
+        if (builder.RefreshInterval < 1)
+        {
+            throw new InvalidOperationException(
+                "SimulationWorld: sorted-order hash RefreshInterval " + builder.RefreshInterval +
+                " must be at least 1.");
         }
     }
 
