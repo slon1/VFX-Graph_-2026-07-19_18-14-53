@@ -1,0 +1,67 @@
+{
+    "series":  "ABABAB",
+    "stopped":  false,
+    "reason":  "",
+    "cam":  "",
+    "cap":  "",
+    "hashrep":  "",
+    "forcerep":  "",
+    "maxn":  "48",
+    "resultDir":  "J:\\work\\VFX Graph_\\DOC\\MEASURE\\6481736-08d4bfc4\\20261208-1045",
+    "points":  [
+                   {
+                       "n":  1,
+                       "mode":  "A",
+                       "walk":  "",
+                       "tag":  "g4-m1-p451-A1",
+                       "status":  "ok",
+                       "file":  "01-A-720.txt",
+                       "reason":  ""
+                   },
+                   {
+                       "n":  2,
+                       "mode":  "B",
+                       "walk":  "",
+                       "tag":  "g4-m1-p451-B1",
+                       "status":  "ok",
+                       "file":  "02-B-720.txt",
+                       "reason":  ""
+                   },
+                   {
+                       "n":  3,
+                       "mode":  "A",
+                       "walk":  "",
+                       "tag":  "g4-m1-p451-A2",
+                       "status":  "ok",
+                       "file":  "03-A-720.txt",
+                       "reason":  ""
+                   },
+                   {
+                       "n":  4,
+                       "mode":  "B",
+                       "walk":  "",
+                       "tag":  "g4-m1-p451-B2",
+                       "status":  "ok",
+                       "file":  "04-B-720.txt",
+                       "reason":  ""
+                   },
+                   {
+                       "n":  5,
+                       "mode":  "A",
+                       "walk":  "",
+                       "tag":  "g4-m1-p451-A3",
+                       "status":  "ok",
+                       "file":  "05-A-720.txt",
+                       "reason":  ""
+                   },
+                   {
+                       "n":  6,
+                       "mode":  "B",
+                       "walk":  "",
+                       "tag":  "g4-m1-p451-B3",
+                       "status":  "ok",
+                       "file":  "06-B-720.txt",
+                       "reason":  ""
+                   }
+               ]
+}
