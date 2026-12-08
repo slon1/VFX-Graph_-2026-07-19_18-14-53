@@ -220,6 +220,54 @@ public class SpatialHashGpuTests
     }
 
     [Test]
+    public void Initialize_ResetsIntervalSoFirstExecuteBuilds()
+    {
+        pass = new BuildSpatialHashPass
+        {
+            Extents = new Vector3(4f, 0f, 4f),
+            MinCellSize = 2f,
+            Wrap = true,
+            RefreshInterval = 12,
+        };
+        const int count = 4;
+        particles.EnsureCapacity(count);
+        particles.RegisterAttribute(BuiltinAttributes.Position);
+        particles.RegisterAttribute(BuiltinAttributes.Heading);
+        particles.RegisterAttribute(BuiltinAttributes.TeamId);
+        var positions = new Vector3[count];
+        var headings = new Vector3[count];
+        var teamIds = new uint[count];
+        for (int i = 0; i < count; i++)
+        {
+            positions[i] = new Vector3(i, 0f, 0f);
+            headings[i] = Vector3.right;
+        }
+
+        particles.Get(BuiltinAttributes.Position).SetData(positions);
+        particles.Get(BuiltinAttributes.Heading).SetData(headings);
+        particles.Get(BuiltinAttributes.TeamId).SetData(teamIds);
+
+        SimContext first = new SimContext(particles, fields, new[] { shader }, null);
+        first.Cmd = cmd;
+        pass.Initialize(first);
+        for (int i = 0; i < 5; i++)
+        {
+            pass.Execute(first, 0f);
+        }
+
+        Graphics.ExecuteCommandBuffer(cmd);
+        cmd.Clear();
+        Assert.IsFalse(pass.LastExecuteDispatched);
+
+        SimContext second = new SimContext(particles, fields, new[] { shader }, null);
+        second.Cmd = cmd;
+        pass.Initialize(second);
+        pass.Execute(second, 0f);
+        Graphics.ExecuteCommandBuffer(cmd);
+        Assert.IsTrue(pass.LastExecuteDispatched);
+    }
+
+    [Test]
     public void ZeroParticles_ExecuteIsNoOp()
     {
         pass = new BuildSpatialHashPass

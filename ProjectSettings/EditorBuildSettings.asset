@@ -209,5 +209,20 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Boids_Hash_P506k_Press_K3_U2R2_SortCP.unity
     guid: baf8efc100e2bf941a2bc34d29ef24d1
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_P400c_Field_Press_Final.unity
+    guid: 20e1b0bcc37940448a7ecf7c537ca8d1
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_2Teams_Field_P_Final.unity
+    guid: 038cec3f68a62894894497f091f370cb
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_P451k_Press_Final.unity
+    guid: 864aa20b95573154d99b5248e62e08ad
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_P506k_Press_Final.unity
+    guid: 19f3b7ccee9a2db4d987dd68f4d3132c
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_P522k_Press_Final.unity
+    guid: d4ed3a11e0584bf44b997ccbdebe2433
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

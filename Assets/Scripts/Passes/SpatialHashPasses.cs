@@ -103,6 +103,7 @@ public sealed class BuildSpatialHashPass : SimPass, IDisposable
                 "SimulationWorld: only one enabled 'Build Spatial Hash' pass per effect.");
         }
 
+        executeIndex = 0;
         clearKernel = context.FindKernel("HashClear");
         countKernel = context.FindKernel("HashCount");
         scanBlocksKernel = context.FindKernel("HashScanBlocks");

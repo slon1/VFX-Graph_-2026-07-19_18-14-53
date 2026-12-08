@@ -3371,6 +3371,201 @@ public static class M3DDemoTools
         AssetDatabase.SaveAssetIfDirty(asset);
     }
 
+    [MenuItem("Tools/M3D/Create Boids Hash Final Effects")]
+    public static void CreateBoidsHashFinalEffects()
+    {
+        if (!AssetDatabase.IsValidFolder(EffectsFolder))
+        {
+            AssetDatabase.CreateFolder("Assets", "Effects");
+        }
+
+        const float particleSize = 0.25f;
+        CreateG4PressAsset(
+            EffectsFolder + "/Boids_hash_P400c_field_press_final.asset",
+            P400cExtents,
+            perTeam: 0,
+            spawnRadius: 0f,
+            centerX: 0f,
+            large: true,
+            particleSize);
+        CreateScaledScene(
+            "Assets/Scenes/Boids_Hash_P400c_Field_Press_Final.unity",
+            EffectsFolder + "/Boids_hash_P400c_field_press_final.asset",
+            P400cCameraSize,
+            "M3D Boids Hash P400c Field Press Final");
+
+        CreateG4PressAsset(
+            EffectsFolder + "/Boids_hash_2teams_field_press_final.asset",
+            new Vector3(45f, 0f, 45f),
+            perTeam: 0,
+            spawnRadius: 0f,
+            centerX: 0f,
+            large: false,
+            particleSize);
+        CreateG4SmallScene(
+            "Assets/Scenes/Boids_Hash_2Teams_Field_P_Final.unity",
+            EffectsFolder + "/Boids_hash_2teams_field_press_final.asset");
+
+        CreateG4Scaled(1.0625f, "451k", 225781, particleSize);
+        CreateG4Scaled(1.125f, "506k", 253125, particleSize);
+        const float scale522 = 8f / 7f;
+        CreateG4PressAsset(
+            EffectsFolder + "/Boids_hash_P522k_press_final.asset",
+            new Vector3(128f, 0f, 128f),
+            261224,
+            45f * scale522,
+            55f * scale522,
+            large: true,
+            particleSize);
+        CreateScaledScene(
+            "Assets/Scenes/Boids_Hash_P522k_Press_Final.unity",
+            EffectsFolder + "/Boids_hash_P522k_press_final.asset",
+            128f,
+            "M3D Boids Hash P522k Press Final");
+
+        EnableInBuild(
+            "Assets/Scenes/Boids_Hash_P400c_Field_Press_Final.unity",
+            "Assets/Scenes/Boids_Hash_2Teams_Field_P_Final.unity",
+            "Assets/Scenes/Boids_Hash_P451k_Press_Final.unity",
+            "Assets/Scenes/Boids_Hash_P506k_Press_Final.unity",
+            "Assets/Scenes/Boids_Hash_P522k_Press_Final.unity");
+        AssetDatabase.SaveAssets();
+        Debug.Log("M3D: created final assets and scenes.");
+    }
+
+    private static void CreateG4Scaled(float scale, string label, int perTeam, float particleSize)
+    {
+        float extent = 112f * scale;
+        CreateG4PressAsset(
+            EffectsFolder + "/Boids_hash_P" + label + "_press_final.asset",
+            new Vector3(extent, 0f, extent),
+            perTeam,
+            45f * scale,
+            55f * scale,
+            large: true,
+            particleSize);
+        CreateScaledScene(
+            "Assets/Scenes/Boids_Hash_P" + label + "_Press_Final.unity",
+            EffectsFolder + "/Boids_hash_P" + label + "_press_final.asset",
+            112f * scale,
+            "M3D Boids Hash P" + label + " Press Final");
+    }
+
+    private static void CreateG4PressAsset(
+        string path,
+        Vector3 extents,
+        int perTeam,
+        float spawnRadius,
+        float centerX,
+        bool large,
+        float particleSize)
+    {
+        EffectAsset existing = AssetDatabase.LoadAssetAtPath<EffectAsset>(path);
+        if (existing != null)
+        {
+            AssetDatabase.DeleteAsset(path);
+        }
+
+        var chain = new System.Collections.Generic.List<SimPass>
+        {
+            new BuildSpatialHashPass
+            {
+                Center = Vector3.zero,
+                Extents = extents,
+                MinCellSize = 1f,
+                Wrap = true,
+                RefreshInterval = 12,
+                DiagnosticUnused = false,
+                UseConditionalWrap = false,
+            },
+            new FieldNeighborCollectPass
+            {
+                Mode = FieldCollectMode.Scatter,
+                Center = Vector3.zero,
+                Extents = extents,
+                TexelSize = 1f,
+                RefreshInterval = 3,
+                SortedOrder = true,
+            },
+            new FieldNeighborConvolvePass(),
+            new ClearVelocityPass(),
+            new FieldNeighborForcePass
+            {
+                Center = Vector3.zero,
+                Extents = extents,
+                TexelSize = 1f,
+                SortedOrder = false,
+            },
+            new FieldDensityPressurePass
+            {
+                Center = Vector3.zero,
+                Extents = extents,
+                PressureTexel = 0.25f,
+                Weight = 0.8f,
+                G0 = 25f,
+                Jitter = true,
+                JitterSeed = 1,
+                SortedOrder = false,
+                ScatterSorted = true,
+                GridUpdateInterval = 2,
+                ForceInterleave = 2,
+            },
+            new TeamHeadingSteerPass(),
+            new IntegratePass(),
+            new BoxBoundsPass
+            {
+                Center = Vector3.zero,
+                Extents = extents,
+                Behaviour = BoundsBehaviour.Wrap,
+            },
+            new HeadingToValuePass(),
+        };
+        EffectAsset asset = ScriptableObject.CreateInstance<EffectAsset>();
+        asset.EditorConfigure(DataSourceKind.Swarm, large ? P400cSimulationSpeed : 1f, chain.ToArray());
+        if (large)
+        {
+            ConfigureP400cSource(asset);
+            if (perTeam > 0)
+            {
+                ApplyScaledSource(asset, perTeam, spawnRadius, centerX, particleSize);
+            }
+        }
+        else
+        {
+            ConfigureTwoTeamsFieldSource(asset);
+        }
+
+        SerializedObject so = new SerializedObject(asset);
+        so.FindProperty("particleSize").floatValue = particleSize;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        AssetDatabase.CreateAsset(asset, path);
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+    }
+
+    private static void CreateG4SmallScene(string scenePath, string assetPath)
+    {
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+        Camera camera = Camera.main;
+        if (camera != null)
+        {
+            camera.orthographic = true;
+            camera.orthographicSize = 46f;
+            camera.transform.SetPositionAndRotation(new Vector3(0f, 40f, 0f), Quaternion.Euler(90f, 0f, 0f));
+        }
+
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(assetPath);
+        GameObject host = new GameObject("M3D Boids Hash 2 Teams Field P Final");
+        SimulationWorld world = host.AddComponent<SimulationWorld>();
+        SerializedObject worldSo = new SerializedObject(world);
+        worldSo.FindProperty("effect").objectReferenceValue = asset;
+        worldSo.FindProperty("visualEffect").objectReferenceValue = null;
+        worldSo.FindProperty("inputRouter").objectReferenceValue = null;
+        EnsurePassLibrary(worldSo.FindProperty("passLibrary"));
+        worldSo.ApplyModifiedPropertiesWithoutUndo();
+        EditorSceneManager.SaveScene(scene, scenePath);
+    }
+
     private static void CreateG1ExperimentAsset(
         string path,
         int refreshInterval,
