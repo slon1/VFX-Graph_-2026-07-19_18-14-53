@@ -1,0 +1,9 @@
+n_k4 1 fracThin=0.4866 thinMed=0.2561 widthMed=0.4067 nnMed=0.0927 stack=0.2497 cells=247.0000 rho=9.0188 axH=0.0907 axL=0.0117 turn9=0.0186 turn14=nan
+n_k8 1 fracThin=0.4870 thinMed=0.2593 widthMed=0.3950 nnMed=0.0994 stack=0.2123 cells=241.0000 rho=9.9383 axH=0.2490 axL=0.6306 turn9=0.0143 turn14=nan
+n_k8e 1 fracThin=0.4881 thinMed=0.2582 widthMed=0.3954 nnMed=0.0962 stack=0.2420 cells=225.0000 rho=9.8322 axH=0.1963 axL=0.6000 turn9=0.0102 turn14=nan
+n_k16e 1 fracThin=0.4950 thinMed=0.2536 widthMed=0.3914 nnMed=0.1021 stack=0.2237 cells=226.0000 rho=9.7615 axH=0.2520 axL=0.6797 turn9=0.0071 turn14=nan
+n_full 1 fracThin=0.5074 thinMed=0.2465 widthMed=0.3875 nnMed=0.1145 stack=0.1420 cells=227.0000 rho=9.6908 axH=0.2657 axL=0.6539 turn9=0.0026 turn14=nan
+n_drop 1 fracThin=0.0187 thinMed=0.4342 widthMed=0.6702 nnMed=0.0927 stack=0.3433 cells=314.0000 rho=8.2230 axH=0.3317 axL=0.8393 turn9=0.0073 turn14=nan
+n_k4 2 fracThin=0.6501 thinMed=0.1928 widthMed=0.3051 nnMed=0.0704 stack=0.3473 cells=179.0000 rho=11.9543 axH=0.3300 axL=0.1172 turn9=0.0197 turn14=nan
+n_k8 2 fracThin=0.6507 thinMed=0.1774 widthMed=0.2924 nnMed=0.0699 stack=0.3613 cells=187.0000 rho=11.9189 axH=0.4187 axL=0.4113 turn9=0.0163 turn14=nan
+n_k8e 2 fracThin=0.6335 thinMed=0.2066 widthMed=0.3336 nnMed=0.0773 stack=0.3093 cells=189.0000 rho=11.6360 axH=0.3497 axL=0.4161 turn9=0.0115 turn14=nan
