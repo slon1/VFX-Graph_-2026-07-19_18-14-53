@@ -1023,6 +1023,32 @@ public class BehaviorProbe
         }
     }
 
+    /// <summary>
+    /// S0.c: eight G0 values at h 0.16 and 0.2, plus two jitter-off repeats. Explicit.
+    /// Comparison rows stay in sep-19d8346.csv and are not simulated again.
+    /// </summary>
+    [Test]
+    [Explicit]
+    [Timeout(28800000)]
+    public void SeparationMatrix2_FiveSeeds_TenVariants()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        AssertSeparationGrid(90f, 0.2f, 450);
+        AssertSeparationGrid(96f, 0.16f, 600);
+        bool previous = SessionState.GetBool(MeasureOutput.SessionKey, false);
+        SessionState.SetBool(MeasureOutput.SessionKey, true);
+        var watch = Stopwatch.StartNew();
+        try
+        {
+            RunSeparation2(watch);
+        }
+        finally
+        {
+            probeWorld = World;
+            SessionState.SetBool(MeasureOutput.SessionKey, previous);
+        }
+    }
+
     private static List<Sample> Run(Variant variant, int fps, int seed, double seconds, double[] times)
     {
         bool field = variant == Variant.FieldK1 || variant == Variant.FieldK3;
@@ -3075,6 +3101,199 @@ public class BehaviorProbe
         Assert.AreEqual(3, collect.RefreshInterval);
     }
 
+    private static void RunSeparation2(Stopwatch watch)
+    {
+        string hash = SeparationCodeHash();
+        string temp = TempMeasureDir();
+        Directory.CreateDirectory(temp);
+        double[] times = { 1.0, 2.0, 5.0, 10.0, 15.0 };
+        string[] batch =
+        {
+            "h016-w12-g5", "h016-w12-g10", "h016-w2-g5", "h016-w2-g10",
+            "h020-w12-g5", "h020-w12-g10", "h020-w2-g5", "h020-w2-g10",
+            "h016-w2-g25-nojit", "h016-w12-g25-nojit",
+        };
+        var all = new List<PressRow>();
+        for (int k = 0; k < batch.Length; k++)
+        {
+            all.AddRange(RunSeparationKind(
+                batch[k], 60, hash, temp, "sep2-partial-" + hash + "-", true, true, times, "img-sep2-"));
+        }
+
+        string[] quiet = QuietestTurn(all, batch, 3);
+        string pictureDir = MeasureOutput.DirectoryPath();
+        for (int k = 0; k < batch.Length; k++)
+        {
+            if (Array.IndexOf(quiet, batch[k]) >= 0)
+            {
+                continue;
+            }
+
+            File.Delete(Path.Combine(pictureDir, "img-sep2-" + hash + "-" + batch[k] + "-world-t15.png"));
+            File.Delete(Path.Combine(pictureDir, "img-sep2-" + hash + "-" + batch[k] + "-zoom-t15.png"));
+        }
+
+        string previousCsv = Path.GetFullPath(Path.Combine(
+            Application.dataPath, "..", "DOC", "MEASURE", "p8-field-force", "sep-19d8346.csv"));
+        List<PressRow> prior = LoadCombinedPressCsv(previousCsv);
+        watch.Stop();
+        string dir = MeasureOutput.DirectoryPath();
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir, "sep2-" + hash + ".csv"), PressToCsv(all), new UTF8Encoding(false));
+        File.WriteAllText(
+            Path.Combine(dir, "sep2-" + hash + ".md"),
+            Separation2ToMarkdown(all, prior, watch.Elapsed.TotalSeconds, hash, quiet),
+            new UTF8Encoding(false));
+        Assert.Pass(
+            "seconds=" + watch.Elapsed.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture) +
+            " hash=" + hash +
+            " quiet=" + string.Join(",", quiet));
+    }
+
+    private static string[] QuietestTurn(List<PressRow> rows, string[] kinds, int count)
+    {
+        var eligible = new List<string>();
+        for (int i = 0; i < kinds.Length; i++)
+        {
+            double stack = MeanKind(rows, kinds[i], 60, 10.0, "stack");
+            if (stack <= 0.05)
+            {
+                eligible.Add(kinds[i]);
+            }
+        }
+
+        eligible.Sort((a, b) =>
+        {
+            double left = MeanKind(rows, a, 60, 15.0, "turn");
+            double right = MeanKind(rows, b, 60, 15.0, "turn");
+            if (double.IsNaN(left))
+            {
+                left = double.PositiveInfinity;
+            }
+
+            if (double.IsNaN(right))
+            {
+                right = double.PositiveInfinity;
+            }
+
+            return left.CompareTo(right);
+        });
+        int n = Math.Min(count, eligible.Count);
+        var picked = new string[n];
+        for (int i = 0; i < n; i++)
+        {
+            picked[i] = eligible[i];
+        }
+
+        return picked;
+    }
+
+    private static List<PressRow> LoadCombinedPressCsv(string path)
+    {
+        var rows = new List<PressRow>();
+        string[] lines = File.ReadAllLines(path);
+        for (int i = 1; i < lines.Length; i++)
+        {
+            if (TryParsePressCsvLine(lines[i], out PressRow row))
+            {
+                rows.Add(row);
+            }
+        }
+
+        return rows;
+    }
+
+    private static string Separation2ToMarkdown(
+        List<PressRow> rows, List<PressRow> prior, double seconds, string hash, string[] quiet)
+    {
+        var text = new StringBuilder();
+        text.AppendLine("# S0.c, G0 5 и 10, тексели 0,16 и 0,2, два прогона без Jitter");
+        text.AppendLine();
+        text.AppendLine(
+            "Длительность 15,1 с, 60 кадр/с, seed 1…5. h = 0,2 на мире 90 м (450 ячеек). " +
+            "h = 0,16 на мире 96 м, диски × 96/90. Интервалы 1/1, `RefreshInterval` 3. " +
+            "Матрица заняла " + seconds.ToString("0.0", CultureInfo.InvariantCulture).Replace('.', ',') +
+            " с. Хеш кода `" + hash + "`. Строки сравнения взяты из sep-19d8346.csv без перезапуска.");
+        text.AppendLine();
+        text.AppendLine(
+            "| вариант | stack | nnP05 | nnMed | widthMed | cells | rhoMed | contact | enemy | flocks | turn | turnSd | turn/droplet | turn/cap48 | turn×FPS | ориентир §5 |");
+        text.AppendLine("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+        double dropletTurn = MeanKind(prior, "h025-w08-g25", 60, 15.0, "turn");
+        double capTurn = MeanKind(prior, "cap48", 60, 15.0, "turn");
+        string[] fresh = QuietNames(rows);
+        for (int i = 0; i < fresh.Length; i++)
+        {
+            AppendSeparation2Gate(text, rows, fresh[i], dropletTurn, capTurn, false);
+        }
+
+        string[] compared = { "h025-w08-g25", "uncapped", "cap48", "h016-w2-g25", "h016-w12-g25" };
+        for (int i = 0; i < compared.Length; i++)
+        {
+            AppendSeparation2Gate(text, prior, compared[i], dropletTurn, capTurn, true);
+        }
+
+        text.AppendLine();
+        text.Append("Три наименьших `turn` при `stack` ≤ 0,05 (t15): ");
+        text.AppendLine(quiet.Length == 0 ? "нет таких." : string.Join(", ", quiet) + ".");
+        text.AppendLine();
+        text.AppendLine("Ориентир — вторая редакция ADR-065 §5. Вердикта нет.");
+        return text.ToString();
+    }
+
+    private static string[] QuietNames(List<PressRow> rows)
+    {
+        var names = new List<string>();
+        for (int i = 0; i < rows.Count; i++)
+        {
+            if (!names.Contains(rows[i].Kind))
+            {
+                names.Add(rows[i].Kind);
+            }
+        }
+
+        return names.ToArray();
+    }
+
+    private static void AppendSeparation2Gate(
+        StringBuilder text, List<PressRow> rows, string kind, double dropletTurn, double capTurn, bool prior)
+    {
+        double stack = MeanKind(rows, kind, 60, 10.0, "stack");
+        double nnP05 = MeanKind(rows, kind, 60, 10.0, "nnP05");
+        double nnMed = MeanKind(rows, kind, 60, 10.0, "nnMed");
+        double width = MeanKind(rows, kind, 60, 10.0, "widthMed");
+        double cells = MeanKind(rows, kind, 60, 10.0, "cells");
+        double rho = MeanKind(rows, kind, 60, 10.0, "rhoMed");
+        double contact = MeanKind(rows, kind, 60, 5.0, "contact");
+        double enemy = MeanKind(rows, kind, 60, 5.0, "enemy");
+        double flocks = MeanKind(rows, kind, 60, 5.0, "flocks");
+        double turn = MeanKind(rows, kind, 60, 15.0, "turn");
+        double turnSd = MeanKind(rows, kind, 60, 15.0, "turnSd");
+        bool gate = stack <= 0.05 && nnP05 >= 0.05 && nnMed >= 0.20
+            && contact <= 15.0 && enemy <= 2.0 && flocks <= 8.0;
+        text.Append("| ").Append(kind);
+        if (prior)
+        {
+            text.Append(" (sep-19d8346)");
+        }
+
+        text.Append(" | ").Append(Comma(stack));
+        text.Append(" | ").Append(Comma(nnP05));
+        text.Append(" | ").Append(Comma(nnMed));
+        text.Append(" | ").Append(Comma(width));
+        text.Append(" | ").Append(Comma(cells));
+        text.Append(" | ").Append(Comma(rho));
+        text.Append(" | ").Append(Comma(contact));
+        text.Append(" | ").Append(Comma(enemy));
+        text.Append(" | ").Append(Comma(flocks));
+        text.Append(" | ").Append(Comma(turn));
+        text.Append(" | ").Append(Comma(turnSd));
+        text.Append(" | ").Append(dropletTurn == 0.0 || double.IsNaN(dropletTurn) ? "" : Comma(turn / dropletTurn));
+        text.Append(" | ").Append(capTurn == 0.0 || double.IsNaN(capTurn) ? "" : Comma(turn / capTurn));
+        text.Append(" | ").Append(Comma(turn * 60.0));
+        text.Append(" | ").Append(gate ? "да" : "нет");
+        text.AppendLine(" |");
+    }
+
     private static string[] SeparationKindList()
     {
         return new[]
@@ -3141,6 +3360,60 @@ public class BehaviorProbe
                 weight = 1.2f;
                 g0 = 100f;
                 return true;
+            case "h016-w12-g5":
+                texel = 0.16f;
+                weight = 1.2f;
+                g0 = 5f;
+                world = 96f;
+                return true;
+            case "h016-w12-g10":
+                texel = 0.16f;
+                weight = 1.2f;
+                g0 = 10f;
+                world = 96f;
+                return true;
+            case "h016-w2-g5":
+                texel = 0.16f;
+                weight = 2f;
+                g0 = 5f;
+                world = 96f;
+                return true;
+            case "h016-w2-g10":
+                texel = 0.16f;
+                weight = 2f;
+                g0 = 10f;
+                world = 96f;
+                return true;
+            case "h020-w12-g5":
+                texel = 0.2f;
+                weight = 1.2f;
+                g0 = 5f;
+                return true;
+            case "h020-w12-g10":
+                texel = 0.2f;
+                weight = 1.2f;
+                g0 = 10f;
+                return true;
+            case "h020-w2-g5":
+                texel = 0.2f;
+                weight = 2f;
+                g0 = 5f;
+                return true;
+            case "h020-w2-g10":
+                texel = 0.2f;
+                weight = 2f;
+                g0 = 10f;
+                return true;
+            case "h016-w2-g25-nojit":
+                texel = 0.16f;
+                weight = 2f;
+                world = 96f;
+                return true;
+            case "h016-w12-g25-nojit":
+                texel = 0.16f;
+                weight = 1.2f;
+                world = 96f;
+                return true;
             default:
                 return false;
         }
@@ -3163,7 +3436,7 @@ public class BehaviorProbe
         pressure.G0 = g0;
         pressure.GridUpdateInterval = 1;
         pressure.ForceInterleave = 1;
-        pressure.Jitter = true;
+        pressure.Jitter = !kind.EndsWith("-nojit", StringComparison.Ordinal);
         pressure.JitterSeed = 1;
         FindBox(copy.Passes).Extents = extents;
         float scale = world / 90f;
@@ -3187,7 +3460,8 @@ public class BehaviorProbe
     }
 
     private static List<PressRow> RunSeparationKind(
-        string kind, int fps, string hash, string temp, string stem, bool pictures, bool writeT15, double[] times)
+        string kind, int fps, string hash, string temp, string stem, bool pictures, bool writeT15, double[] times,
+        string picturePrefix = "img-sep-")
     {
         List<PressRow> loaded = LoadPressPartialsWithStem(temp, new[] { kind }, stem);
         if (loaded.Count >= 25)
@@ -3201,7 +3475,7 @@ public class BehaviorProbe
         for (int seed = 1; seed <= 5; seed++)
         {
             rows.AddRange(RunPress(
-                kind, fps, seed, 15.1, times, pictures && seed == 1, "img-sep-", hash, writeT15));
+                kind, fps, seed, 15.1, times, pictures && seed == 1, picturePrefix, hash, writeT15));
         }
 
         Directory.CreateDirectory(temp);
