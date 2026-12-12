@@ -1,9 +1,14 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.IO;
+using System.Text;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering;
+using Debug = UnityEngine.Debug;
 
 [TestFixture]
 public class FieldDensityPressureTests
@@ -503,6 +508,101 @@ public class FieldDensityPressureTests
         }
     }
 
+    /// <summary>
+    /// Pair kernel of the existing pressure pass (ADR-065 §2.2). Explicit: it is not part of EditMode.
+    /// rhoInt is the neighbour density at the particle: CIC interpolation of Density minus this
+    /// particle's own deposit. Weights and cell indices come from PressureCicWeights.
+    /// </summary>
+    [Test]
+    [Explicit]
+    [Timeout(3600000)]
+    public void KernelPair_AxisAndDiagonal_ThreeTexels()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        bool previous = SessionState.GetBool(MeasureOutput.SessionKey, false);
+        SessionState.SetBool(MeasureOutput.SessionKey, true);
+        string hash = HeadHash();
+        string folder = MeasureOutput.DirectoryPath();
+        Directory.CreateDirectory(folder);
+        string path = Path.Combine(folder, "kernel-" + hash + ".csv");
+        var misses = new List<string>();
+        int missCount = 0;
+        double worstG = 0.0;
+        double worstRho = 0.0;
+        double worstForce = 0.0;
+        int checkedG = 0;
+        int checkedRho = 0;
+        var writer = new StreamWriter(path, false, new UTF8Encoding(false));
+        try
+        {
+            writer.WriteLine(
+                "texel,h,dir,delta,jitter,fa,fb,particle,gMag,fMag,rhoInt,rhoTotal,sameCell,o,gRef");
+            float[] texels = { 0.25f, 0.16f, 0.125f };
+            float[] deltas = { 0f, 0.005f, 0.01f, 0.02f, 0.05f, 0.1f, 0.15f, 0.2f, 0.3f, 0.4f };
+            float[] fracs = { 0f, 0.25f, 0.5f, 0.75f };
+            for (int t = 0; t < texels.Length; t++)
+            {
+                SpatialHashLayout layout = SpatialHashSet.ComputeLayout(
+                    Vector3.zero, new Vector3(64f, 0f, 64f), texels[t]);
+                Assert.AreEqual(texels[t], layout.CellSize.x, 1e-5f, "cell size");
+                double h = layout.CellSize.x;
+                for (int jitter = 0; jitter < 2; jitter++)
+                {
+                    bool shift = jitter == 1;
+                    Debug.Log("kernel texel " + texels[t] + " jitter " + shift);
+                    using (Rig rig = new Rig(
+                        new[] { Vector2.zero, Vector2.zero }, new[] { 0, 0 }, 64f, shift, texels[t]))
+                    {
+                        rig.Pass.G0 = 25f;
+                        rig.Pass.Weight = 0.8f;
+                        if (shift)
+                        {
+                            MeasureJitter(rig, writer, texels[t], h, deltas, misses, ref missCount, ref worstRho, ref worstForce, ref checkedRho);
+                        }
+                        else
+                        {
+                            MeasureFixed(
+                                rig, writer, layout, texels[t], h, deltas, fracs,
+                                misses, ref missCount, ref worstG, ref worstForce, ref checkedG);
+                        }
+                    }
+                }
+            }
+
+            writer.Flush();
+        }
+        finally
+        {
+            writer.Dispose();
+            SessionState.SetBool(MeasureOutput.SessionKey, previous);
+        }
+
+        if (worstForce > 1e-3)
+        {
+            Assert.Fail(
+                "interpolated |g| does not match |F| from velocity, max gap " +
+                worstForce.ToString("G6", CultureInfo.InvariantCulture) + " file " + path);
+        }
+
+        if (missCount > 0)
+        {
+            var text = new StringBuilder();
+            text.Append("kernel gates missed ").Append(missCount).Append(" file ").Append(path);
+            for (int i = 0; i < misses.Count; i++)
+            {
+                text.AppendLine();
+                text.Append(misses[i]);
+            }
+
+            Assert.Fail(text.ToString());
+        }
+
+        Assert.Pass(
+            "file=" + path +
+            " checkedG=" + checkedG + " worstG=" + worstG.ToString("G4", CultureInfo.InvariantCulture) +
+            " checkedRho=" + checkedRho + " worstRho=" + worstRho.ToString("G4", CultureInfo.InvariantCulture));
+    }
+
     [Test]
     public void LoneParticle_JitterOn_TwentyShifts()
     {
@@ -937,6 +1037,368 @@ public class FieldDensityPressureTests
         return new Vector2((float)(-weight * gx / (mag + floor)), (float)(-weight * gz / (mag + floor)));
     }
 
+    private static void MeasureJitter(
+        Rig rig,
+        StreamWriter writer,
+        float texel,
+        double h,
+        float[] deltas,
+        List<string> misses,
+        ref int missCount,
+        ref double worstRho,
+        ref double worstForce,
+        ref int checkedRho)
+    {
+        for (int d = 0; d < deltas.Length; d++)
+        {
+            for (int axis = 0; axis < 2; axis++)
+            {
+                string direction = axis == 0 ? "x" : "diag";
+                Vector2 offset = PairOffset(direction, deltas[d]);
+                rig.WritePositions(new[] { Vector2.zero, offset });
+                rig.ResetFrame();
+                var sumG = new double[2];
+                var sumF = new double[2];
+                var sumRho = new double[2];
+                var sumTotal = new double[2];
+                double maxF = 0.0;
+                for (int frame = 0; frame < 256; frame++)
+                {
+                    PairSample sample = ReadPair(rig);
+                    for (int p = 0; p < 2; p++)
+                    {
+                        sumG[p] += sample.G[p];
+                        sumF[p] += sample.F[p];
+                        sumRho[p] += sample.Rho[p];
+                        sumTotal[p] += sample.Total[p];
+                        maxF = Math.Max(maxF, sample.F[p]);
+                        worstForce = Math.Max(worstForce, sample.ForceGap[p]);
+                    }
+                }
+
+                if (deltas[d] == 0f && maxF > 1e-4)
+                {
+                    Note(
+                        misses,
+                        ref missCount,
+                        "a F(0)=" + maxF.ToString("G6", CultureInfo.InvariantCulture) +
+                        " texel " + texel + " " + direction + " jitter");
+                }
+
+                double kx = direction == "x" ? deltas[d] : deltas[d] / Math.Sqrt(2.0);
+                double kz = direction == "x" ? 0.0 : deltas[d] / Math.Sqrt(2.0);
+                double expected = SplineDensity(kx, kz, h);
+                for (int p = 0; p < 2; p++)
+                {
+                    double gMag = sumG[p] / 256.0;
+                    double fMag = sumF[p] / 256.0;
+                    double rho = sumRho[p] / 256.0;
+                    double total = sumTotal[p] / 256.0;
+                    WriteKernelRow(
+                        writer, texel, h, direction, deltas[d], 1, double.NaN, double.NaN,
+                        p, gMag, fMag, rho, total, false, double.NaN, double.NaN);
+                    if (deltas[d] <= 1.5 * h + 1e-6)
+                    {
+                        checkedRho++;
+                        double rel = Math.Abs(rho - expected) / expected;
+                        worstRho = Math.Max(worstRho, rel);
+                        if (rel > 0.10)
+                        {
+                            Note(
+                                misses,
+                                ref missCount,
+                                "c rho " + direction + " d=" + deltas[d] + " h=" + texel + " p=" + p +
+                                " got " + rho.ToString("G6", CultureInfo.InvariantCulture) +
+                                " ref " + expected.ToString("G6", CultureInfo.InvariantCulture) +
+                                " rel " + rel.ToString("G4", CultureInfo.InvariantCulture));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static void MeasureFixed(
+        Rig rig,
+        StreamWriter writer,
+        SpatialHashLayout layout,
+        float texel,
+        double h,
+        float[] deltas,
+        float[] fracs,
+        List<string> misses,
+        ref int missCount,
+        ref double worstG,
+        ref double worstForce,
+        ref int checkedG)
+    {
+        int cx = layout.Resolution.x / 2;
+        int cz = layout.Resolution.y / 2;
+        for (int d = 0; d < deltas.Length; d++)
+        {
+            for (int axis = 0; axis < 2; axis++)
+            {
+                string direction = axis == 0 ? "x" : "diag";
+                Vector2 offset = PairOffset(direction, deltas[d]);
+                for (int ia = 0; ia < fracs.Length; ia++)
+                {
+                    for (int ib = 0; ib < fracs.Length; ib++)
+                    {
+                        float fa = fracs[ia];
+                        float fb = fracs[ib];
+                        var anchor = new Vector2(
+                            layout.Origin.x + (cx + fa) * layout.CellSize.x,
+                            layout.Origin.y + (cz + fb) * layout.CellSize.y);
+                        rig.WritePositions(new[] { anchor, anchor + offset });
+                        rig.ResetFrame();
+                        PairSample sample = ReadPair(rig);
+                        double overlap = (1.0 - fa) * (1.0 - fb) + fa * fb;
+                        double gRef = direction == "x" && sample.SameCell && deltas[d] < h
+                            ? overlap * deltas[d] / (2.0 * h * h * h * h)
+                            : double.NaN;
+                        for (int p = 0; p < 2; p++)
+                        {
+                            WriteKernelRow(
+                                writer, texel, h, direction, deltas[d], 0, fa, fb, p,
+                                sample.G[p], sample.F[p], sample.Rho[p], sample.Total[p],
+                                sample.SameCell, overlap, gRef);
+                            worstForce = Math.Max(worstForce, sample.ForceGap[p]);
+                            if (deltas[d] == 0f && sample.F[p] > 1e-4)
+                            {
+                                Note(
+                                    misses,
+                                    ref missCount,
+                                    "a F(0)=" + sample.F[p].ToString("G6", CultureInfo.InvariantCulture) +
+                                    " texel " + texel + " " + direction +
+                                    " fa " + fa + " fb " + fb + " p " + p);
+                            }
+
+                            if (!double.IsNaN(gRef) && deltas[d] >= 0.01f - 1e-8)
+                            {
+                                checkedG++;
+                                double rel = Math.Abs(sample.G[p] - gRef) / gRef;
+                                worstG = Math.Max(worstG, rel);
+                                if (rel > 0.10)
+                                {
+                                    Note(
+                                        misses,
+                                        ref missCount,
+                                        "b g d=" + deltas[d] + " h=" + texel +
+                                        " fa " + fa + " fb " + fb + " p " + p +
+                                        " got " + sample.G[p].ToString("G6", CultureInfo.InvariantCulture) +
+                                        " ref " + gRef.ToString("G6", CultureInfo.InvariantCulture) +
+                                        " rel " + rel.ToString("G4", CultureInfo.InvariantCulture));
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private struct PairSample
+    {
+        public double[] G;
+        public double[] F;
+        public double[] Rho;
+        public double[] Total;
+        public double[] ForceGap;
+        public bool SameCell;
+    }
+
+    private static PairSample ReadPair(Rig rig)
+    {
+        rig.ZeroVelocity();
+        rig.Step();
+        Vector2[] cic = rig.ReadCic();
+        Vector3[] velocity = rig.ReadVelocity();
+        double area = (double)rig.Pass.Layout.CellSize.x * rig.Pass.Layout.CellSize.y;
+        var sample = new PairSample
+        {
+            G = new double[2],
+            F = new double[2],
+            Rho = new double[2],
+            Total = new double[2],
+            ForceGap = new double[2],
+            SameCell = (int)Math.Round(cic[0].x) == (int)Math.Round(cic[4].x),
+        };
+        for (int p = 0; p < 2; p++)
+        {
+            var cells = new int[4];
+            var weight = new double[4];
+            var deposit = new double[4];
+            for (int k = 0; k < 4; k++)
+            {
+                cells[k] = (int)Math.Round(cic[p * 4 + k].x);
+                weight[k] = cic[p * 4 + k].y / Scale;
+            }
+
+            for (int k = 0; k < 4; k++)
+            {
+                for (int j = 0; j < 4; j++)
+                {
+                    if (cells[j] == cells[k])
+                    {
+                        deposit[k] += weight[j];
+                    }
+                }
+            }
+
+            double gx = 0.0;
+            double gz = 0.0;
+            double total = 0.0;
+            double self = 0.0;
+            for (int k = 0; k < 4; k++)
+            {
+                double rho = rig.ReadDensityAt(cells[k], 0) / Scale / area;
+                Vector2 grad = rig.ReadGradAt(cells[k], 0);
+                total += weight[k] * rho;
+                self += weight[k] * deposit[k] / area;
+                gx += weight[k] * grad.x;
+                gz += weight[k] * grad.y;
+            }
+
+            double g = Math.Sqrt(gx * gx + gz * gz);
+            double force = Math.Sqrt(velocity[p].x * velocity[p].x + velocity[p].z * velocity[p].z);
+            sample.G[p] = g;
+            sample.F[p] = force;
+            sample.Total[p] = total;
+            sample.Rho[p] = total - self;
+            sample.ForceGap[p] = Math.Abs(force - 0.8 * g / (g + 25.0));
+        }
+
+        return sample;
+    }
+
+    private static void WriteKernelRow(
+        StreamWriter writer,
+        float texel,
+        double h,
+        string direction,
+        float delta,
+        int jitter,
+        double fa,
+        double fb,
+        int particle,
+        double gMag,
+        double fMag,
+        double rho,
+        double total,
+        bool sameCell,
+        double overlap,
+        double gRef)
+    {
+        writer.Write(texel.ToString("R", CultureInfo.InvariantCulture));
+        writer.Write(',');
+        writer.Write(h.ToString("R", CultureInfo.InvariantCulture));
+        writer.Write(',');
+        writer.Write(direction);
+        writer.Write(',');
+        writer.Write(delta.ToString("R", CultureInfo.InvariantCulture));
+        writer.Write(',');
+        writer.Write(jitter.ToString(CultureInfo.InvariantCulture));
+        writer.Write(',');
+        writer.Write(Csv(fa));
+        writer.Write(',');
+        writer.Write(Csv(fb));
+        writer.Write(',');
+        writer.Write(particle.ToString(CultureInfo.InvariantCulture));
+        writer.Write(',');
+        writer.Write(gMag.ToString("R", CultureInfo.InvariantCulture));
+        writer.Write(',');
+        writer.Write(fMag.ToString("R", CultureInfo.InvariantCulture));
+        writer.Write(',');
+        writer.Write(rho.ToString("R", CultureInfo.InvariantCulture));
+        writer.Write(',');
+        writer.Write(total.ToString("R", CultureInfo.InvariantCulture));
+        writer.Write(',');
+        writer.Write(sameCell ? "1" : "0");
+        writer.Write(',');
+        writer.Write(Csv(overlap));
+        writer.Write(',');
+        writer.WriteLine(Csv(gRef));
+    }
+
+    private static string Csv(double value)
+    {
+        return double.IsNaN(value) ? "" : value.ToString("R", CultureInfo.InvariantCulture);
+    }
+
+    private static void Note(List<string> misses, ref int missCount, string line)
+    {
+        missCount++;
+        if (misses.Count < 12)
+        {
+            misses.Add(line);
+        }
+    }
+
+    private static Vector2 PairOffset(string direction, float delta)
+    {
+        if (direction == "x")
+        {
+            return new Vector2(delta, 0f);
+        }
+
+        float side = (float)(delta / Math.Sqrt(2.0));
+        return new Vector2(side, side);
+    }
+
+    private static double SplineDensity(double dx, double dz, double h)
+    {
+        return Beta(dx / h) * Beta(dz / h) / (h * h);
+    }
+
+    private static double Beta(double u)
+    {
+        double a = Math.Abs(u);
+        if (a >= 2.0)
+        {
+            return 0.0;
+        }
+
+        if (a <= 1.0)
+        {
+            return 2.0 / 3.0 - a * a + (a * a * a) / 2.0;
+        }
+
+        double t = 2.0 - a;
+        return t * t * t / 6.0;
+    }
+
+    private static string HeadHash()
+    {
+        try
+        {
+            var start = new ProcessStartInfo
+            {
+                FileName = "git",
+                Arguments = "rev-parse --short=7 HEAD",
+                WorkingDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, "..")),
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+            using (Process process = Process.Start(start))
+            {
+                string hash = process.StandardOutput.ReadToEnd().Trim();
+                process.WaitForExit();
+                if (process.ExitCode == 0 && hash.Length >= 7)
+                {
+                    return hash.Substring(0, 7);
+                }
+            }
+        }
+        catch (Exception)
+        {
+            // The file name falls back; the rows are still the measurement.
+        }
+
+        return "unknown";
+    }
+
     private sealed class Rig : IDisposable
     {
         private readonly ParticleSet particles;
@@ -1074,6 +1536,20 @@ public class FieldDensityPressureTests
             var values = new Vector3[particles.Count];
             particles.Get(BuiltinAttributes.Velocity).GetData(values);
             return values;
+        }
+
+        public uint ReadDensityAt(int cell, int team)
+        {
+            var bits = new uint[1];
+            Pass.Density.GetData(bits, 0, cell * 2 + team, 1);
+            return bits[0];
+        }
+
+        public Vector2 ReadGradAt(int cell, int team)
+        {
+            var values = new Vector2[1];
+            Pass.Grad.GetData(values, 0, cell * 2 + team, 1);
+            return values[0];
         }
 
         public Vector2[] ReadCic()
