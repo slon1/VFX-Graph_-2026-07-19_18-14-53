@@ -1152,7 +1152,7 @@ public class FieldDensityPressureTests
                         rig.WritePositions(new[] { anchor, anchor + offset });
                         rig.ResetFrame();
                         PairSample sample = ReadPair(rig);
-                        double overlap = (1.0 - fa) * (1.0 - fb) + fa * fb;
+                        double overlap = (1.0 - fb) * (1.0 - fb) + fb * fb;
                         double gRef = direction == "x" && sample.SameCell && deltas[d] < h
                             ? overlap * deltas[d] / (2.0 * h * h * h * h)
                             : double.NaN;
