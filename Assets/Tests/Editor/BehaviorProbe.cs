@@ -281,6 +281,7 @@ public class BehaviorProbe
 
         Assert.IsFalse(one.WidthMed.HasValue);
         Assert.IsFalse(one.NnMed.HasValue);
+        Assert.IsFalse(one.NnP05.HasValue);
         Assert.AreEqual(0.0, one.Stack, 0.0);
         Assert.IsFalse(few.WidthMed.HasValue);
         Assert.AreEqual(0.2, few.NnMed.Value, 1e-6);
@@ -292,8 +293,34 @@ public class BehaviorProbe
     {
         Vector2[] heading = LineHeading(60);
         int[] team = LineTeam(60);
-        ShapeMetrics spaced = MeasureShape(Line(60, 0.0), heading, team);
+        Vector2[] chain = Line(60, 0.0);
+        ShapeMetrics spaced = MeasureShape(chain, heading, team);
+        var chainDistances = new List<double>(chain.Length);
+        for (int i = 0; i < chain.Length; i++)
+        {
+            double best = double.PositiveInfinity;
+            for (int j = 0; j < chain.Length; j++)
+            {
+                if (i == j)
+                {
+                    continue;
+                }
+
+                double dx = MinImage(chain[j].x - chain[i].x);
+                double dy = MinImage(chain[j].y - chain[i].y);
+                double distance = Math.Sqrt(dx * dx + dy * dy);
+                if (distance < best)
+                {
+                    best = distance;
+                }
+            }
+
+            chainDistances.Add(best);
+        }
+
         Assert.AreEqual(0.1, spaced.NnMed.Value, 1e-6);
+        Assert.AreEqual(ShapePercentile(chainDistances, 5.0), spaced.NnP05.Value, 1e-9);
+        Assert.AreEqual(0.1, spaced.NnP05.Value, 1e-6);
         Assert.AreEqual(0.0, spaced.Stack, 0.0);
         Assert.AreEqual(0.0, spaced.WidthMed.Value, 1e-6);
         Assert.AreEqual(spaced.NThin, 60);
@@ -339,9 +366,41 @@ public class BehaviorProbe
         ShapeMetrics seam = MeasureShape(across, heading, team);
         Assert.AreEqual(open.WidthMed.Value, seam.WidthMed.Value, 1e-9);
         Assert.AreEqual(open.NnMed.Value, seam.NnMed.Value, 1e-9);
+        Assert.AreEqual(open.NnP05.Value, seam.NnP05.Value, 1e-9);
         Assert.AreEqual(open.Stack, seam.Stack, 1e-9);
         Assert.Greater(across[39].x, 0f);
         Assert.Less(across[41].x, 0f);
+    }
+
+    [Test]
+    public void Shape_NnP05_MatchesTheHandMixture()
+    {
+        var position = new Vector2[100];
+        var heading = new Vector2[100];
+        var team = new int[100];
+        for (int i = 0; i < 5; i++)
+        {
+            float x = -40f + 8f * i;
+            position[i * 2] = new Vector2(x, -40f);
+            position[i * 2 + 1] = new Vector2(x + 0.02f, -40f);
+        }
+
+        for (int i = 0; i < 90; i++)
+        {
+            position[10 + i] = new Vector2(-20f + 0.2f * i, 0f);
+        }
+
+        for (int i = 0; i < heading.Length; i++)
+        {
+            heading[i] = new Vector2(1f, 0f);
+        }
+
+        ShapeMetrics shape = MeasureShape(position, heading, team);
+        double close = Math.Abs(MinImage(position[1].x - position[0].x));
+        Assert.IsTrue(shape.NnP05.HasValue);
+        Assert.GreaterOrEqual(close, 0.02);
+        Assert.LessOrEqual(close, 0.2);
+        Assert.AreEqual(close, shape.NnP05.Value, 1e-9);
     }
 
     [Test]
@@ -356,6 +415,7 @@ public class BehaviorProbe
         Assert.Greater(raw, 80.0);
         ShapeMetrics shape = MeasureShape(position, heading, team);
         Assert.AreEqual(wrapped, shape.NnMed.Value, 1e-9);
+        Assert.AreEqual(wrapped, shape.NnP05.Value, 1e-9);
         Assert.AreEqual(0.0, shape.Stack, 0.0);
         Assert.IsFalse(shape.WidthMed.HasValue);
     }
@@ -367,6 +427,7 @@ public class BehaviorProbe
         Assert.AreEqual(0, empty.NThin);
         Assert.IsFalse(empty.WidthMed.HasValue);
         Assert.IsFalse(empty.NnMed.HasValue);
+        Assert.IsFalse(empty.NnP05.HasValue);
         Assert.AreEqual(0.0, empty.Stack, 0.0);
         Assert.AreEqual(0, empty.Cells);
         AssertDefined(empty);
@@ -1935,6 +1996,7 @@ public class BehaviorProbe
             FracThin = thin.Count == 0 ? (double?)null : (double)lineCount / thin.Count,
             WidthMed = width.Count == 0 ? (double?)null : ShapePercentile(width, 50.0),
             NnMed = nearest.Count == 0 ? (double?)null : ShapePercentile(nearest, 50.0),
+            NnP05 = nearest.Count == 0 ? (double?)null : ShapePercentile(nearest, 5.0),
             Stack = count == 0 ? 0.0 : (double)stacked / count,
             NThin = thin.Count,
             Cells = cells.Count,
@@ -2243,6 +2305,12 @@ public class BehaviorProbe
         {
             AssertFinite(shape.NnMed.Value, "nnMed");
             Assert.GreaterOrEqual(shape.NnMed.Value, 0.0);
+        }
+
+        if (shape.NnP05.HasValue)
+        {
+            AssertFinite(shape.NnP05.Value, "nnP05");
+            Assert.GreaterOrEqual(shape.NnP05.Value, 0.0);
         }
     }
 
@@ -2593,6 +2661,7 @@ public class BehaviorProbe
         public double? FracThin;
         public double? WidthMed;
         public double? NnMed;
+        public double? NnP05;
         public double Stack;
         public int NThin;
         public int Cells;
@@ -2899,7 +2968,7 @@ public class BehaviorProbe
         {
             "contact", "enemy", "flocks", "pol", "turn", "turnSd",
             "rhoMed", "rhoP90", "thinMed", "fracThin", "cells", "axisHead", "axisLine",
-            "nThin", "widthMed", "nnMed", "stack",
+            "nThin", "widthMed", "nnMed", "nnP05", "stack",
         };
         for (int k = 0; k < kinds.Length; k++)
         {
@@ -2989,7 +3058,7 @@ public class BehaviorProbe
     {
         row = default;
         string[] parts = line.Split(',');
-        if (parts.Length < 23)
+        if (parts.Length < 24)
         {
             return false;
         }
@@ -3023,7 +3092,8 @@ public class BehaviorProbe
                 AxisLine = ParseOptNullable(parts[19]),
                 WidthMed = ParseOptNullable(parts[20]),
                 NnMed = ParseOptNullable(parts[21]),
-                Stack = ParseOpt(parts[22]),
+                NnP05 = ParseOptNullable(parts[22]),
+                Stack = ParseOpt(parts[23]),
             },
         };
         return true;
@@ -3046,7 +3116,7 @@ public class BehaviorProbe
         var text = new StringBuilder();
         text.AppendLine(
             "variant,fps,seed,t,contact,enemy,flocks0,flocks1,flocks,pol,turn,turnSd," +
-            "rhoMed,rhoP90,thinMed,fracThin,nThin,cells,axisHead,axisLine,widthMed,nnMed,stack");
+            "rhoMed,rhoP90,thinMed,fracThin,nThin,cells,axisHead,axisLine,widthMed,nnMed,nnP05,stack");
         for (int i = 0; i < rows.Count; i++)
         {
             PressRow row = rows[i];
@@ -3074,6 +3144,7 @@ public class BehaviorProbe
             text.Append(',').Append(NumOpt(shape.AxisLine));
             text.Append(',').Append(NumOpt(shape.WidthMed));
             text.Append(',').Append(NumOpt(shape.NnMed));
+            text.Append(',').Append(NumOpt(shape.NnP05));
             text.Append(',').Append(Num(shape.Stack));
             text.AppendLine();
         }
@@ -3102,7 +3173,7 @@ public class BehaviorProbe
         {
             "contact", "enemy", "flocks", "pol", "turn", "turnSd",
             "rhoMed", "rhoP90", "thinMed", "fracThin", "cells", "axisHead", "axisLine",
-            "nThin", "widthMed", "nnMed", "stack",
+            "nThin", "widthMed", "nnMed", "nnP05", "stack",
         };
         for (int k = 0; k < kinds.Length; k++)
         {
@@ -3159,7 +3230,7 @@ public class BehaviorProbe
         {
             "contact", "enemy", "flocks", "pol", "turn", "turnSd",
             "rhoMed", "rhoP90", "thinMed", "fracThin", "cells", "axisHead", "axisLine",
-            "nThin", "widthMed", "nnMed", "stack",
+            "nThin", "widthMed", "nnMed", "nnP05", "stack",
         };
         for (int k = 0; k < kinds.Length; k++)
         {
@@ -3339,6 +3410,9 @@ public class BehaviorProbe
             case "nnMed":
                 value = shape.NnMed ?? 0.0;
                 return shape.NnMed.HasValue;
+            case "nnP05":
+                value = shape.NnP05 ?? 0.0;
+                return shape.NnP05.HasValue;
             case "stack":
                 value = shape.Stack;
                 return true;

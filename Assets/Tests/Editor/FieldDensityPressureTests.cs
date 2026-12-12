@@ -457,6 +457,53 @@ public class FieldDensityPressureTests
     }
 
     [Test]
+    public void LoneParticle_JitterOff_ThreeTexels_World128()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        float[] texels = { 0.25f, 0.16f, 0.125f };
+        const float extent = 64f;
+        const float edge = extent - 1e-3f;
+        var positions = new List<Vector2>
+        {
+            new Vector2(edge, 0f),
+            new Vector2(-edge, 0f),
+            new Vector2(0f, edge),
+            new Vector2(0f, -edge),
+            new Vector2(edge, edge),
+            new Vector2(-edge, edge),
+            new Vector2(edge, -edge),
+            new Vector2(-edge, -edge),
+        };
+        var random = new System.Random(1);
+        while (positions.Count < 20)
+        {
+            float x = (float)(-63.0 + random.NextDouble() * 126.0);
+            float z = (float)(-63.0 + random.NextDouble() * 126.0);
+            positions.Add(new Vector2(x, z));
+        }
+
+        for (int t = 0; t < texels.Length; t++)
+        {
+            using (Rig rig = new Rig(new[] { positions[0] }, new[] { 0 }, extent, jitter: false, texel: texels[t]))
+            {
+                rig.Pass.G0 = 25f;
+                rig.Pass.Weight = 0.8f;
+                for (int i = 0; i < positions.Count; i++)
+                {
+                    rig.SetPosition(positions[i]);
+                    rig.ZeroVelocity();
+                    rig.Step();
+                    Vector3 velocity = rig.ReadVelocity()[0];
+                    Assert.LessOrEqual(
+                        new Vector2(velocity.x, velocity.z).magnitude,
+                        1e-5f,
+                        "texel " + texels[t] + " position " + i);
+                }
+            }
+        }
+    }
+
+    [Test]
     public void LoneParticle_JitterOn_TwentyShifts()
     {
         Assume.That(SystemInfo.supportsComputeShaders);
