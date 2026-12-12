@@ -21,6 +21,7 @@ public class BehaviorProbe
     private const string FieldPath = "Assets/Effects/Boids_hash_2teams_field.asset";
     private const string WalkPath = "Assets/Effects/Boids_hash_2teams.asset";
     private const float World = 90f;
+    private static float probeWorld = World;
     private const float Radius = 3f;
     private const int FlockSize = 30;
     private const string ShapeStem = "shape-9696694";
@@ -926,6 +927,102 @@ public class BehaviorProbe
         }
     }
 
+    /// <summary>
+    /// Texel by weight by G0 on the press08 probe. Explicit: 15.1 s times five seeds is not part of EditMode.
+    /// Texel 0.16 uses a 96 m world and disks scaled by 96/90. The asset is not saved.
+    /// </summary>
+    [Test]
+    [Explicit]
+    [Timeout(28800000)]
+    public void SeparationMatrix_FiveSeeds_TwelveVariants()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        AssertSeparationGrid(90f, 0.25f, 360);
+        AssertSeparationGrid(90f, 0.125f, 720);
+        AssertSeparationGrid(96f, 0.16f, 600);
+        AssertSeparationGrid(90f, 1f, 90);
+        AssertSeparationGrid(96f, 1f, 96);
+        bool previous = SessionState.GetBool(MeasureOutput.SessionKey, false);
+        SessionState.SetBool(MeasureOutput.SessionKey, true);
+        var watch = Stopwatch.StartNew();
+        try
+        {
+            string hash = SeparationCodeHash();
+            string temp = TempMeasureDir();
+            Directory.CreateDirectory(temp);
+            double[] times = { 1.0, 2.0, 5.0, 10.0, 15.0 };
+            var all = new List<PressRow>();
+            string[] batch =
+            {
+                "h025-w08-g25", "h025-w12-g25", "h025-w2-g25", "h025-w12-g100",
+                "h016-w08-g25", "h016-w12-g25", "h016-w2-g25", "h016-w12-g100",
+                "h0125-w08-g25", "h0125-w12-g25", "h0125-w2-g25", "h0125-w12-g100",
+                "uncapped", "cap48",
+            };
+            for (int k = 0; k < batch.Length; k++)
+            {
+                bool pictures = batch[k] != "cap48";
+                bool t15 = batch[k] != "uncapped" && batch[k] != "cap48";
+                all.AddRange(RunSeparationKind(batch[k], 60, hash, temp, "sep-partial-" + hash + "-", pictures, t15, times));
+            }
+
+            string[] top = LargestNnMed(all, SeparationKindList(), 60, 4);
+            string pictureDir = MeasureOutput.DirectoryPath();
+            for (int k = 0; k < SeparationKindList().Length; k++)
+            {
+                string kind = SeparationKindList()[k];
+                if (Array.IndexOf(top, kind) >= 0)
+                {
+                    continue;
+                }
+
+                File.Delete(Path.Combine(pictureDir, "img-sep-" + hash + "-" + kind + "-world-t15.png"));
+                File.Delete(Path.Combine(pictureDir, "img-sep-" + hash + "-" + kind + "-zoom-t15.png"));
+            }
+
+            string[] finalists = SeparationFinalists(all, 60);
+            var fps30 = new List<string> { "h025-w08-g25" };
+            for (int i = 0; i < finalists.Length; i++)
+            {
+                if (finalists[i] != "h025-w08-g25")
+                {
+                    fps30.Add(finalists[i]);
+                }
+            }
+
+            for (int i = 0; i < fps30.Count; i++)
+            {
+                all.AddRange(RunSeparationKind(
+                    fps30[i], 30, hash, temp, "sep30-partial-" + hash + "-", false, false, times));
+            }
+
+            watch.Stop();
+            string dir = MeasureOutput.DirectoryPath();
+            Directory.CreateDirectory(dir);
+            File.WriteAllText(Path.Combine(dir, "sep-" + hash + ".csv"), PressToCsv(all), new UTF8Encoding(false));
+            File.WriteAllText(
+                Path.Combine(dir, "sep-" + hash + ".md"),
+                SeparationToMarkdown(all, watch.Elapsed.TotalSeconds, hash, top, finalists),
+                new UTF8Encoding(false));
+            EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(Press08Path);
+            SwarmSource swarm = (SwarmSource)asset.ResolveSource();
+            Assert.AreEqual(12f, swarm.Spawns[0].Radius, 1e-4f);
+            Assert.AreEqual(-22f, swarm.Spawns[0].Center.x, 1e-4f);
+            Assert.AreEqual(0.25f, FindPressure(asset.Passes).PressureTexel, 1e-5f);
+            Assert.AreEqual(40f, FindPressure(asset.Passes).G0, 1e-4f);
+            Assert.Pass(
+                "seconds=" + watch.Elapsed.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture) +
+                " hash=" + hash +
+                " top=" + string.Join(",", top) +
+                " finalists=" + string.Join(",", finalists));
+        }
+        finally
+        {
+            probeWorld = World;
+            SessionState.SetBool(MeasureOutput.SessionKey, previous);
+        }
+    }
+
     private static List<Sample> Run(Variant variant, int fps, int seed, double seconds, double[] times)
     {
         bool field = variant == Variant.FieldK1 || variant == Variant.FieldK3;
@@ -1159,7 +1256,7 @@ public class BehaviorProbe
 
     private static double MinImage(double delta)
     {
-        return delta - World * Math.Round(delta / World, MidpointRounding.AwayFromZero);
+        return delta - probeWorld * Math.Round(delta / probeWorld, MidpointRounding.AwayFromZero);
     }
 
     private static int Find(int[] parent, int index)
@@ -1516,6 +1613,34 @@ public class BehaviorProbe
         return null;
     }
 
+    private static FieldNeighborForcePass FindFieldForce(IReadOnlyList<SimPass> passes)
+    {
+        for (int i = 0; i < passes.Count; i++)
+        {
+            if (passes[i] is FieldNeighborForcePass force)
+            {
+                return force;
+            }
+        }
+
+        Assert.Fail("field force pass missing");
+        return null;
+    }
+
+    private static BoxBoundsPass FindBox(IReadOnlyList<SimPass> passes)
+    {
+        for (int i = 0; i < passes.Count; i++)
+        {
+            if (passes[i] is BoxBoundsPass box)
+            {
+                return box;
+            }
+        }
+
+        Assert.Fail("box bounds pass missing");
+        return null;
+    }
+
     private static BoidNeighborForcePass FindWalk(IReadOnlyList<SimPass> passes)
     {
         for (int i = 0; i < passes.Count; i++)
@@ -1794,7 +1919,7 @@ public class BehaviorProbe
             return (int)Math.Floor((world + 6.0) * (PictureSize / 12.0));
         }
 
-        return (int)Math.Floor((world + 45.0) / 0.1);
+        return (int)Math.Floor((world + probeWorld * 0.5) * (PictureSize / probeWorld));
     }
 
     private static bool TeamColor(int team, out Color32 color)
@@ -2054,9 +2179,10 @@ public class BehaviorProbe
 
     private static double WrapAxis(double value)
     {
-        double local = value + 45.0;
-        double wrapped = local - World * Math.Floor(local / World);
-        return wrapped - 45.0;
+        double half = probeWorld * 0.5;
+        double local = value + half;
+        double wrapped = local - probeWorld * Math.Floor(local / probeWorld);
+        return wrapped - half;
     }
 
     private static Vector2[] Line(int count, double angle)
@@ -2729,7 +2855,8 @@ public class BehaviorProbe
     }
 
     private static List<PressRow> RunPress(
-        string kind, int fps, int seed, double seconds, double[] times, bool writePictures, string picturePrefix)
+        string kind, int fps, int seed, double seconds, double[] times, bool writePictures, string picturePrefix,
+        string pictureCode = null, bool writeT15 = true)
     {
         string path = PressAssetPath(kind);
         EffectAsset copy = UnityEngine.Object.Instantiate(AssetDatabase.LoadAssetAtPath<EffectAsset>(path));
@@ -2740,8 +2867,12 @@ public class BehaviorProbe
         FieldSet fields = new FieldSet();
         CommandBuffer cmd = new CommandBuffer { name = "BehaviorProbePress" };
         GraphicsBuffer teams = null;
+        float savedWorld = probeWorld;
         try
         {
+            probeWorld = TrySeparation(kind, out _, out _, out _, out float separationWorld)
+                ? separationWorld
+                : World;
             SwarmSource swarm = (SwarmSource)copy.ResolveSource();
             swarm.Seed = seed;
             swarm.Setup(particles);
@@ -2824,12 +2955,18 @@ public class BehaviorProbe
                         continue;
                     }
 
-                    string code = g2Kind
-                        ? G2MeasureCode
-                        : kind.StartsWith("press-g25", StringComparison.Ordinal)
-                            || kind.StartsWith("press-mix", StringComparison.Ordinal)
-                            ? Press2MeasureCode
-                            : PressMeasureCode;
+                    if (!writeT15 && Math.Abs(times[i] - 15.0) < 1e-6)
+                    {
+                        continue;
+                    }
+
+                    string code = pictureCode
+                        ?? (g2Kind
+                            ? G2MeasureCode
+                            : kind.StartsWith("press-g25", StringComparison.Ordinal)
+                                || kind.StartsWith("press-mix", StringComparison.Ordinal)
+                                ? Press2MeasureCode
+                                : PressMeasureCode);
                     string stem = picturePrefix + code + "-" + kind + "-";
                     WriteFlockPng(stem + "world-t" + stamp + ".png", RenderWorldPng(now.Position, now.Team));
                     WriteFlockPng(stem + "zoom-t" + stamp + ".png", RenderZoomPng(now.Position, now.Team));
@@ -2840,6 +2977,7 @@ public class BehaviorProbe
         }
         finally
         {
+            probeWorld = savedWorld;
             teams?.Dispose();
             cmd.Release();
             fields.Dispose();
@@ -2889,6 +3027,11 @@ public class BehaviorProbe
             return PressMixPath;
         }
 
+        if (TrySeparation(kind, out _, out _, out _, out _))
+        {
+            return Press08Path;
+        }
+
         throw new ArgumentException("unknown press kind: " + kind);
     }
 
@@ -2916,6 +3059,12 @@ public class BehaviorProbe
             return;
         }
 
+        if (TrySeparation(kind, out _, out _, out _, out _))
+        {
+            ApplySeparation(copy, kind);
+            return;
+        }
+
         FieldNeighborCollectPass collect = FindCollect(copy.Passes);
         if (kind.EndsWith("-K1", StringComparison.Ordinal))
         {
@@ -2924,6 +3073,359 @@ public class BehaviorProbe
         }
 
         Assert.AreEqual(3, collect.RefreshInterval);
+    }
+
+    private static string[] SeparationKindList()
+    {
+        return new[]
+        {
+            "h025-w08-g25", "h025-w12-g25", "h025-w2-g25", "h025-w12-g100",
+            "h016-w08-g25", "h016-w12-g25", "h016-w2-g25", "h016-w12-g100",
+            "h0125-w08-g25", "h0125-w12-g25", "h0125-w2-g25", "h0125-w12-g100",
+        };
+    }
+
+    private static bool TrySeparation(string kind, out float texel, out float weight, out float g0, out float world)
+    {
+        texel = 0.25f;
+        weight = 0.8f;
+        g0 = 25f;
+        world = 90f;
+        switch (kind)
+        {
+            case "h025-w08-g25":
+                return true;
+            case "h025-w12-g25":
+                weight = 1.2f;
+                return true;
+            case "h025-w2-g25":
+                weight = 2f;
+                return true;
+            case "h025-w12-g100":
+                weight = 1.2f;
+                g0 = 100f;
+                return true;
+            case "h016-w08-g25":
+                texel = 0.16f;
+                world = 96f;
+                return true;
+            case "h016-w12-g25":
+                texel = 0.16f;
+                weight = 1.2f;
+                world = 96f;
+                return true;
+            case "h016-w2-g25":
+                texel = 0.16f;
+                weight = 2f;
+                world = 96f;
+                return true;
+            case "h016-w12-g100":
+                texel = 0.16f;
+                weight = 1.2f;
+                g0 = 100f;
+                world = 96f;
+                return true;
+            case "h0125-w08-g25":
+                texel = 0.125f;
+                return true;
+            case "h0125-w12-g25":
+                texel = 0.125f;
+                weight = 1.2f;
+                return true;
+            case "h0125-w2-g25":
+                texel = 0.125f;
+                weight = 2f;
+                return true;
+            case "h0125-w12-g100":
+                texel = 0.125f;
+                weight = 1.2f;
+                g0 = 100f;
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    private static void ApplySeparation(EffectAsset copy, string kind)
+    {
+        Assert.IsTrue(TrySeparation(kind, out float texel, out float weight, out float g0, out float world));
+        float half = world * 0.5f;
+        var extents = new Vector3(half, 0f, half);
+        FieldNeighborCollectPass collect = FindCollect(copy.Passes);
+        Assert.AreEqual(3, collect.RefreshInterval);
+        Assert.AreEqual(1f, collect.TexelSize, 1e-5f);
+        collect.Extents = extents;
+        FindFieldForce(copy.Passes).Extents = extents;
+        FieldDensityPressurePass pressure = FindPressure(copy.Passes);
+        pressure.Extents = extents;
+        pressure.PressureTexel = texel;
+        pressure.Weight = weight;
+        pressure.G0 = g0;
+        pressure.GridUpdateInterval = 1;
+        pressure.ForceInterleave = 1;
+        pressure.Jitter = true;
+        pressure.JitterSeed = 1;
+        FindBox(copy.Passes).Extents = extents;
+        float scale = world / 90f;
+        SwarmSource swarm = (SwarmSource)copy.ResolveSource();
+        Assert.AreEqual(2, swarm.Spawns.Count);
+        swarm.Spawns[0].Radius = 9f * scale;
+        swarm.Spawns[1].Radius = 9f * scale;
+        swarm.Spawns[0].Center = new Vector2(-16f * scale, 0f);
+        swarm.Spawns[1].Center = new Vector2(16f * scale, 0f);
+        Assert.AreEqual(1500, swarm.Spawns[0].Count);
+        Assert.AreEqual(1500, swarm.Spawns[1].Count);
+    }
+
+    private static void AssertSeparationGrid(float world, float texel, int cells)
+    {
+        SpatialHashLayout layout = SpatialHashSet.ComputeLayout(
+            Vector3.zero, new Vector3(world * 0.5f, 0f, world * 0.5f), texel);
+        Assert.AreEqual(cells, layout.Resolution.x, texel + " on " + world);
+        Assert.AreEqual(cells, layout.Resolution.y);
+        Assert.AreEqual(texel, layout.CellSize.x, 1e-5f);
+    }
+
+    private static List<PressRow> RunSeparationKind(
+        string kind, int fps, string hash, string temp, string stem, bool pictures, bool writeT15, double[] times)
+    {
+        List<PressRow> loaded = LoadPressPartialsWithStem(temp, new[] { kind }, stem);
+        if (loaded.Count >= 25)
+        {
+            UnityEngine.Debug.Log("sep resume " + kind + " fps " + fps + " rows " + loaded.Count);
+            return loaded;
+        }
+
+        UnityEngine.Debug.Log("sep run " + kind + " fps " + fps);
+        var rows = new List<PressRow>();
+        for (int seed = 1; seed <= 5; seed++)
+        {
+            rows.AddRange(RunPress(
+                kind, fps, seed, 15.1, times, pictures && seed == 1, "img-sep-", hash, writeT15));
+        }
+
+        Directory.CreateDirectory(temp);
+        File.WriteAllText(Path.Combine(temp, stem + kind + ".csv"), PressToCsv(rows), new UTF8Encoding(false));
+        return rows;
+    }
+
+    private static double MeanKind(List<PressRow> rows, string kind, int fps, double time, string metric)
+    {
+        double sum = 0.0;
+        int count = 0;
+        for (int i = 0; i < rows.Count; i++)
+        {
+            PressRow row = rows[i];
+            if (row.Kind != kind || row.Fps != fps || Math.Abs(row.Time - time) > 1e-6)
+            {
+                continue;
+            }
+
+            if (!TryPress(row, metric, out double value))
+            {
+                continue;
+            }
+
+            sum += value;
+            count++;
+        }
+
+        return count == 0 ? double.NaN : sum / count;
+    }
+
+    private static string[] LargestNnMed(List<PressRow> rows, string[] kinds, int fps, int count)
+    {
+        var ranked = new List<string>(kinds);
+        ranked.Sort((a, b) =>
+        {
+            double left = MeanKind(rows, a, fps, 10.0, "nnMed");
+            double right = MeanKind(rows, b, fps, 10.0, "nnMed");
+            if (double.IsNaN(left))
+            {
+                left = double.NegativeInfinity;
+            }
+
+            if (double.IsNaN(right))
+            {
+                right = double.NegativeInfinity;
+            }
+
+            return right.CompareTo(left);
+        });
+        var top = new string[count];
+        for (int i = 0; i < count; i++)
+        {
+            top[i] = ranked[i];
+        }
+
+        return top;
+    }
+
+    private static string[] SeparationFinalists(List<PressRow> rows, int fps)
+    {
+        string[] kinds = SeparationKindList();
+        double dropletTurn = MeanKind(rows, "h025-w08-g25", fps, 15.0, "turn");
+        var passed = new List<string>();
+        for (int i = 0; i < kinds.Length; i++)
+        {
+            double flocks = MeanKind(rows, kinds[i], fps, 5.0, "flocks");
+            double enemy = MeanKind(rows, kinds[i], fps, 5.0, "enemy");
+            double turn = MeanKind(rows, kinds[i], fps, 15.0, "turn");
+            if (flocks <= 8.0 && enemy <= 2.0 && turn <= 2.0 * dropletTurn)
+            {
+                passed.Add(kinds[i]);
+            }
+        }
+
+        if (passed.Count == 0)
+        {
+            string best = kinds[0];
+            double bestStack = double.PositiveInfinity;
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                double stack = MeanKind(rows, kinds[i], fps, 10.0, "stack");
+                if (stack < bestStack)
+                {
+                    bestStack = stack;
+                    best = kinds[i];
+                }
+            }
+
+            return new[] { best };
+        }
+
+        string[] ranked = LargestNnMed(rows, passed.ToArray(), fps, Math.Min(2, passed.Count));
+        return ranked;
+    }
+
+    private static string SeparationToMarkdown(
+        List<PressRow> rows, double seconds, string hash, string[] top, string[] finalists)
+    {
+        var text = new StringBuilder();
+        text.AppendLine("# Развёртка текселя и давления, малая сцена");
+        text.AppendLine();
+        text.AppendLine(
+            "Длительность 15,1 с. Основа `Boids_hash_2teams_field_press08`, параметры на экземпляре. " +
+            "Мир 90 м, диски R 9 м, центры ±16: тексели 0,25 (360) и 0,125 (720). " +
+            "Тексель 0,16: мир 96 м (600), диски × 96/90, радиус 9,6 м, центры ±17,0667 м, по-прежнему 2 × 1500. " +
+            "Плотность спавна около 5,89 на м² при R 9 и около 5,18 при R 9,6. " +
+            "`GridUpdateInterval` 1, `ForceInterleave` 1, Jitter, `JitterSeed` 1. Грубое поле 1 м, `RefreshInterval` 3. " +
+            "Матрица заняла " + seconds.ToString("0.0", CultureInfo.InvariantCulture).Replace('.', ',') + " с. " +
+            "Хеш кода `" + hash + "`.");
+        text.AppendLine();
+        text.AppendLine(
+            "Сводка по seed, у которых метрика определена. `seedsWithData` — их число. Пустая сводка — прочерк.");
+        text.AppendLine();
+        text.AppendLine("| вариант | FPS | t, с | метрика | среднее | минимум | максимум | seedsWithData |");
+        text.AppendLine("| --- | --- | --- | --- | --- | --- | --- | --- |");
+        string[] metrics =
+        {
+            "contact", "enemy", "flocks", "pol", "turn", "turnSd",
+            "rhoMed", "rhoP90", "thinMed", "fracThin", "cells", "axisHead", "axisLine",
+            "nThin", "widthMed", "nnMed", "nnP05", "stack",
+        };
+        string[] kinds = SeparationKindList();
+        var listed = new List<string>(kinds) { "uncapped", "cap48" };
+        int[] rates = { 60, 30 };
+        double[] stamps = { 1.0, 2.0, 5.0, 10.0, 15.0 };
+        for (int k = 0; k < listed.Count; k++)
+        {
+            for (int r = 0; r < rates.Length; r++)
+            {
+                for (int s = 0; s < stamps.Length; s++)
+                {
+                    for (int m = 0; m < metrics.Length; m++)
+                    {
+                        AppendPressSummary(text, rows, listed[k], rates[r], stamps[s], metrics[m]);
+                    }
+                }
+            }
+        }
+
+        text.AppendLine();
+        text.AppendLine(
+            "Ориентир ADR-065 §5 на 60 кадр/с: `stack`, `nnP05`, `nnMed`, `widthMed`, `cells` при t = 10 с; " +
+            "`contact`, `enemy`, `flocks` при t = 5 с; `turn`, `turnSd` при t = 15 с. " +
+            "`turn/droplet` — отношение к `h025-w08-g25`. Столбец «ориентир» сравнивает числа с порогами §5.");
+        text.AppendLine();
+        text.AppendLine(
+            "| вариант | stack | nnP05 | nnMed | widthMed | cells | contact | enemy | flocks | turn | turnSd | turn/droplet | ориентир |");
+        text.AppendLine("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+        double dropletTurn = MeanKind(rows, "h025-w08-g25", 60, 15.0, "turn");
+        for (int i = 0; i < kinds.Length; i++)
+        {
+            AppendSeparationGate(text, rows, kinds[i], dropletTurn);
+        }
+
+        text.AppendLine();
+        text.Append("Четыре наибольших `nnMed` при t = 10 с, 60 кадр/с: ");
+        text.AppendLine(string.Join(", ", top) + ".");
+        text.Append("Финалисты: ");
+        text.AppendLine(string.Join(", ", finalists) + ".");
+        text.AppendLine();
+        text.AppendLine("Строки по seed лежат в CSV. Вердикта нет.");
+        return text.ToString();
+    }
+
+    private static void AppendSeparationGate(StringBuilder text, List<PressRow> rows, string kind, double dropletTurn)
+    {
+        double stack = MeanKind(rows, kind, 60, 10.0, "stack");
+        double nnP05 = MeanKind(rows, kind, 60, 10.0, "nnP05");
+        double nnMed = MeanKind(rows, kind, 60, 10.0, "nnMed");
+        double width = MeanKind(rows, kind, 60, 10.0, "widthMed");
+        double cells = MeanKind(rows, kind, 60, 10.0, "cells");
+        double contact = MeanKind(rows, kind, 60, 5.0, "contact");
+        double enemy = MeanKind(rows, kind, 60, 5.0, "enemy");
+        double flocks = MeanKind(rows, kind, 60, 5.0, "flocks");
+        double turn = MeanKind(rows, kind, 60, 15.0, "turn");
+        double turnSd = MeanKind(rows, kind, 60, 15.0, "turnSd");
+        bool gate = stack <= 0.02 && nnP05 >= 0.10 && nnMed >= 0.30
+            && contact <= 15.0 && enemy <= 2.0 && flocks <= 8.0;
+        text.Append("| ").Append(kind);
+        text.Append(" | ").Append(Comma(stack));
+        text.Append(" | ").Append(Comma(nnP05));
+        text.Append(" | ").Append(Comma(nnMed));
+        text.Append(" | ").Append(Comma(width));
+        text.Append(" | ").Append(Comma(cells));
+        text.Append(" | ").Append(Comma(contact));
+        text.Append(" | ").Append(Comma(enemy));
+        text.Append(" | ").Append(Comma(flocks));
+        text.Append(" | ").Append(Comma(turn));
+        text.Append(" | ").Append(Comma(turnSd));
+        text.Append(" | ").Append(dropletTurn == 0.0 || double.IsNaN(dropletTurn) ? "" : Comma(turn / dropletTurn));
+        text.Append(" | ").Append(gate ? "да" : "нет");
+        text.AppendLine(" |");
+    }
+
+    private static string SeparationCodeHash()
+    {
+        try
+        {
+            var start = new ProcessStartInfo
+            {
+                FileName = "git",
+                Arguments = "rev-parse --short=7 HEAD",
+                WorkingDirectory = Path.GetFullPath(Path.Combine(Application.dataPath, "..")),
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            };
+            using (Process process = Process.Start(start))
+            {
+                string hash = process.StandardOutput.ReadToEnd().Trim();
+                process.WaitForExit();
+                if (process.ExitCode == 0 && hash.Length >= 7)
+                {
+                    return hash.Substring(0, 7);
+                }
+            }
+        }
+        catch (Exception)
+        {
+        }
+
+        return "unknown";
     }
 
     private static void WritePressPartial(string kind, List<PressRow> rows, string dir, string prefix)
