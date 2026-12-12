@@ -4400,4 +4400,278 @@ public static class M3DDemoTools
         AssetDatabase.CreateAsset(asset, path);
         EditorUtility.SetDirty(asset);
     }
+
+    private static readonly string[] SeparationSceneVariants =
+    {
+        "h016-w08-g25",
+        "h016-w12-g25",
+        "h016-w2-g25",
+        "h016-w12-g10",
+        "h016-w2-g25-nojit",
+    };
+
+    [MenuItem("Tools/M3D/Create Boids Hash Separation Test Effects")]
+    public static void CreateBoidsHashSeparationTestEffects()
+    {
+        if (!AssetDatabase.IsValidFolder(EffectsFolder))
+        {
+            AssetDatabase.CreateFolder("Assets", "Effects");
+        }
+
+        string previous = EditorSceneManager.GetActiveScene().path;
+        var scenes = new string[SeparationSceneVariants.Length * 2];
+        for (int i = 0; i < SeparationSceneVariants.Length; i++)
+        {
+            string name = SeparationSceneVariants[i];
+            ParseSeparationVariant(name, out float texel, out float weight, out float g0, out bool jitter, out float world);
+            float half = world * 0.5f;
+            var smallExtents = new Vector3(half, 0f, half);
+            float scale = world / 90f;
+            string smallAsset = EffectsFolder + "/Boids_hash_2teams_sep_" + name + ".asset";
+            string largeAsset = EffectsFolder + "/Boids_hash_S20k_sep_" + name + ".asset";
+            string smallScene = "Assets/Scenes/Boids_Hash_2Teams_Sep_" + name + ".unity";
+            string largeScene = "Assets/Scenes/Boids_Hash_S20k_Sep_" + name + ".unity";
+            CreateSeparationSmallAsset(smallAsset, smallExtents, texel, weight, g0, jitter, 9f * scale, 16f * scale);
+            CreateSeparationSmallScene(smallScene, smallAsset, half + 1f, "M3D Boids Hash 2 Teams Sep " + name);
+            CreateSeparationLargeAsset(largeAsset, texel, weight, g0, jitter);
+            CreateScaledScene(largeScene, largeAsset, 65f, "M3D Boids Hash S20k Sep " + name);
+            scenes[i * 2] = smallScene;
+            scenes[i * 2 + 1] = largeScene;
+        }
+
+        EnableInBuild(scenes);
+        AssetDatabase.SaveAssets();
+        if (!string.IsNullOrEmpty(previous))
+        {
+            EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+        }
+
+        Debug.Log("M3D: created separation calibration and A2 scenes.");
+    }
+
+    private static void ParseSeparationVariant(
+        string name, out float texel, out float weight, out float g0, out bool jitter, out float world)
+    {
+        jitter = !name.EndsWith("-nojit", System.StringComparison.Ordinal);
+        string body = jitter ? name : name.Substring(0, name.Length - "-nojit".Length);
+        string[] parts = body.Split('-');
+        if (parts.Length != 3)
+        {
+            throw new System.InvalidOperationException("M3D: separation variant " + name);
+        }
+
+        switch (parts[0])
+        {
+            case "h016":
+                texel = 0.16f;
+                world = 96f;
+                break;
+            case "h020":
+                texel = 0.2f;
+                world = 90f;
+                break;
+            default:
+                throw new System.InvalidOperationException("M3D: separation texel " + name);
+        }
+
+        switch (parts[1])
+        {
+            case "w08":
+                weight = 0.8f;
+                break;
+            case "w12":
+                weight = 1.2f;
+                break;
+            case "w2":
+                weight = 2f;
+                break;
+            default:
+                throw new System.InvalidOperationException("M3D: separation weight " + name);
+        }
+
+        switch (parts[2])
+        {
+            case "g5":
+                g0 = 5f;
+                break;
+            case "g10":
+                g0 = 10f;
+                break;
+            case "g25":
+                g0 = 25f;
+                break;
+            case "g100":
+                g0 = 100f;
+                break;
+            default:
+                throw new System.InvalidOperationException("M3D: separation G0 " + name);
+        }
+    }
+
+    private static void CreateSeparationSmallAsset(
+        string path, Vector3 extents, float texel, float weight, float g0, bool jitter, float radius, float centerX)
+    {
+        EffectAsset existing = AssetDatabase.LoadAssetAtPath<EffectAsset>(path);
+        if (existing != null)
+        {
+            AssetDatabase.DeleteAsset(path);
+        }
+
+        EffectAsset asset = ScriptableObject.CreateInstance<EffectAsset>();
+        asset.EditorConfigure(
+            DataSourceKind.Swarm,
+            1f,
+            new SimPass[]
+            {
+                new FieldNeighborCollectPass
+                {
+                    Mode = FieldCollectMode.Scatter,
+                    Center = Vector3.zero,
+                    Extents = extents,
+                    TexelSize = 1f,
+                    RefreshInterval = 3,
+                },
+                new FieldNeighborConvolvePass(),
+                new ClearVelocityPass(),
+                new FieldNeighborForcePass
+                {
+                    Center = Vector3.zero,
+                    Extents = extents,
+                    TexelSize = 1f,
+                },
+                new FieldDensityPressurePass
+                {
+                    Center = Vector3.zero,
+                    Extents = extents,
+                    PressureTexel = texel,
+                    Weight = weight,
+                    G0 = g0,
+                    Jitter = jitter,
+                    JitterSeed = 1,
+                    GridUpdateInterval = 1,
+                    ForceInterleave = 1,
+                },
+                new TeamHeadingSteerPass(),
+                new IntegratePass(),
+                new BoxBoundsPass
+                {
+                    Center = Vector3.zero,
+                    Extents = extents,
+                    Behaviour = BoundsBehaviour.Wrap,
+                },
+                new HeadingToValuePass(),
+            });
+        ConfigureTwoTeamsFieldSource(asset);
+        SwarmSource swarm = (SwarmSource)asset.ResolveSource();
+        swarm.Spawns[0].Count = 1500;
+        swarm.Spawns[1].Count = 1500;
+        swarm.Spawns[0].Radius = radius;
+        swarm.Spawns[1].Radius = radius;
+        swarm.Spawns[0].Center = new Vector2(-centerX, 0f);
+        swarm.Spawns[1].Center = new Vector2(centerX, 0f);
+        SerializedObject so = new SerializedObject(asset);
+        so.FindProperty("particleSize").floatValue = 0.5f;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        AssetDatabase.CreateAsset(asset, path);
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+    }
+
+    private static void CreateSeparationSmallScene(string scenePath, string assetPath, float cameraSize, string hostName)
+    {
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
+        Camera camera = Camera.main;
+        if (camera == null)
+        {
+            throw new System.InvalidOperationException("M3D: separation scene has no main camera.");
+        }
+
+        camera.orthographic = true;
+        camera.orthographicSize = cameraSize;
+        camera.transform.SetPositionAndRotation(new Vector3(0f, 40f, 0f), Quaternion.Euler(90f, 0f, 0f));
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(assetPath);
+        GameObject host = new GameObject(hostName);
+        SimulationWorld world = host.AddComponent<SimulationWorld>();
+        SerializedObject worldSo = new SerializedObject(world);
+        worldSo.FindProperty("effect").objectReferenceValue = asset;
+        worldSo.FindProperty("visualEffect").objectReferenceValue = null;
+        worldSo.FindProperty("inputRouter").objectReferenceValue = null;
+        EnsurePassLibrary(worldSo.FindProperty("passLibrary"));
+        worldSo.ApplyModifiedPropertiesWithoutUndo();
+        EditorSceneManager.SaveScene(scene, scenePath);
+    }
+
+    private static void CreateSeparationLargeAsset(string path, float texel, float weight, float g0, bool jitter)
+    {
+        var extents = new Vector3(64f, 0f, 64f);
+        EffectAsset existing = AssetDatabase.LoadAssetAtPath<EffectAsset>(path);
+        if (existing != null)
+        {
+            AssetDatabase.DeleteAsset(path);
+        }
+
+        EffectAsset asset = ScriptableObject.CreateInstance<EffectAsset>();
+        asset.EditorConfigure(
+            DataSourceKind.Swarm,
+            P400cSimulationSpeed,
+            new SimPass[]
+            {
+                new BuildSpatialHashPass
+                {
+                    Center = Vector3.zero,
+                    Extents = extents,
+                    MinCellSize = 1f,
+                    Wrap = true,
+                    RefreshInterval = 12,
+                    DiagnosticUnused = false,
+                    UseConditionalWrap = false,
+                },
+                new FieldNeighborCollectPass
+                {
+                    Mode = FieldCollectMode.Scatter,
+                    Center = Vector3.zero,
+                    Extents = extents,
+                    TexelSize = 1f,
+                    RefreshInterval = 3,
+                    SortedOrder = true,
+                },
+                new FieldNeighborConvolvePass(),
+                new ClearVelocityPass(),
+                new FieldNeighborForcePass
+                {
+                    Center = Vector3.zero,
+                    Extents = extents,
+                    TexelSize = 1f,
+                    SortedOrder = false,
+                },
+                new FieldDensityPressurePass
+                {
+                    Center = Vector3.zero,
+                    Extents = extents,
+                    PressureTexel = texel,
+                    Weight = weight,
+                    G0 = g0,
+                    Jitter = jitter,
+                    JitterSeed = 1,
+                    SortedOrder = false,
+                    ScatterSorted = true,
+                    GridUpdateInterval = 1,
+                    ForceInterleave = 1,
+                },
+                new TeamHeadingSteerPass(),
+                new IntegratePass(),
+                new BoxBoundsPass
+                {
+                    Center = Vector3.zero,
+                    Extents = extents,
+                    Behaviour = BoundsBehaviour.Wrap,
+                },
+                new HeadingToValuePass(),
+            });
+        ConfigureP400cSource(asset);
+        ApplyScaledSource(asset, 10000, 23f, 32f, 0.5f);
+        AssetDatabase.CreateAsset(asset, path);
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+    }
 }

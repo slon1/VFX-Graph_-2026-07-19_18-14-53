@@ -224,5 +224,35 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Boids_Hash_P522k_Press_Final.unity
     guid: d4ed3a11e0584bf44b997ccbdebe2433
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_2Teams_Sep_h016-w08-g25.unity
+    guid: 382b17024c30a5a43859f4e203b4b258
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_h016-w08-g25.unity
+    guid: 170b1b3773c68284ca2de4889051dbda
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_2Teams_Sep_h016-w12-g25.unity
+    guid: f460ba1a48e493949b25f580231385da
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_h016-w12-g25.unity
+    guid: 80bc9e44bc053e04da59fedaef8d4a91
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_2Teams_Sep_h016-w2-g25.unity
+    guid: ae98243b847879243901e48ecef29a13
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_h016-w2-g25.unity
+    guid: c6a78cbbe1245b8459e24a83e4c212b9
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_2Teams_Sep_h016-w12-g10.unity
+    guid: 85f0f5d3e53f1db4a8beadf7e5f5ea4d
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_h016-w12-g10.unity
+    guid: 6a33ea19e3a17a544a7f9603936db310
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_2Teams_Sep_h016-w2-g25-nojit.unity
+    guid: dfd17bb72b1634b4398caac40be7c259
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_h016-w2-g25-nojit.unity
+    guid: c931877493e8fb643ac8dc729fa0408e
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
