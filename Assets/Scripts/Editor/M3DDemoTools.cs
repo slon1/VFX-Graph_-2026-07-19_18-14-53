@@ -4408,6 +4408,8 @@ public static class M3DDemoTools
         "h016-w2-g25",
         "h016-w12-g10",
         "h016-w2-g25-nojit",
+        "h016-w2-g5",
+        "h020-w2-g5",
     };
 
     [MenuItem("Tools/M3D/Create Boids Hash Separation Test Effects")]
@@ -4419,10 +4421,27 @@ public static class M3DDemoTools
         }
 
         string previous = EditorSceneManager.GetActiveScene().path;
-        var scenes = new string[SeparationSceneVariants.Length * 2];
-        for (int i = 0; i < SeparationSceneVariants.Length; i++)
+        CreateBoidsHashSeparationVariants(SeparationSceneVariants);
+        if (!string.IsNullOrEmpty(previous))
         {
-            string name = SeparationSceneVariants[i];
+            EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+        }
+
+        Debug.Log("M3D: created separation calibration and A2 scenes.");
+    }
+
+    public static void CreateBoidsHashSeparationVariants(params string[] names)
+    {
+        if (!AssetDatabase.IsValidFolder(EffectsFolder))
+        {
+            AssetDatabase.CreateFolder("Assets", "Effects");
+        }
+
+        string previous = EditorSceneManager.GetActiveScene().path;
+        var scenes = new string[names.Length * 2];
+        for (int i = 0; i < names.Length; i++)
+        {
+            string name = names[i];
             ParseSeparationVariant(name, out float texel, out float weight, out float g0, out bool jitter, out float world);
             float half = world * 0.5f;
             var smallExtents = new Vector3(half, 0f, half);
@@ -4445,8 +4464,6 @@ public static class M3DDemoTools
         {
             EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
         }
-
-        Debug.Log("M3D: created separation calibration and A2 scenes.");
     }
 
     private static void ParseSeparationVariant(

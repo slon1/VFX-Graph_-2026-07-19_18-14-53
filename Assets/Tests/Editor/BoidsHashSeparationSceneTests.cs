@@ -20,6 +20,8 @@ public class BoidsHashSeparationSceneTests
         "h016-w2-g25",
         "h016-w12-g10",
         "h016-w2-g25-nojit",
+        "h016-w2-g5",
+        "h020-w2-g5",
     };
 
     private readonly List<EffectAsset> copies = new List<EffectAsset>();
@@ -44,9 +46,10 @@ public class BoidsHashSeparationSceneTests
             string name = Variants[i];
             bool jitter = !name.EndsWith("-nojit", StringComparison.Ordinal);
             float weight = name.Contains("-w2-") ? 2f : name.Contains("-w12-") ? 1.2f : 0.8f;
-            float g0 = name.Contains("-g10") ? 10f : 25f;
-            AssertSmall(Load(SmallAsset(name)), weight, g0, jitter, name);
-            AssertLarge(Load(LargeAsset(name)), weight, g0, jitter, name);
+            float g0 = name.Contains("-g100") ? 100f : name.Contains("-g25") ? 25f : name.Contains("-g10") ? 10f : 5f;
+            float texel = name.StartsWith("h020", StringComparison.Ordinal) ? 0.2f : 0.16f;
+            AssertSmall(Load(SmallAsset(name)), weight, g0, jitter, texel, name);
+            AssertLarge(Load(LargeAsset(name)), weight, g0, jitter, texel, name);
         }
     }
 
@@ -70,7 +73,8 @@ public class BoidsHashSeparationSceneTests
             for (int i = 0; i < Variants.Length; i++)
             {
                 string name = Variants[i];
-                AssertScene(SmallScene(name), 49f);
+                float smallCamera = name.StartsWith("h020", StringComparison.Ordinal) ? 46f : 49f;
+                AssertScene(SmallScene(name), smallCamera);
                 AssertScene(LargeScene(name), 65f);
                 Assert.IsTrue(IsEnabled(SmallScene(name)), name);
                 Assert.IsTrue(IsEnabled(LargeScene(name)), name);
@@ -97,13 +101,15 @@ public class BoidsHashSeparationSceneTests
         }
     }
 
-    private static void AssertSmall(EffectAsset asset, float weight, float g0, bool jitter, string name)
+    private static void AssertSmall(EffectAsset asset, float weight, float g0, bool jitter, float texel, string name)
     {
         Assert.AreEqual(1f, asset.SimulationSpeed, name);
         Assert.AreEqual(0.5f, asset.ParticleSize, name);
         Assert.AreEqual(9, asset.Passes.Count, name);
         Assert.IsFalse(asset.Passes[0] is BuildSpatialHashPass, name);
-        var extents = new Vector3(48f, 0f, 48f);
+        float world = texel == 0.2f ? 90f : 96f;
+        float half = world * 0.5f;
+        var extents = new Vector3(half, 0f, half);
         FieldNeighborCollectPass collect = (FieldNeighborCollectPass)asset.Passes[0];
         Assert.AreEqual(FieldCollectMode.Scatter, collect.Mode, name);
         Assert.AreEqual(1f, collect.TexelSize, name);
@@ -111,20 +117,21 @@ public class BoidsHashSeparationSceneTests
         Assert.IsFalse(collect.SortedOrder, name);
         Assert.AreEqual(extents, collect.Extents, name);
         FieldDensityPressurePass pressure = (FieldDensityPressurePass)asset.Passes[4];
-        AssertPressure(pressure, weight, g0, jitter, extents, false, name);
+        AssertPressure(pressure, texel, weight, g0, jitter, extents, false, name);
         Assert.AreEqual(extents, ((BoxBoundsPass)asset.Passes[7]).Extents, name);
         Assert.AreEqual(BoundsBehaviour.Wrap, ((BoxBoundsPass)asset.Passes[7]).Behaviour, name);
         SwarmSource swarm = (SwarmSource)asset.ResolveSource();
         Assert.AreEqual(1500, swarm.Spawns[0].Count, name);
         Assert.AreEqual(1500, swarm.Spawns[1].Count, name);
-        Assert.AreEqual(9.6f, swarm.Spawns[0].Radius, 1e-4f, name);
-        Assert.AreEqual(-16f * (96f / 90f), swarm.Spawns[0].Center.x, 1e-4f, name);
-        Assert.AreEqual(16f * (96f / 90f), swarm.Spawns[1].Center.x, 1e-4f, name);
+        float scale = world / 90f;
+        Assert.AreEqual(9f * scale, swarm.Spawns[0].Radius, 1e-4f, name);
+        Assert.AreEqual(-16f * scale, swarm.Spawns[0].Center.x, 1e-4f, name);
+        Assert.AreEqual(16f * scale, swarm.Spawns[1].Center.x, 1e-4f, name);
         Assert.AreEqual(1f, swarm.Spawns[0].InitialDirection.x, 1e-4f, name);
         Assert.AreEqual(-1f, swarm.Spawns[1].InitialDirection.x, 1e-4f, name);
     }
 
-    private static void AssertLarge(EffectAsset asset, float weight, float g0, bool jitter, string name)
+    private static void AssertLarge(EffectAsset asset, float weight, float g0, bool jitter, float texel, string name)
     {
         Assert.AreEqual(1f, asset.SimulationSpeed, name);
         Assert.AreEqual(0.5f, asset.ParticleSize, name);
@@ -142,7 +149,7 @@ public class BoidsHashSeparationSceneTests
         Assert.AreEqual(3, collect.RefreshInterval, name);
         Assert.AreEqual(1f, collect.TexelSize, name);
         FieldDensityPressurePass pressure = (FieldDensityPressurePass)asset.Passes[5];
-        AssertPressure(pressure, weight, g0, jitter, extents, true, name);
+        AssertPressure(pressure, texel, weight, g0, jitter, extents, true, name);
         Assert.IsFalse(((FieldNeighborForcePass)asset.Passes[4]).SortedOrder, name);
         SwarmSource swarm = (SwarmSource)asset.ResolveSource();
         Assert.AreEqual(10000, swarm.Spawns[0].Count, name);
@@ -155,9 +162,9 @@ public class BoidsHashSeparationSceneTests
     }
 
     private static void AssertPressure(
-        FieldDensityPressurePass pressure, float weight, float g0, bool jitter, Vector3 extents, bool scatterSorted, string name)
+        FieldDensityPressurePass pressure, float texel, float weight, float g0, bool jitter, Vector3 extents, bool scatterSorted, string name)
     {
-        Assert.AreEqual(0.16f, pressure.PressureTexel, 1e-5f, name);
+        Assert.AreEqual(texel, pressure.PressureTexel, 1e-5f, name);
         Assert.AreEqual(weight, pressure.Weight, 1e-4f, name);
         Assert.AreEqual(g0, pressure.G0, 1e-4f, name);
         Assert.AreEqual(jitter, pressure.Jitter, name);
