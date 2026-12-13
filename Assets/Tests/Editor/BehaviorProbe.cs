@@ -3101,6 +3101,268 @@ public class BehaviorProbe
         Assert.AreEqual(3, collect.RefreshInterval);
     }
 
+    /// <summary>
+    /// S0.d: separation weight, pressure weight, and the stranger multiplier. Explicit.
+    /// </summary>
+    [Test]
+    [Explicit]
+    [Timeout(28800000)]
+    public void SeparationMatrix3_FiveSeeds_EighteenVariants()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        AssertSeparationGrid(96f, 0.16f, 600);
+        bool previous = SessionState.GetBool(MeasureOutput.SessionKey, false);
+        SessionState.SetBool(MeasureOutput.SessionKey, true);
+        var watch = Stopwatch.StartNew();
+        try
+        {
+            RunSeparation3(watch);
+        }
+        finally
+        {
+            probeWorld = World;
+            SessionState.SetBool(MeasureOutput.SessionKey, previous);
+        }
+    }
+
+    private static void RunSeparation3(Stopwatch watch)
+    {
+        string hash = SeparationCodeHash();
+        string temp = TempMeasureDir();
+        Directory.CreateDirectory(temp);
+        double[] times = { 1.0, 2.0, 5.0, 10.0, 15.0 };
+        string[] batch = WeightStudyKinds();
+        var all = new List<PressRow>();
+        for (int k = 0; k < batch.Length; k++)
+        {
+            all.AddRange(RunSeparationKind(
+                batch[k], 60, hash, temp, "sep3-partial-" + hash + "-", true, true, times, "img-sep3-"));
+        }
+
+        string[] shown = PickWeightPictures(all, batch);
+        string pictureDir = MeasureOutput.DirectoryPath();
+        for (int k = 0; k < batch.Length; k++)
+        {
+            if (Array.IndexOf(shown, batch[k]) >= 0)
+            {
+                continue;
+            }
+
+            File.Delete(Path.Combine(pictureDir, "img-sep3-" + hash + "-" + batch[k] + "-world-t15.png"));
+            File.Delete(Path.Combine(pictureDir, "img-sep3-" + hash + "-" + batch[k] + "-zoom-t15.png"));
+        }
+
+        string root = Path.GetFullPath(Path.Combine(Application.dataPath, "..", "DOC", "MEASURE", "p8-field-force"));
+        List<PressRow> prior = LoadCombinedPressCsv(Path.Combine(root, "sep-19d8346.csv"));
+        prior.AddRange(LoadCombinedPressCsv(Path.Combine(root, "sep2-e06cdbf.csv")));
+        watch.Stop();
+        string dir = MeasureOutput.DirectoryPath();
+        Directory.CreateDirectory(dir);
+        File.WriteAllText(Path.Combine(dir, "sep3-" + hash + ".csv"), PressToCsv(all), new UTF8Encoding(false));
+        string best = BestGroup2(all);
+        File.WriteAllText(
+            Path.Combine(dir, "sep3-" + hash + ".md"),
+            Separation3ToMarkdown(all, prior, watch.Elapsed.TotalSeconds, hash, shown, best),
+            new UTF8Encoding(false));
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(Press08Path);
+        Assert.AreEqual(1.2f, asset.Teams[0].SeparationWeight, 1e-4f);
+        Assert.AreEqual(4f, asset.Teams[0].InterGroupSeparationMultiplier, 1e-4f);
+        Assert.Pass(
+            "seconds=" + watch.Elapsed.TotalSeconds.ToString("0.0", CultureInfo.InvariantCulture) +
+            " hash=" + hash +
+            " best=" + best +
+            " shown=" + string.Join(",", shown));
+    }
+
+    private static string[] WeightStudyKinds()
+    {
+        string[] sep = { "1p2", "1p8", "2p1", "3", "4p2", "6", "12" };
+        string[] pressure = { "w2", "w1p2" };
+        var names = new List<string> { "s0d-off-ws1p2-w0", "s0d-off-ws1p8-w0" };
+        for (int i = 0; i < sep.Length; i++)
+        {
+            for (int j = 0; j < pressure.Length; j++)
+            {
+                names.Add("s0d-sep-ws" + sep[i] + "-" + pressure[j]);
+            }
+        }
+
+        names.Add("s0d-sep-ws3-w2-i1");
+        names.Add("s0d-sep-ws12-w2-i1");
+        return names.ToArray();
+    }
+
+    private static string[] PickWeightPictures(List<PressRow> rows, string[] kinds)
+    {
+        var both = new List<string>();
+        var stackOnly = new List<string>();
+        var rest = new List<string>();
+        for (int i = 0; i < kinds.Length; i++)
+        {
+            double stack = MeanKind(rows, kinds[i], 60, 10.0, "stack");
+            double rho = MeanKind(rows, kinds[i], 60, 10.0, "rhoMed");
+            if (stack <= 0.05 && rho <= 6.5)
+            {
+                both.Add(kinds[i]);
+            }
+            else if (stack <= 0.05)
+            {
+                stackOnly.Add(kinds[i]);
+            }
+            else
+            {
+                rest.Add(kinds[i]);
+            }
+        }
+
+        both.Sort((a, b) => TurnOf(rows, a).CompareTo(TurnOf(rows, b)));
+        stackOnly.Sort((a, b) => TurnOf(rows, a).CompareTo(TurnOf(rows, b)));
+        rest.Sort((a, b) => MeanKind(rows, a, 60, 10.0, "stack").CompareTo(MeanKind(rows, b, 60, 10.0, "stack")));
+        var picked = new List<string>();
+        TakeNames(picked, both, 3);
+        TakeNames(picked, stackOnly, 3);
+        TakeNames(picked, rest, 3);
+        return picked.ToArray();
+    }
+
+    private static void TakeNames(List<string> picked, List<string> source, int limit)
+    {
+        for (int i = 0; i < source.Count && picked.Count < limit; i++)
+        {
+            picked.Add(source[i]);
+        }
+    }
+
+    private static double TurnOf(List<PressRow> rows, string kind)
+    {
+        double turn = MeanKind(rows, kind, 60, 15.0, "turn");
+        return double.IsNaN(turn) ? double.PositiveInfinity : turn;
+    }
+
+    private static string BestGroup2(List<PressRow> rows)
+    {
+        var both = new List<string>();
+        var all = new List<string>();
+        string[] kinds = WeightStudyKinds();
+        for (int i = 0; i < kinds.Length; i++)
+        {
+            if (!kinds[i].StartsWith("s0d-sep-", StringComparison.Ordinal) || kinds[i].EndsWith("-i1", StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            all.Add(kinds[i]);
+            double stack = MeanKind(rows, kinds[i], 60, 10.0, "stack");
+            double rho = MeanKind(rows, kinds[i], 60, 10.0, "rhoMed");
+            if (stack <= 0.05 && rho <= 6.5)
+            {
+                both.Add(kinds[i]);
+            }
+        }
+
+        if (both.Count > 0)
+        {
+            both.Sort((a, b) => TurnOf(rows, a).CompareTo(TurnOf(rows, b)));
+            return both[0];
+        }
+
+        all.Sort((a, b) => MeanKind(rows, a, 60, 10.0, "stack").CompareTo(MeanKind(rows, b, 60, 10.0, "stack")));
+        return all[0];
+    }
+
+    private static string Separation3ToMarkdown(
+        List<PressRow> rows, List<PressRow> prior, double seconds, string hash, string[] shown, string best)
+    {
+        var text = new StringBuilder();
+        text.AppendLine("# S0.d, веса разделения и давление h016-w2-g5");
+        text.AppendLine();
+        text.AppendLine(
+            "Длительность 15,1 с, 60 кадр/с, seed 1…5. Мир 96 м, диски R 9,6, центры ±17,07, 2×1500. " +
+            "Давление h = 0,16, G0 = 5, интервалы 1/1, Jitter включён. " +
+            "Матрица заняла " + seconds.ToString("0.0", CultureInfo.InvariantCulture).Replace('.', ',') +
+            " с. Хеш кода `" + hash + "`. Строки сравнения без перезапуска.");
+        text.AppendLine();
+        text.AppendLine(
+            "Веса на экземпляре `EffectAsset.Teams`: `SeparationWeight` → `Weights.x` полевой силы, " +
+            "`InterGroupSeparationMultiplier` → `Radii.w` (потенциал поля `phi = своя + Radii.w·чужая` и `WeightedRho` давления). " +
+            "`FieldEps` = 0,001, `FieldRt` = R / тексель сбора = 3 / 1 = 3. " +
+            "Знаменатель потенциала в коде `R² + FieldEps`, в ADR-065 §2.6 записан `R²`. Обе команды получают один и тот же вес.");
+        text.AppendLine();
+        double uncappedRho = MeanKind(prior, "uncapped", 60, 10.0, "rhoMed");
+        double off12 = MeanKind(rows, "s0d-off-ws1p2-w0", 60, 10.0, "rhoMed");
+        double off18 = MeanKind(rows, "s0d-off-ws1p8-w0", 60, 10.0, "rhoMed");
+        text.Append("Ожидание §2.6 по `rhoMed` на t = 10 с, `uncapped` ").Append(Comma(uncappedRho)).Append(": ");
+        text.Append("`ws1p2` ").Append(Comma(off12)).Append(off12 > uncappedRho ? " выше" : " не выше");
+        text.Append(", `ws1p8` ").Append(Comma(off18)).Append(", разница ").Append(Comma(off18 - uncappedRho)).AppendLine(".");
+        text.AppendLine();
+        text.AppendLine(
+            "| вариант | stack | nnP05 | nnMed | widthMed | cells | rhoMed | contact | enemy | flocks5 | flocks10 | turn | turn×FPS | порог |");
+        text.AppendLine("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+        string[] fresh = QuietNames(rows);
+        for (int i = 0; i < fresh.Length; i++)
+        {
+            AppendWeightRow(text, rows, fresh[i], false);
+        }
+
+        string[] compared = { "cap48", "uncapped", "h016-w2-g5", "h020-w2-g5" };
+        for (int i = 0; i < compared.Length; i++)
+        {
+            AppendWeightRow(text, prior, compared[i], true);
+        }
+
+        text.AppendLine();
+        text.Append("t15: ");
+        for (int i = 0; i < shown.Length; i++)
+        {
+            if (i > 0)
+            {
+                text.Append(", ");
+            }
+
+            text.Append(shown[i]);
+            if (!PassesWeightGate(rows, shown[i]))
+            {
+                text.Append(" (порог не пройден)");
+            }
+        }
+
+        text.AppendLine(".");
+        text.Append("Лучший группы 2: ").Append(best).AppendLine(".");
+        text.AppendLine("Контроль владельца: `s0d-sep-ws12-w2`. Вердикта нет.");
+        return text.ToString();
+    }
+
+    private static bool PassesWeightGate(List<PressRow> rows, string kind)
+    {
+        return MeanKind(rows, kind, 60, 10.0, "stack") <= 0.05
+            && MeanKind(rows, kind, 60, 10.0, "rhoMed") <= 6.5;
+    }
+
+    private static void AppendWeightRow(StringBuilder text, List<PressRow> rows, string kind, bool prior)
+    {
+        text.Append("| ").Append(kind);
+        if (prior)
+        {
+            text.Append(" (ранее)");
+        }
+
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 10.0, "stack")));
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 10.0, "nnP05")));
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 10.0, "nnMed")));
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 10.0, "widthMed")));
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 10.0, "cells")));
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 10.0, "rhoMed")));
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 5.0, "contact")));
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 5.0, "enemy")));
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 5.0, "flocks")));
+        text.Append(" | ").Append(Comma(MeanKind(rows, kind, 60, 10.0, "flocks")));
+        double turn = MeanKind(rows, kind, 60, 15.0, "turn");
+        text.Append(" | ").Append(Comma(turn));
+        text.Append(" | ").Append(Comma(turn * 60.0));
+        text.Append(" | ").Append(PassesWeightGate(rows, kind) ? "да" : "нет");
+        text.AppendLine(" |");
+    }
+
     private static void RunSeparation2(Stopwatch watch)
     {
         string hash = SeparationCodeHash();
@@ -3310,6 +3572,11 @@ public class BehaviorProbe
         weight = 0.8f;
         g0 = 25f;
         world = 90f;
+        if (kind.StartsWith("s0d-", StringComparison.Ordinal))
+        {
+            return ParseWeightStudy(kind, out texel, out weight, out g0, out world);
+        }
+
         switch (kind)
         {
             case "h025-w08-g25":
@@ -3448,6 +3715,64 @@ public class BehaviorProbe
         swarm.Spawns[1].Center = new Vector2(16f * scale, 0f);
         Assert.AreEqual(1500, swarm.Spawns[0].Count);
         Assert.AreEqual(1500, swarm.Spawns[1].Count);
+        if (kind.StartsWith("s0d-", StringComparison.Ordinal))
+        {
+            ApplyWeightStudyTeams(copy, kind);
+        }
+    }
+
+    private static bool ParseWeightStudy(string kind, out float texel, out float weight, out float g0, out float world)
+    {
+        texel = 0.16f;
+        g0 = 5f;
+        world = 96f;
+        weight = 0f;
+        string body = kind;
+        if (body.EndsWith("-i1", StringComparison.Ordinal))
+        {
+            body = body.Substring(0, body.Length - 3);
+        }
+
+        string[] parts = body.Split('-');
+        if (parts.Length != 4 || parts[0] != "s0d" || (parts[1] != "off" && parts[1] != "sep"))
+        {
+            return false;
+        }
+
+        if (!parts[2].StartsWith("ws", StringComparison.Ordinal) || !parts[3].StartsWith("w", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        weight = DecodeStudyToken(parts[3].Substring(1));
+        return true;
+    }
+
+    private static void ApplyWeightStudyTeams(EffectAsset copy, string kind)
+    {
+        bool strangers = kind.EndsWith("-i1", StringComparison.Ordinal);
+        string body = strangers ? kind.Substring(0, kind.Length - 3) : kind;
+        string[] parts = body.Split('-');
+        float separation = DecodeStudyToken(parts[2].Substring(2));
+        float inter = strangers ? 1f : 4f;
+        IReadOnlyList<TeamProfile> teams = copy.Teams;
+        Assert.AreEqual(2, teams.Count, kind);
+        for (int i = 0; i < teams.Count; i++)
+        {
+            TeamProfile profile = teams[i];
+            Assert.AreEqual(0.8f, profile.AlignmentWeight, 1e-4f, kind);
+            Assert.AreEqual(0.6f, profile.CohesionWeight, 1e-4f, kind);
+            Assert.AreEqual(3f, profile.SeparationRadius, 1e-4f, kind);
+            Assert.AreEqual(3f, profile.AlignmentRadius, 1e-4f, kind);
+            Assert.AreEqual(3f, profile.CohesionRadius, 1e-4f, kind);
+            profile.SeparationWeight = separation;
+            profile.InterGroupSeparationMultiplier = inter;
+        }
+    }
+
+    private static float DecodeStudyToken(string token)
+    {
+        return float.Parse(token.Replace('p', '.'), CultureInfo.InvariantCulture);
     }
 
     private static void AssertSeparationGrid(float world, float texel, int cells)
