@@ -24,6 +24,8 @@ public class BoidsHashSeparationSceneTests
         "h020-w2-g5",
         "s0d-sep-ws6-w1p2",
         "s0d-sep-ws12-w2",
+        "s0d-sep-ws1p8-w1p2",
+        "s0d-sep-ws3-w1p2",
     };
 
     private readonly List<EffectAsset> copies = new List<EffectAsset>();
