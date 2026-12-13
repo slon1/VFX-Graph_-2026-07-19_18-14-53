@@ -46,7 +46,6 @@ MonoBehaviour:
   - rid: 3471069433850757204
   - rid: 3471069433850757205
   - rid: 3471069433850757206
-  - rid: 3471069444540727360
   - rid: 3471069433850757207
   - rid: 3471069433850757208
   - rid: 3471069433850757209
@@ -142,11 +141,7 @@ MonoBehaviour:
       m_ColorSpace: -1
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
-  swarmPoints:
-  - positionXZ: {x: 0, y: 0}
-    weight: 0.3
-    radius: 0
-    edge: 0
+  swarmPoints: []
   particleRenderMode: 0
   particleSize: 0.5
   particleColor: {r: 1, g: 1, b: 1, a: 1}
@@ -249,9 +244,5 @@ MonoBehaviour:
         bounce: 0.6
     - rid: 3471069433850757211
       type: {class: HeadingToValuePass, ns: , asm: Assembly-CSharp}
-      data:
-        enabled: 1
-    - rid: 3471069444540727360
-      type: {class: SwarmPointForcePass, ns: , asm: Assembly-CSharp}
       data:
         enabled: 1
