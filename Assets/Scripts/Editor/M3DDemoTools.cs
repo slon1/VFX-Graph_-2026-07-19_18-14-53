@@ -4410,6 +4410,8 @@ public static class M3DDemoTools
         "h016-w2-g25-nojit",
         "h016-w2-g5",
         "h020-w2-g5",
+        "s0d-sep-ws6-w1p2",
+        "s0d-sep-ws12-w2",
     };
 
     [MenuItem("Tools/M3D/Create Boids Hash Separation Test Effects")]
@@ -4454,6 +4456,12 @@ public static class M3DDemoTools
             CreateSeparationSmallScene(smallScene, smallAsset, half + 1f, "M3D Boids Hash 2 Teams Sep " + name);
             CreateSeparationLargeAsset(largeAsset, texel, weight, g0, jitter);
             CreateScaledScene(largeScene, largeAsset, 65f, "M3D Boids Hash S20k Sep " + name);
+            if (name.StartsWith("s0d-", System.StringComparison.Ordinal))
+            {
+                ApplyStudyTeams(smallAsset, name);
+                ApplyStudyTeams(largeAsset, name);
+            }
+
             scenes[i * 2] = smallScene;
             scenes[i * 2 + 1] = largeScene;
         }
@@ -4466,12 +4474,49 @@ public static class M3DDemoTools
         }
     }
 
+    private static void ApplyStudyTeams(string assetPath, string name)
+    {
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(assetPath);
+        bool strangers = name.EndsWith("-i1", System.StringComparison.Ordinal);
+        string body = strangers ? name.Substring(0, name.Length - 3) : name;
+        string[] parts = body.Split('-');
+        float separation = float.Parse(
+            parts[2].Substring(2).Replace('p', '.'),
+            System.Globalization.CultureInfo.InvariantCulture);
+        float inter = strangers ? 1f : 4f;
+        System.Collections.Generic.IReadOnlyList<TeamProfile> teams = asset.Teams;
+        for (int i = 0; i < teams.Count; i++)
+        {
+            teams[i].SeparationWeight = separation;
+            teams[i].InterGroupSeparationMultiplier = inter;
+        }
+
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+    }
+
     private static void ParseSeparationVariant(
         string name, out float texel, out float weight, out float g0, out bool jitter, out float world)
     {
         jitter = !name.EndsWith("-nojit", System.StringComparison.Ordinal);
-        string body = jitter ? name : name.Substring(0, name.Length - "-nojit".Length);
-        string[] parts = body.Split('-');
+        if (name.StartsWith("s0d-", System.StringComparison.Ordinal))
+        {
+            texel = 0.16f;
+            world = 96f;
+            g0 = 5f;
+            jitter = true;
+            string body = name.EndsWith("-i1", System.StringComparison.Ordinal)
+                ? name.Substring(0, name.Length - 3)
+                : name;
+            string[] study = body.Split('-');
+            weight = float.Parse(
+                study[3].Substring(1).Replace('p', '.'),
+                System.Globalization.CultureInfo.InvariantCulture);
+            return;
+        }
+
+        string bodyName = jitter ? name : name.Substring(0, name.Length - "-nojit".Length);
+        string[] parts = bodyName.Split('-');
         if (parts.Length != 3)
         {
             throw new System.InvalidOperationException("M3D: separation variant " + name);

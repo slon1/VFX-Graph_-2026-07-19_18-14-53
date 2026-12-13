@@ -22,6 +22,8 @@ public class BoidsHashSeparationSceneTests
         "h016-w2-g25-nojit",
         "h016-w2-g5",
         "h020-w2-g5",
+        "s0d-sep-ws6-w1p2",
+        "s0d-sep-ws12-w2",
     };
 
     private readonly List<EffectAsset> copies = new List<EffectAsset>();
@@ -45,9 +47,9 @@ public class BoidsHashSeparationSceneTests
         {
             string name = Variants[i];
             bool jitter = !name.EndsWith("-nojit", StringComparison.Ordinal);
-            float weight = name.Contains("-w2-") ? 2f : name.Contains("-w12-") ? 1.2f : 0.8f;
             float g0 = name.Contains("-g100") ? 100f : name.Contains("-g25") ? 25f : name.Contains("-g10") ? 10f : 5f;
             float texel = name.StartsWith("h020", StringComparison.Ordinal) ? 0.2f : 0.16f;
+            float weight = StudyPressureWeight(name);
             AssertSmall(Load(SmallAsset(name)), weight, g0, jitter, texel, name);
             AssertLarge(Load(LargeAsset(name)), weight, g0, jitter, texel, name);
         }
@@ -129,6 +131,7 @@ public class BoidsHashSeparationSceneTests
         Assert.AreEqual(16f * scale, swarm.Spawns[1].Center.x, 1e-4f, name);
         Assert.AreEqual(1f, swarm.Spawns[0].InitialDirection.x, 1e-4f, name);
         Assert.AreEqual(-1f, swarm.Spawns[1].InitialDirection.x, 1e-4f, name);
+        AssertStudyTeams(asset, name);
     }
 
     private static void AssertLarge(EffectAsset asset, float weight, float g0, bool jitter, float texel, string name)
@@ -159,6 +162,43 @@ public class BoidsHashSeparationSceneTests
         Assert.AreEqual(32f, swarm.Spawns[1].Center.x, 1e-4f, name);
         Assert.AreEqual(1f, swarm.Spawns[0].InitialDirection.x, 1e-4f, name);
         Assert.AreEqual(-1f, swarm.Spawns[1].InitialDirection.x, 1e-4f, name);
+        AssertStudyTeams(asset, name);
+    }
+
+    private static float StudyPressureWeight(string name)
+    {
+        if (!name.StartsWith("s0d-", StringComparison.Ordinal))
+        {
+            return name.Contains("-w2-") ? 2f : name.Contains("-w12-") ? 1.2f : 0.8f;
+        }
+
+        string body = name.EndsWith("-i1", StringComparison.Ordinal) ? name.Substring(0, name.Length - 3) : name;
+        string token = body.Split('-')[3].Substring(1).Replace('p', '.');
+        return float.Parse(token, System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    private static void AssertStudyTeams(EffectAsset asset, string name)
+    {
+        float separation = 1.2f;
+        float inter = 4f;
+        if (name.StartsWith("s0d-", StringComparison.Ordinal))
+        {
+            bool strangers = name.EndsWith("-i1", StringComparison.Ordinal);
+            string body = strangers ? name.Substring(0, name.Length - 3) : name;
+            string token = body.Split('-')[2].Substring(2).Replace('p', '.');
+            separation = float.Parse(token, System.Globalization.CultureInfo.InvariantCulture);
+            inter = strangers ? 1f : 4f;
+        }
+
+        IReadOnlyList<TeamProfile> teams = asset.Teams;
+        Assert.AreEqual(2, teams.Count, name);
+        for (int i = 0; i < teams.Count; i++)
+        {
+            Assert.AreEqual(separation, teams[i].SeparationWeight, 1e-4f, name);
+            Assert.AreEqual(inter, teams[i].InterGroupSeparationMultiplier, 1e-4f, name);
+            Assert.AreEqual(0.8f, teams[i].AlignmentWeight, 1e-4f, name);
+            Assert.AreEqual(0.6f, teams[i].CohesionWeight, 1e-4f, name);
+        }
     }
 
     private static void AssertPressure(
