@@ -1,0 +1,221 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Experimental.Rendering;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.RenderGraphModule;
+using UnityEngine.Rendering.Universal;
+
+/// <summary>
+/// Weighted color accumulation (ADR-066). Empty registry skips the pass and the texture.
+/// </summary>
+public sealed class M3DParticleMixFeature : ScriptableRendererFeature
+{
+    private static readonly ProfilingSampler AccumSampler = new ProfilingSampler("M3D.MixAccum");
+    private static readonly ProfilingSampler ResolveSampler = new ProfilingSampler("M3D.MixResolve");
+
+    public static bool Float16BlendSupported { get; private set; }
+
+    public static int LastRecordedPassCount { get; private set; }
+
+    public static void ResetRecordedCountForTests()
+    {
+        LastRecordedPassCount = -1;
+    }
+
+    public static int LastFeatureFrame { get; private set; } = -1;
+
+    public static int LastCameraMsaaSamples { get; private set; }
+
+    [SerializeField] private RenderPassEvent injectionPoint = RenderPassEvent.BeforeRenderingTransparents;
+
+    private MixPass pass;
+    private Material resolveMaterial;
+
+    public override void Create()
+    {
+        GraphicsFormatUsage usage = GraphicsFormatUsage.Blend | GraphicsFormatUsage.Render;
+        Float16BlendSupported = SystemInfo.IsFormatSupported(GraphicsFormat.R16G16B16A16_SFloat, usage);
+        pass = new MixPass();
+        Shader resolve = Shader.Find("M3D/ParticleMixResolve");
+        if (resolve != null)
+        {
+            resolveMaterial = new Material(resolve) { name = "M3D_ParticleMixResolve", hideFlags = HideFlags.HideAndDontSave };
+        }
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        if (resolveMaterial != null)
+        {
+            CoreUtils.Destroy(resolveMaterial);
+            resolveMaterial = null;
+        }
+    }
+
+    public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
+    {
+        CameraType cameraType = renderingData.cameraData.cameraType;
+        if (cameraType != CameraType.Game && cameraType != CameraType.SceneView)
+        {
+            return;
+        }
+
+        if (!Float16BlendSupported || resolveMaterial == null || pass == null || ParticleMixRegistry.Count == 0)
+        {
+            LastRecordedPassCount = 0;
+            return;
+        }
+
+        pass.renderPassEvent = injectionPoint;
+        pass.Setup(resolveMaterial);
+        renderer.EnqueuePass(pass);
+    }
+
+    private sealed class MixPass : ScriptableRenderPass
+    {
+        private readonly List<ParticleMixRegistry.DrawCall> draws = new List<ParticleMixRegistry.DrawCall>();
+        private Material resolveMaterial;
+
+        private sealed class AccumData
+        {
+            public ParticleMixRegistry.DrawCall[] Draws;
+        }
+
+        private sealed class ResolveData
+        {
+            public TextureHandle Accum;
+            public Material Material;
+            public float Gain;
+        }
+
+        public void Setup(Material material)
+        {
+            resolveMaterial = material;
+        }
+
+        public override void RecordRenderGraph(RenderGraph renderGraph, ContextContainer frameData)
+        {
+            ParticleMixRegistry.CopyDraws(draws);
+            if (draws.Count == 0 || resolveMaterial == null)
+            {
+                LastRecordedPassCount = 0;
+                return;
+            }
+
+            UniversalCameraData cameraData = frameData.Get<UniversalCameraData>();
+            UniversalResourceData resources = frameData.Get<UniversalResourceData>();
+            LastCameraMsaaSamples = cameraData.cameraTargetDescriptor.msaaSamples;
+            int fullWidth = Mathf.Max(1, cameraData.cameraTargetDescriptor.width);
+            int fullHeight = Mathf.Max(1, cameraData.cameraTargetDescriptor.height);
+            int recorded = 0;
+            int index = 0;
+            while (index < draws.Count)
+            {
+                ParticleMixResolution resolution = draws[index].Resolution;
+                float gain = draws[index].Gain;
+                int end = index + 1;
+                while (end < draws.Count
+                    && draws[end].Resolution == resolution
+                    && Mathf.Approximately(draws[end].Gain, gain))
+                {
+                    end++;
+                }
+
+                int width = resolution == ParticleMixResolution.Full ? fullWidth : Mathf.Max(1, fullWidth / 2);
+                int height = resolution == ParticleMixResolution.Full ? fullHeight : Mathf.Max(1, fullHeight / 2);
+                TextureDesc desc = new TextureDesc(width, height)
+                {
+                    colorFormat = GraphicsFormat.R16G16B16A16_SFloat,
+                    depthBufferBits = DepthBits.None,
+                    msaaSamples = MSAASamples.None,
+                    clearBuffer = true,
+                    clearColor = Color.clear,
+                    filterMode = FilterMode.Bilinear,
+                    wrapMode = TextureWrapMode.Clamp,
+                    name = "M3D.MixAccum",
+                };
+                TextureHandle accum = renderGraph.CreateTexture(desc);
+                ParticleMixRegistry.DrawCall[] slice = new ParticleMixRegistry.DrawCall[end - index];
+                for (int i = index; i < end; i++)
+                {
+                    slice[i - index] = draws[i];
+                }
+
+                using (IRasterRenderGraphBuilder builder = renderGraph.AddRasterRenderPass<AccumData>(
+                    "M3D.MixAccum", out AccumData accumData, AccumSampler))
+                {
+                    accumData.Draws = slice;
+                    builder.SetRenderAttachment(accum, 0, AccessFlags.Write);
+                    builder.SetRenderFunc(static (AccumData data, RasterGraphContext context) =>
+                    {
+                        ParticleMixRegistry.DrawCall[] batch = data.Draws;
+                        for (int i = 0; i < batch.Length; i++)
+                        {
+                            ParticleMixRegistry.DrawCall draw = batch[i];
+                            if (draw.AccumMaterial == null || draw.InstanceCount <= 0)
+                            {
+                                continue;
+                            }
+
+                            context.cmd.DrawProcedural(
+                                Matrix4x4.identity,
+                                draw.AccumMaterial,
+                                0,
+                                MeshTopology.Triangles,
+                                6,
+                                draw.InstanceCount,
+                                draw.Props);
+                        }
+                    });
+                }
+
+                using (IRasterRenderGraphBuilder builder = renderGraph.AddRasterRenderPass<ResolveData>(
+                    "M3D.MixResolve", out ResolveData resolveData, ResolveSampler))
+                {
+                    resolveData.Accum = accum;
+                    resolveData.Material = resolveMaterial;
+                    resolveData.Gain = gain;
+                    builder.UseTexture(accum, AccessFlags.Read);
+                    builder.SetRenderAttachment(resources.activeColorTexture, 0, AccessFlags.ReadWrite);
+                    builder.SetRenderFunc(static (ResolveData data, RasterGraphContext context) =>
+                    {
+                        data.Material.SetFloat("_MixGain", data.Gain);
+                        data.Material.SetTexture("_AccumTex", data.Accum);
+                        context.cmd.DrawProcedural(
+                            Matrix4x4.identity, data.Material, 0, MeshTopology.Triangles, 3, 1);
+                    });
+                }
+
+                NoteStats(cameraData, slice, width, height);
+                recorded += 2;
+                index = end;
+            }
+
+            LastRecordedPassCount = recorded;
+            LastFeatureFrame = Time.frameCount;
+        }
+
+        private static void NoteStats(
+            UniversalCameraData cameraData, ParticleMixRegistry.DrawCall[] slice, int width, int height)
+        {
+            float m11 = Mathf.Abs(cameraData.camera.projectionMatrix.m11);
+            float pixelWorld = m11 > 1e-8f ? 2f / (m11 * height) : 0f;
+            int instances = 0;
+            float overdraw = 0f;
+            int area = width * height;
+            for (int i = 0; i < slice.Length; i++)
+            {
+                instances += slice[i].InstanceCount;
+                if (pixelWorld <= 0f || area <= 0)
+                {
+                    continue;
+                }
+
+                float sizePx = slice[i].WorldSize / pixelWorld;
+                overdraw += slice[i].InstanceCount * sizePx * sizePx / area;
+            }
+
+            ParticleMixStats.Note(instances, width, height, overdraw);
+        }
+    }
+}
