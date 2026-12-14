@@ -4738,4 +4738,57 @@ public static class M3DDemoTools
         EditorUtility.SetDirty(asset);
         AssetDatabase.SaveAssetIfDirty(asset);
     }
+
+    private const string ParticleBlendSource =
+        EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2.asset";
+
+    [MenuItem("Tools/M3D/Create Particle Blend Test Effects")]
+    public static void CreateParticleBlendTestEffects()
+    {
+        string previous = EditorSceneManager.GetActiveScene().path;
+        string[] scenes =
+        {
+            CreateParticleBlendVariant("r1_alpha_soft", ParticleBlendMode.Alpha, 0.5f, 1f, 2f),
+            CreateParticleBlendVariant("r1_add", ParticleBlendMode.Additive, 0.5f, 1f, 2f),
+            CreateParticleBlendVariant("r1_s025", ParticleBlendMode.Alpha, 0.25f, 1f, 2f),
+        };
+        EnableInBuild(scenes);
+        AssetDatabase.SaveAssets();
+        if (!string.IsNullOrEmpty(previous))
+        {
+            EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+        }
+
+        Debug.Log("M3D: created particle blend test effects.");
+    }
+
+    private static string CreateParticleBlendVariant(
+        string suffix, ParticleBlendMode mode, float size, float softness, float minPixel)
+    {
+        string assetPath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + suffix + ".asset";
+        string scenePath = "Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_" + suffix + ".unity";
+        CopyEffectAsset(ParticleBlendSource, assetPath);
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(assetPath);
+        asset.SetParticleBlend(mode, softness, minPixel);
+        SerializedObject so = new SerializedObject(asset);
+        so.FindProperty("particleSize").floatValue = size;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+        CreateScaledScene(scenePath, assetPath, 65f, "M3D Boids Hash S20k Sep s0d-sep-ws3-w1p2 " + suffix);
+        return scenePath;
+    }
+
+    private static void CopyEffectAsset(string sourcePath, string destPath)
+    {
+        if (AssetDatabase.LoadAssetAtPath<EffectAsset>(destPath) != null)
+        {
+            AssetDatabase.DeleteAsset(destPath);
+        }
+
+        if (!AssetDatabase.CopyAsset(sourcePath, destPath))
+        {
+            throw new System.InvalidOperationException("M3D: failed to copy " + sourcePath);
+        }
+    }
 }
