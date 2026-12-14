@@ -14,6 +14,12 @@ public enum ParticleColorSource
     Direction = 1,
 }
 
+public enum ParticleBlendMode
+{
+    Alpha = 0,
+    Additive = 1,
+}
+
 /// <summary>
 /// One effect = one asset: data source config + field declarations + ordered pass list.
 /// Field resources are declaration-owned (policy C): runtime never auto-creates them.
@@ -40,6 +46,9 @@ public sealed class EffectAsset : ScriptableObject
     [SerializeField, Min(0f)] private float particleValueScale = 1f;
     [SerializeField] private ParticleColorSource particleColorSource = ParticleColorSource.Direction;
     [SerializeField] private Vector3 particleColorAxis = new Vector3(0f, 0f, 1f);
+    [SerializeField] private ParticleBlendMode particleBlendMode = ParticleBlendMode.Alpha;
+    [SerializeField, Range(0f, 1f)] private float particleSoftness;
+    [SerializeField, Min(0f)] private float particleMinPixelSize;
 
     // Legacy flags — migrated into debugFieldQuads via OnValidate, then cleared.
     [SerializeField, HideInInspector] private bool showVelocityFieldQuad;
@@ -96,6 +105,16 @@ public sealed class EffectAsset : ScriptableObject
     public float ParticleValueScale => particleValueScale;
     public ParticleColorSource ParticleColorSource => particleColorSource;
     public Vector3 ParticleColorAxis => particleColorAxis;
+    public ParticleBlendMode ParticleBlendMode => particleBlendMode;
+    public float ParticleSoftness => particleSoftness;
+    public float ParticleMinPixelSize => particleMinPixelSize;
+
+    public void SetParticleBlend(ParticleBlendMode mode, float softness, float minPixelSize)
+    {
+        particleBlendMode = mode;
+        particleSoftness = Mathf.Clamp01(softness);
+        particleMinPixelSize = Mathf.Max(0f, minPixelSize);
+    }
 
     public IDataSource ResolveSource()
     {

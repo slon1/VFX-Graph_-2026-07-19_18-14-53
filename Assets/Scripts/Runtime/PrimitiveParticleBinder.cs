@@ -24,8 +24,15 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     private static readonly int VelocitiesId = Shader.PropertyToID("_Velocities");
     private static readonly int UseDirectionId = Shader.PropertyToID("_UseDirection");
     private static readonly int DirAxisId = Shader.PropertyToID("_DirAxis");
+    private static readonly int SrcBlendId = Shader.PropertyToID("_SrcBlend");
+    private static readonly int DstBlendId = Shader.PropertyToID("_DstBlend");
+    private static readonly int SoftnessId = Shader.PropertyToID("_Softness");
+    private static readonly int MinPixelSizeId = Shader.PropertyToID("_MinPixelSize");
 
     private float size;
+    private ParticleBlendMode blendMode;
+    private float softness;
+    private float minPixelSize;
     private readonly Color color;
     private readonly Gradient gradient;
     private readonly float valueScale;
@@ -85,7 +92,10 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         float valueScale,
         IReadOnlyList<TeamProfile> teams,
         ParticleColorSource colorSource,
-        Vector3 colorAxis)
+        Vector3 colorAxis,
+        ParticleBlendMode blendMode = ParticleBlendMode.Alpha,
+        float softness = 0f,
+        float minPixelSize = 0f)
     {
         this.size = size;
         this.color = color;
@@ -94,13 +104,38 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         this.teams = teams;
         this.colorSource = colorSource;
         this.colorAxis = colorAxis;
+        this.blendMode = blendMode;
+        this.softness = Mathf.Clamp01(softness);
+        this.minPixelSize = Mathf.Max(0f, minPixelSize);
     }
 
     public float Size => size;
 
+    public float Softness => softness;
+
+    public float MinPixelSize => minPixelSize;
+
     public void SetSize(float value)
     {
         size = value;
+    }
+
+    public void SetBlendMode(ParticleBlendMode mode)
+    {
+        blendMode = mode;
+        ApplyMaterialState();
+    }
+
+    public void SetSoftness(float value)
+    {
+        softness = Mathf.Clamp01(value);
+        ApplyMaterialState();
+    }
+
+    public void SetMinPixelSize(float value)
+    {
+        minPixelSize = Mathf.Max(0f, value);
+        ApplyMaterialState();
     }
 
     public void Initialize(SimContext context)
@@ -113,6 +148,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         }
 
         material = new Material(shader) { name = "M3D_ParticleBillboard" };
+        ApplyMaterialState();
         props = new MaterialPropertyBlock();
         instanceCount = context.Particles.Count;
 
@@ -278,6 +314,22 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         }
 
         Graphics.RenderPrimitives(renderParams, MeshTopology.Triangles, 6, instanceCount);
+    }
+
+    private void ApplyMaterialState()
+    {
+        if (material == null)
+        {
+            return;
+        }
+
+        UnityEngine.Rendering.BlendMode destination = blendMode == ParticleBlendMode.Additive
+            ? UnityEngine.Rendering.BlendMode.One
+            : UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha;
+        material.SetInt(SrcBlendId, (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        material.SetInt(DstBlendId, (int)destination);
+        material.SetFloat(SoftnessId, softness);
+        material.SetFloat(MinPixelSizeId, minPixelSize);
     }
 
     public void Dispose()

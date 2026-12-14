@@ -634,7 +634,10 @@ public sealed class SimulationWorld : MonoBehaviour
                 effect.ParticleValueScale,
                 effect.Teams,
                 effect.ParticleColorSource,
-                effect.ParticleColorAxis);
+                effect.ParticleColorAxis,
+                effect.ParticleBlendMode,
+                effect.ParticleSoftness,
+                effect.ParticleMinPixelSize);
             primitiveBinder.Initialize(context);
             binders.Add(primitiveBinder);
             StopVfxPlayback();

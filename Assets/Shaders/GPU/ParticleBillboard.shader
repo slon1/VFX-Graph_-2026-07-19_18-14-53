@@ -5,12 +5,16 @@ Shader "M3D/ParticleBillboard"
         _Size ("Size", Float) = 0.05
         _Color ("Color", Color) = (1,1,1,1)
         _Scale ("Value Scale", Float) = 1
+        [Enum(UnityEngine.Rendering.BlendMode)] _SrcBlend ("Src Blend", Float) = 5
+        [Enum(UnityEngine.Rendering.BlendMode)] _DstBlend ("Dst Blend", Float) = 10
+        _Softness ("Softness", Range(0, 1)) = 0
+        _MinPixelSize ("Min Pixel Size", Float) = 0
     }
 
     SubShader
     {
         Tags { "Queue"="Transparent" "RenderType"="Transparent" "RenderPipeline"="UniversalPipeline" }
-        Blend SrcAlpha OneMinusSrcAlpha
+        Blend [_SrcBlend] [_DstBlend]
         ZWrite Off
         Cull Off
 
@@ -22,6 +26,7 @@ Shader "M3D/ParticleBillboard"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/Shaders/GPU/Includes/ParticlePalette.hlsl"
             #include "Assets/Shaders/GPU/Includes/ParticleDirection.hlsl"
+            #include "Assets/Shaders/GPU/Includes/ParticleMixKernel.hlsl"
 
             StructuredBuffer<float3> _Positions;
             StructuredBuffer<float> _Values;
@@ -37,6 +42,8 @@ Shader "M3D/ParticleBillboard"
             float _TeamCount;
             float _UseDirection;
             float3 _DirAxis;
+            float _Softness;
+            float _MinPixelSize;
 
             static const float2 QuadOffsets[6] =
             {
@@ -48,12 +55,20 @@ Shader "M3D/ParticleBillboard"
             {
                 float4 positionCS : SV_POSITION;
                 nointerpolation float4 color : TEXCOORD0;
+                float2 uv : TEXCOORD1;
+                nointerpolation float energy : TEXCOORD2;
             };
 
             Varyings vert(uint vertexID : SV_VertexID, uint instanceID : SV_InstanceID)
             {
                 float3 centerWS = _Positions[instanceID];
-                float2 offset = QuadOffsets[vertexID % 6] * _Size;
+                float4 centerCS = TransformWorldToHClip(centerWS);
+                float pxWS = centerCS.w * 2.0 / (abs(UNITY_MATRIX_P._m11) * _ScreenParams.y);
+                float minWorld = _MinPixelSize * pxWS;
+                float sizeEff = max(_Size, minWorld);
+                float energy = minWorld > _Size ? (_Size / sizeEff) * (_Size / sizeEff) : 1.0;
+                float2 quad = QuadOffsets[vertexID % 6];
+                float2 offset = quad * sizeEff;
                 float3 right = UNITY_MATRIX_I_V._m00_m10_m20;
                 float3 up = UNITY_MATRIX_I_V._m01_m11_m21;
                 float3 posWS = centerWS + right * offset.x + up * offset.y;
@@ -72,12 +87,17 @@ Shader "M3D/ParticleBillboard"
                 output.positionCS = TransformWorldToHClip(posWS);
                 output.color = ParticlePaletteColor(
                     value, team, _UseLut, _UseTeams, _TeamCount, _Scale, _Color, _LutTex, sampler_LutTex);
+                output.uv = quad;
+                output.energy = energy;
                 return output;
             }
 
             half4 frag(Varyings input) : SV_Target
             {
-                return (half4)input.color;
+                float coverage = lerp(1.0, MixKernel(input.uv), _Softness) * input.energy;
+                half4 color = (half4)input.color;
+                color.a *= (half)coverage;
+                return color;
             }
             ENDHLSL
         }
