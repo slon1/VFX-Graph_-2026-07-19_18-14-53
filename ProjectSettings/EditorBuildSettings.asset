@@ -299,5 +299,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_r1_s025.unity
     guid: 6ddb4c1e9a17fce4895059827b2bbc7d
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_r1_mix_s05.unity
+    guid: c4cca64f85b8dfe48943969c9318853a
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_r1_mix_s10.unity
+    guid: 42d3253d76277a94eba376b983dfaaa4
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_r1_mix_s10_full.unity
+    guid: 1816dade00ec3fa449fa4afd400cd8da
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

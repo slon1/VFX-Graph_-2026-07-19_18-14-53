@@ -4791,4 +4791,40 @@ public static class M3DDemoTools
             throw new System.InvalidOperationException("M3D: failed to copy " + sourcePath);
         }
     }
+
+    [MenuItem("Tools/M3D/Create Particle Mix Demo Effects")]
+    public static void CreateParticleMixDemoEffects()
+    {
+        string previous = EditorSceneManager.GetActiveScene().path;
+        string[] scenes =
+        {
+            CreateParticleMixVariant("r1_mix_s05", 0.5f, ParticleMixResolution.Half),
+            CreateParticleMixVariant("r1_mix_s10", 1f, ParticleMixResolution.Half),
+            CreateParticleMixVariant("r1_mix_s10_full", 1f, ParticleMixResolution.Full),
+        };
+        EnableInBuild(scenes);
+        AssetDatabase.SaveAssets();
+        if (!string.IsNullOrEmpty(previous))
+        {
+            EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+        }
+
+        Debug.Log("M3D: created particle mix demo effects.");
+    }
+
+    private static string CreateParticleMixVariant(string suffix, float size, ParticleMixResolution resolution)
+    {
+        string assetPath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + suffix + ".asset";
+        string scenePath = "Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_" + suffix + ".unity";
+        CopyEffectAsset(ParticleBlendSource, assetPath);
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(assetPath);
+        asset.SetParticleBlend(ParticleBlendMode.Mix, 0f, 0f, 2f, resolution);
+        SerializedObject so = new SerializedObject(asset);
+        so.FindProperty("particleSize").floatValue = size;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+        CreateScaledScene(scenePath, assetPath, 65f, "M3D Boids Hash S20k Sep s0d-sep-ws3-w1p2 " + suffix);
+        return scenePath;
+    }
 }
