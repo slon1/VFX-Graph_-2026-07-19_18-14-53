@@ -18,6 +18,13 @@ public enum ParticleBlendMode
 {
     Alpha = 0,
     Additive = 1,
+    Mix = 2,
+}
+
+public enum ParticleMixResolution
+{
+    Half = 0,
+    Full = 1,
 }
 
 /// <summary>
@@ -49,6 +56,8 @@ public sealed class EffectAsset : ScriptableObject
     [SerializeField] private ParticleBlendMode particleBlendMode = ParticleBlendMode.Alpha;
     [SerializeField, Range(0f, 1f)] private float particleSoftness;
     [SerializeField, Min(0f)] private float particleMinPixelSize;
+    [SerializeField] private float mixGain = 2f;
+    [SerializeField] private ParticleMixResolution mixResolution = ParticleMixResolution.Half;
 
     // Legacy flags — migrated into debugFieldQuads via OnValidate, then cleared.
     [SerializeField, HideInInspector] private bool showVelocityFieldQuad;
@@ -108,12 +117,32 @@ public sealed class EffectAsset : ScriptableObject
     public ParticleBlendMode ParticleBlendMode => particleBlendMode;
     public float ParticleSoftness => particleSoftness;
     public float ParticleMinPixelSize => particleMinPixelSize;
+    public float MixGain => mixGain;
+    public ParticleMixResolution MixResolution => mixResolution;
 
-    public void SetParticleBlend(ParticleBlendMode mode, float softness, float minPixelSize)
+    public void SetParticleBlend(
+        ParticleBlendMode mode,
+        float softness,
+        float minPixelSize,
+        float mixGain = 2f,
+        ParticleMixResolution resolution = ParticleMixResolution.Half)
     {
         particleBlendMode = mode;
         particleSoftness = Mathf.Clamp01(softness);
         particleMinPixelSize = Mathf.Max(0f, minPixelSize);
+        this.mixGain = mixGain;
+        mixResolution = resolution;
+    }
+
+    public System.Collections.Generic.IReadOnlyList<string> ValidateParticleFields()
+    {
+        var errors = new System.Collections.Generic.List<string>();
+        if (mixGain <= 0f)
+        {
+            errors.Add("mixGain must be greater than 0.");
+        }
+
+        return errors;
     }
 
     public IDataSource ResolveSource()

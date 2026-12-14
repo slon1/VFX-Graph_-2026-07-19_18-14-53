@@ -29,10 +29,14 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     private static readonly int SoftnessId = Shader.PropertyToID("_Softness");
     private static readonly int MinPixelSizeId = Shader.PropertyToID("_MinPixelSize");
 
+    private const string MixFeatureWarning = "Mix requires M3DParticleMixFeature";
+
     private float size;
     private ParticleBlendMode blendMode;
     private float softness;
     private float minPixelSize;
+    private float mixGain;
+    private ParticleMixResolution mixResolution;
     private readonly Color color;
     private readonly Gradient gradient;
     private readonly float valueScale;
@@ -41,7 +45,10 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     private Vector3 resolvedAxis;
     private IReadOnlyList<TeamProfile> teams;
     private Material material;
+    private Material accumMaterial;
     private MaterialPropertyBlock props;
+    private bool mixRegistered;
+    private bool mixWarningIssued;
     private RenderParams renderParams;
     private Texture2D lutTexture;
     private Texture2D teamLut;
@@ -95,7 +102,9 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         Vector3 colorAxis,
         ParticleBlendMode blendMode = ParticleBlendMode.Alpha,
         float softness = 0f,
-        float minPixelSize = 0f)
+        float minPixelSize = 0f,
+        float mixGain = 2f,
+        ParticleMixResolution mixResolution = ParticleMixResolution.Half)
     {
         this.size = size;
         this.color = color;
@@ -107,6 +116,8 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         this.blendMode = blendMode;
         this.softness = Mathf.Clamp01(softness);
         this.minPixelSize = Mathf.Max(0f, minPixelSize);
+        this.mixGain = mixGain;
+        this.mixResolution = mixResolution;
     }
 
     public float Size => size;
@@ -123,7 +134,15 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     public void SetBlendMode(ParticleBlendMode mode)
     {
         blendMode = mode;
+        EnsureAccumMaterial();
         ApplyMaterialState();
+        UpdateRegistration();
+    }
+
+    public void SetMix(float gain, ParticleMixResolution resolution)
+    {
+        mixGain = gain;
+        mixResolution = resolution;
     }
 
     public void SetSoftness(float value)
@@ -148,6 +167,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         }
 
         material = new Material(shader) { name = "M3D_ParticleBillboard" };
+        EnsureAccumMaterial();
         ApplyMaterialState();
         props = new MaterialPropertyBlock();
         instanceCount = context.Particles.Count;
@@ -232,6 +252,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
             worldBounds = new Bounds(Vector3.zero, Vector3.one * 1e5f),
             shadowCastingMode = ShadowCastingMode.Off,
         };
+        UpdateRegistration();
     }
 
     public void Execute(SimContext context)
@@ -313,7 +334,77 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
             props.SetFloat(TeamCountId, 1f);
         }
 
+        if (blendMode == ParticleBlendMode.Mix)
+        {
+            if (NeedsAlphaFallback())
+            {
+                if (!mixWarningIssued)
+                {
+                    mixWarningIssued = true;
+                    Debug.LogWarning(MixFeatureWarning);
+                }
+
+                Graphics.RenderPrimitives(renderParams, MeshTopology.Triangles, 6, instanceCount);
+            }
+
+            return;
+        }
+
         Graphics.RenderPrimitives(renderParams, MeshTopology.Triangles, 6, instanceCount);
+    }
+
+    internal bool TryCopyDraw(out ParticleMixRegistry.DrawCall draw)
+    {
+        draw = default;
+        if (blendMode != ParticleBlendMode.Mix || accumMaterial == null || props == null || instanceCount <= 0)
+        {
+            return false;
+        }
+
+        draw.AccumMaterial = accumMaterial;
+        draw.Props = props;
+        draw.InstanceCount = instanceCount;
+        draw.Gain = mixGain;
+        draw.Resolution = mixResolution;
+        draw.WorldSize = size;
+        return true;
+    }
+
+    private void EnsureAccumMaterial()
+    {
+        if (blendMode != ParticleBlendMode.Mix || accumMaterial != null)
+        {
+            return;
+        }
+
+        Shader shader = Shader.Find("M3D/ParticleMixAccum");
+        if (shader == null)
+        {
+            Debug.LogError("PrimitiveParticleBinder: shader 'M3D/ParticleMixAccum' not found.");
+            return;
+        }
+
+        accumMaterial = new Material(shader) { name = "M3D_ParticleMixAccum" };
+    }
+
+    private void UpdateRegistration()
+    {
+        bool shouldRegister = blendMode == ParticleBlendMode.Mix && material != null;
+        if (shouldRegister && !mixRegistered)
+        {
+            ParticleMixRegistry.Register(this);
+            mixRegistered = true;
+        }
+        else if (!shouldRegister && mixRegistered)
+        {
+            ParticleMixRegistry.Unregister(this);
+            mixRegistered = false;
+        }
+    }
+
+    private bool NeedsAlphaFallback()
+    {
+        return Time.frameCount > 2 && M3DParticleMixFeature.LastFeatureFrame < Time.frameCount - 1;
     }
 
     private void ApplyMaterialState()
@@ -330,10 +421,21 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         material.SetInt(DstBlendId, (int)destination);
         material.SetFloat(SoftnessId, softness);
         material.SetFloat(MinPixelSizeId, minPixelSize);
+        if (accumMaterial != null)
+        {
+            accumMaterial.SetFloat(MinPixelSizeId, minPixelSize);
+        }
     }
 
     public void Dispose()
     {
+        if (mixRegistered)
+        {
+            ParticleMixRegistry.Unregister(this);
+            mixRegistered = false;
+        }
+
+        DestroyObject(ref accumMaterial);
         DestroyObject(ref material);
         DestroyObject(ref lutTexture);
         DestroyObject(ref teamLut);

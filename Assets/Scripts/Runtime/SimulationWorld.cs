@@ -16,12 +16,19 @@ public sealed class SimulationWorld : MonoBehaviour
     [SerializeField] private VisualEffect visualEffect;
     [SerializeField] private InputRouter inputRouter;
     [SerializeField] private bool renderParticles = true;
+    [SerializeField] private bool logMixStats;
 
     /// <summary>Probe switch (ADR-034 P1): false skips PrimitiveParticleBinder.Execute. No Rebuild needed.</summary>
     public bool RenderParticles
     {
         get => renderParticles;
         set => renderParticles = value;
+    }
+
+    public bool LogMixStats
+    {
+        get => logMixStats;
+        set => logMixStats = value;
     }
 
     public bool SetRenderedParticleSize(float value)
@@ -68,6 +75,7 @@ public sealed class SimulationWorld : MonoBehaviour
 
     private void OnDisable()
     {
+        ParticleMixStats.LoggingEnabled = false;
         Teardown();
     }
 
@@ -90,6 +98,7 @@ public sealed class SimulationWorld : MonoBehaviour
             return;
         }
 
+        ParticleMixStats.LoggingEnabled = logMixStats;
         float deltaTime = Time.deltaTime * effect.SimulationSpeed;
         simulationTime += deltaTime;
         context.Time = simulationTime;
@@ -325,6 +334,11 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         SetupBinders();
+        System.Collections.Generic.IReadOnlyList<string> renderErrors = effect.ValidateParticleFields();
+        for (int i = 0; i < renderErrors.Count; i++)
+        {
+            Debug.LogWarning("SimulationWorld: " + renderErrors[i], this);
+        }
 
         simulationTime = 0f;
         built = true;
@@ -637,7 +651,9 @@ public sealed class SimulationWorld : MonoBehaviour
                 effect.ParticleColorAxis,
                 effect.ParticleBlendMode,
                 effect.ParticleSoftness,
-                effect.ParticleMinPixelSize);
+                effect.ParticleMinPixelSize,
+                effect.MixGain,
+                effect.MixResolution);
             primitiveBinder.Initialize(context);
             binders.Add(primitiveBinder);
             StopVfxPlayback();
