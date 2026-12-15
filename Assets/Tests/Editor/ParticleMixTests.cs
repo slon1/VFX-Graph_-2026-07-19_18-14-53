@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -232,6 +233,15 @@ public class ParticleMixTests
     }
 
     [Test]
+    public void Feature_PositionMatchesAlphaPath()
+    {
+        Assume.That(SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null);
+        InvalidateRenderers();
+        AssertPosition(new Vector3(-0.5f, 0.5f, 0f), "upper-left");
+        AssertPosition(new Vector3(0.5f, -0.5f, 0f), "lower-right");
+    }
+
+    [Test]
     public void EmptyRegistry_RecordsNoPass()
     {
         Assume.That(M3DParticleMixFeature.Float16BlendSupported || FeatureCreated());
@@ -251,6 +261,190 @@ public class ParticleMixTests
         M3DParticleMixFeature.ResetRecordedCountForTests();
         camera.Render();
         Assert.AreEqual(0, M3DParticleMixFeature.LastRecordedPassCount);
+    }
+
+    private void AssertPosition(Vector3 world, string label)
+    {
+        const float particleSize = 0.2f;
+        ParticleSet one = new ParticleSet();
+        one.EnsureCapacity(1);
+        GraphicsBuffer positionBuffer = one.RegisterAttribute(BuiltinAttributes.Position);
+        positionBuffer.SetData(new[] { world });
+        var readBack = new Vector3[1];
+        positionBuffer.GetData(readBack);
+        Assert.AreEqual(world.x, readBack[0].x, 1e-5f, "position x");
+        Assert.AreEqual(world.y, readBack[0].y, 1e-5f, "position y");
+        FieldSet localFields = new FieldSet();
+        RenderTexture rt = new RenderTexture(RtSize, RtSize, 24, RenderTextureFormat.ARGBHalf)
+        {
+            name = "M3D_MixPosition",
+            hideFlags = HideFlags.HideAndDontSave,
+            filterMode = FilterMode.Point,
+        };
+        rt.Create();
+        owned.Add(rt);
+        GameObject cameraObject = new GameObject("M3D_MixPositionCamera");
+        owned.Add(cameraObject);
+        Camera camera = cameraObject.AddComponent<Camera>();
+        camera.orthographic = true;
+        camera.orthographicSize = OrthoSize;
+        camera.aspect = 1f;
+        camera.nearClipPlane = 0.1f;
+        camera.farClipPlane = 20f;
+        camera.transform.position = new Vector3(0f, 0f, -5f);
+        camera.transform.rotation = Quaternion.identity;
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = Color.clear;
+        camera.targetTexture = rt;
+        camera.allowMSAA = false;
+        camera.cullingMask = 0;
+        camera.enabled = false;
+        PrimitiveParticleBinder alpha = null;
+        PrimitiveParticleBinder mix = null;
+        try
+        {
+            alpha = new PrimitiveParticleBinder(
+                particleSize, Color.white, null, 1f, null, ParticleColorSource.Value, Vector3.forward,
+                ParticleBlendMode.Alpha, 1f, 0f);
+            SimContext context = new SimContext(one, localFields, System.Array.Empty<ComputeShader>(), null);
+            alpha.Initialize(context);
+            alpha.Execute(context);
+            DrawBinder(alpha, camera, rt, 1, positionBuffer);
+            Color[] alphaPixels = Read(rt);
+            Vector2 alphaCenter = Centroid(alphaPixels, label + " alpha");
+            Vector2 expected = ExpectedPixel(world);
+            float alphaError = Vector2.Distance(alphaCenter, expected);
+            Assert.LessOrEqual(
+                alphaError,
+                3f,
+                label + " alpha centroid " + alphaCenter + " expected " + expected + " " + Footprint(alphaPixels));
+
+            mix = new PrimitiveParticleBinder(
+                particleSize, Color.white, null, 1f, null, ParticleColorSource.Value, Vector3.forward,
+                ParticleBlendMode.Mix, 1f, 0f, 2f, ParticleMixResolution.Full);
+            mix.Initialize(context);
+            mix.Execute(context);
+            camera.Render();
+            Color[] mixPixels = Read(rt);
+            Vector2 mixCenter = Centroid(mixPixels, label + " mix");
+            float distance = Vector2.Distance(alphaCenter, mixCenter);
+            Debug.Log(
+                "M3D_R1FIX position " + label +
+                " distance=" + distance.ToString("F4", System.Globalization.CultureInfo.InvariantCulture) +
+                " alpha=" + alphaCenter.ToString("F2") +
+                " mix=" + mixCenter.ToString("F2") +
+                " expected=" + expected.ToString("F2"));
+            Assert.LessOrEqual(distance, 1.5f, label);
+        }
+        finally
+        {
+            RenderTexture.active = null;
+            alpha?.Dispose();
+            mix?.Dispose();
+            one.Dispose();
+            localFields.Dispose();
+        }
+    }
+
+    private static Vector2 ExpectedPixel(Vector3 world)
+    {
+        // GetGPUProjectionMatrix(..., renderIntoTexture: true) flips Y on this target.
+        float x = (world.x / OrthoSize * 0.5f + 0.5f) * RtSize;
+        float y = (-world.y / OrthoSize * 0.5f + 0.5f) * RtSize;
+        return new Vector2(x, y);
+    }
+
+    private static void DrawBinder(
+        PrimitiveParticleBinder binder, Camera camera, RenderTexture rt, int instanceCount, GraphicsBuffer positions)
+    {
+        Material material = (Material)typeof(PrimitiveParticleBinder).GetField(
+            "material", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(binder);
+        material.SetBuffer("_Positions", positions);
+        material.SetFloat("_Size", 0.2f);
+        material.SetColor("_Color", Color.white);
+        material.SetFloat("_Scale", 1f);
+        material.SetFloat("_UseLut", 0f);
+        material.SetFloat("_UseTeams", 0f);
+        material.SetFloat("_UseDirection", 0f);
+        material.SetFloat("_Softness", 1f);
+        material.SetFloat("_MinPixelSize", 0f);
+        material.SetInt("_SrcBlend", (int)BlendMode.One);
+        material.SetInt("_DstBlend", (int)BlendMode.Zero);
+        CommandBuffer cmd = new CommandBuffer { name = "AlphaPosition" };
+        try
+        {
+            Matrix4x4 gpuProj = GL.GetGPUProjectionMatrix(camera.projectionMatrix, true);
+            cmd.SetRenderTarget(rt);
+            cmd.ClearRenderTarget(false, true, Color.clear);
+            cmd.SetViewProjectionMatrices(camera.worldToCameraMatrix, gpuProj);
+            cmd.SetGlobalVector("_ScreenParams", new Vector4(RtSize, RtSize, 1f + 1f / RtSize, 1f + 1f / RtSize));
+            cmd.DrawProcedural(Matrix4x4.identity, material, 0, MeshTopology.Triangles, 6, instanceCount);
+            Graphics.ExecuteCommandBuffer(cmd);
+        }
+        finally
+        {
+            cmd.Release();
+        }
+    }
+
+    private static string Footprint(Color[] pixels)
+    {
+        int count = 0;
+        int minX = RtSize;
+        int minY = RtSize;
+        int maxX = -1;
+        int maxY = -1;
+        float maxAlpha = 0f;
+        int peakX = -1;
+        int peakY = -1;
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            if (pixels[i].a <= 1e-4f)
+            {
+                continue;
+            }
+
+            int x = i % RtSize;
+            int y = i / RtSize;
+            count++;
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+            if (pixels[i].a > maxAlpha)
+            {
+                maxAlpha = pixels[i].a;
+                peakX = x;
+                peakY = y;
+            }
+        }
+
+        return "pixels=" + count + " bounds=(" + minX + "," + minY + ")-(" + maxX + "," + maxY + ") peak=(" +
+            peakX + "," + peakY + ") a=" + maxAlpha.ToString("F3");
+    }
+
+    private static Vector2 Centroid(Color[] pixels, string label)
+    {
+        double weight = 0d;
+        double x = 0d;
+        double y = 0d;
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            float alpha = pixels[i].a;
+            if (alpha <= 1e-4f)
+            {
+                continue;
+            }
+
+            int px = i % RtSize;
+            int py = i / RtSize;
+            weight += alpha;
+            x += alpha * (px + 0.5d);
+            y += alpha * (py + 0.5d);
+        }
+
+        Assert.Greater(weight, 0d, label + " has no alpha");
+        return new Vector2((float)(x / weight), (float)(y / weight));
     }
 
     private static bool FeatureCreated()
