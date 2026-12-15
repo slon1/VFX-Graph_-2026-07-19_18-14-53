@@ -242,6 +242,18 @@ public class ParticleMixTests
     }
 
     [Test]
+    public void Feature_MinPixelCoversFourAccumPixels()
+    {
+        Assume.That(SystemInfo.graphicsDeviceType != GraphicsDeviceType.Null);
+        InvalidateRenderers();
+        string half = MeasureMinPixel(ParticleMixResolution.Half);
+        string full = MeasureMinPixel(ParticleMixResolution.Full);
+        Debug.Log("M3D_R1FIX minpixel " + half + " | " + full);
+        Assert.That(half, Does.Contain("count=4 span=2x2"), half);
+        Assert.That(full, Does.Contain("count=4 span=2x2"), full);
+    }
+
+    [Test]
     public void EmptyRegistry_RecordsNoPass()
     {
         Assume.That(M3DParticleMixFeature.Float16BlendSupported || FeatureCreated());
@@ -344,6 +356,100 @@ public class ParticleMixTests
             one.Dispose();
             localFields.Dispose();
         }
+    }
+
+    private string MeasureMinPixel(ParticleMixResolution resolution)
+    {
+        int accum = resolution == ParticleMixResolution.Full ? RtSize : RtSize / 2;
+        float pixelWorld = 2f * OrthoSize / accum;
+        float particleSize = 0.3f * pixelWorld;
+        ParticleSet one = new ParticleSet();
+        one.EnsureCapacity(1);
+        GraphicsBuffer positions = one.RegisterAttribute(BuiltinAttributes.Position);
+        positions.SetData(new[] { Vector3.zero });
+        FieldSet localFields = new FieldSet();
+        RenderTexture cameraTarget = new RenderTexture(RtSize, RtSize, 24, RenderTextureFormat.ARGBHalf)
+        {
+            name = "M3D_MixMinPixelCamera",
+            hideFlags = HideFlags.HideAndDontSave,
+            filterMode = FilterMode.Point,
+        };
+        cameraTarget.Create();
+        owned.Add(cameraTarget);
+        RenderTexture readback = new RenderTexture(accum, accum, 0, RenderTextureFormat.ARGBHalf)
+        {
+            name = "M3D_MixMinPixelAccum",
+            hideFlags = HideFlags.HideAndDontSave,
+            filterMode = FilterMode.Point,
+        };
+        readback.Create();
+        owned.Add(readback);
+        GameObject cameraObject = new GameObject("M3D_MixMinPixelCamera");
+        owned.Add(cameraObject);
+        Camera camera = cameraObject.AddComponent<Camera>();
+        camera.orthographic = true;
+        camera.orthographicSize = OrthoSize;
+        camera.aspect = 1f;
+        camera.nearClipPlane = 0.1f;
+        camera.farClipPlane = 20f;
+        camera.transform.position = new Vector3(0f, 0f, -5f);
+        camera.transform.rotation = Quaternion.identity;
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = Color.clear;
+        camera.targetTexture = cameraTarget;
+        camera.allowMSAA = false;
+        camera.cullingMask = 0;
+        camera.enabled = false;
+        PrimitiveParticleBinder mix = null;
+        try
+        {
+            mix = new PrimitiveParticleBinder(
+                particleSize, Color.white, null, 1f, null, ParticleColorSource.Value, Vector3.forward,
+                ParticleBlendMode.Mix, 0f, 2f, 2f, resolution);
+            SimContext context = new SimContext(one, localFields, System.Array.Empty<ComputeShader>(), null);
+            mix.Initialize(context);
+            mix.Execute(context);
+            M3DParticleMixFeature.AccumReadback = readback;
+            camera.Render();
+            string footprint = CountAccum(Read(readback), accum, out int count, out int spanX, out int spanY);
+            return resolution + " count=" + count + " span=" + spanX + "x" + spanY + " " + footprint;
+        }
+        finally
+        {
+            M3DParticleMixFeature.AccumReadback = null;
+            RenderTexture.active = null;
+            mix?.Dispose();
+            one.Dispose();
+            localFields.Dispose();
+        }
+    }
+
+    private static string CountAccum(Color[] pixels, int size, out int count, out int spanX, out int spanY)
+    {
+        count = 0;
+        int minX = size;
+        int minY = size;
+        int maxX = -1;
+        int maxY = -1;
+        for (int i = 0; i < pixels.Length; i++)
+        {
+            if (pixels[i].a <= 0f)
+            {
+                continue;
+            }
+
+            int x = i % size;
+            int y = i / size;
+            count++;
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+        }
+
+        spanX = count == 0 ? 0 : maxX - minX + 1;
+        spanY = count == 0 ? 0 : maxY - minY + 1;
+        return "bounds=(" + minX + "," + minY + ")-(" + maxX + "," + maxY + ")";
     }
 
     private static Vector2 ExpectedPixel(Vector3 world)
@@ -635,6 +741,7 @@ public class ParticleMixTests
             cmd.ClearRenderTarget(false, true, Color.clear);
             cmd.SetViewProjectionMatrices(camera.worldToCameraMatrix, gpuProj);
             cmd.SetGlobalVector("_ScreenParams", new Vector4(RtSize, RtSize, 1f + 1f / RtSize, 1f + 1f / RtSize));
+            cmd.SetGlobalVector("_MixTargetSize", new Vector4(RtSize, RtSize, 1f / RtSize, 1f / RtSize));
             cmd.DrawProcedural(Matrix4x4.identity, material, 0, MeshTopology.Triangles, 6, positions.Length);
             Graphics.ExecuteCommandBuffer(cmd);
             return Read(rt);

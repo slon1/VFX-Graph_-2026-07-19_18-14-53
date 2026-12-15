@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.RenderGraphModule;
+using UnityEngine.Rendering.RenderGraphModule.Util;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
@@ -10,6 +11,8 @@ using UnityEngine.Rendering.Universal;
 /// </summary>
 public sealed class M3DParticleMixFeature : ScriptableRendererFeature
 {
+    private static readonly int MixTargetSizeId = Shader.PropertyToID("_MixTargetSize");
+
     private static readonly ProfilingSampler AccumSampler = new ProfilingSampler("M3D.MixAccum");
     private static readonly ProfilingSampler ResolveSampler = new ProfilingSampler("M3D.MixResolve");
 
@@ -25,6 +28,31 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
     public static int LastFeatureFrame { get; private set; } = -1;
 
     public static int LastCameraMsaaSamples { get; private set; }
+
+    private static RenderTexture accumReadback;
+    private static RTHandle accumReadbackHandle;
+
+    /// <summary>
+    /// Test readback of the raw accumulation texture. Null in Play.
+    /// </summary>
+    public static RenderTexture AccumReadback
+    {
+        get => accumReadback;
+        set
+        {
+            if (accumReadbackHandle != null)
+            {
+                accumReadbackHandle.Release();
+                accumReadbackHandle = null;
+            }
+
+            accumReadback = value;
+            if (value != null)
+            {
+                accumReadbackHandle = RTHandles.Alloc(value);
+            }
+        }
+    }
 
     [SerializeField] private RenderPassEvent injectionPoint = RenderPassEvent.BeforeRenderingTransparents;
 
@@ -79,6 +107,8 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
         private sealed class AccumData
         {
             public ParticleMixRegistry.DrawCall[] Draws;
+            public int Width;
+            public int Height;
         }
 
         private sealed class ResolveData
@@ -145,9 +175,15 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
                     "M3D.MixAccum", out AccumData accumData, AccumSampler))
                 {
                     accumData.Draws = slice;
+                    accumData.Width = width;
+                    accumData.Height = height;
                     builder.SetRenderAttachment(accum, 0, AccessFlags.Write);
+                    builder.AllowGlobalStateModification(true);
                     builder.SetRenderFunc(static (AccumData data, RasterGraphContext context) =>
                     {
+                        context.cmd.SetGlobalVector(
+                            MixTargetSizeId,
+                            new Vector4(data.Width, data.Height, 1f / data.Width, 1f / data.Height));
                         ParticleMixRegistry.DrawCall[] batch = data.Draws;
                         for (int i = 0; i < batch.Length; i++)
                         {
@@ -168,6 +204,8 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
                         }
                     });
                 }
+
+                BlitAccumReadback(renderGraph, accum);
 
                 using (IRasterRenderGraphBuilder builder = renderGraph.AddRasterRenderPass<ResolveData>(
                     "M3D.MixResolve", out ResolveData resolveData, ResolveSampler))
@@ -193,6 +231,23 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
 
             LastRecordedPassCount = recorded;
             LastFeatureFrame = Time.frameCount;
+        }
+
+        private static void BlitAccumReadback(RenderGraph renderGraph, TextureHandle accum)
+        {
+            if (accumReadback == null || accumReadbackHandle == null)
+            {
+                return;
+            }
+
+            TextureHandle destination = renderGraph.ImportTexture(accumReadbackHandle);
+            renderGraph.AddBlitPass(
+                accum,
+                destination,
+                Vector2.one,
+                Vector2.zero,
+                filterMode: RenderGraphUtils.BlitFilterMode.ClampNearest,
+                passName: "M3D.MixAccumReadback");
         }
 
         private static void NoteStats(

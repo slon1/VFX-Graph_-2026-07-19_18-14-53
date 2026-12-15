@@ -41,6 +41,7 @@ Shader "M3D/ParticleMixAccum"
             float _UseDirection;
             float3 _DirAxis;
             float _MinPixelSize;
+            float4 _MixTargetSize;
 
             static const float2 QuadOffsets[6] =
             {
@@ -60,7 +61,7 @@ Shader "M3D/ParticleMixAccum"
             {
                 float3 centerWS = _Positions[instanceID];
                 float4 centerCS = TransformWorldToHClip(centerWS);
-                float pxWS = centerCS.w * 2.0 / (abs(UNITY_MATRIX_P._m11) * _ScreenParams.y);
+                float pxWS = centerCS.w * 2.0 / (abs(UNITY_MATRIX_P._m11) * _MixTargetSize.y);
                 float minWorld = _MinPixelSize * pxWS;
                 float sizeEff = max(_Size, minWorld);
                 float energy = minWorld > _Size ? (_Size / sizeEff) * (_Size / sizeEff) : 1.0;
