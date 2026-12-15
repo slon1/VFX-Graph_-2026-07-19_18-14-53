@@ -181,7 +181,7 @@ MonoBehaviour:
   particleColorAxis: {x: 0, y: 0, z: 1}
   particleBlendMode: 2
   particleSoftness: 0
-  particleMinPixelSize: 0
+  particleMinPixelSize: 2
   mixGain: 2
   mixResolution: 0
   showVelocityFieldQuad: 0

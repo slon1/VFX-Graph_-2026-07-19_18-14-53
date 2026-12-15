@@ -47,6 +47,7 @@ public class ParticleMixSceneTests
             Assert.AreEqual(10, asset.Passes.Count, suffix);
             Assert.AreEqual(suffix == "r1_mix_s05" ? 0.5f : 1f, asset.ParticleSize, 1e-5f, suffix);
             Assert.AreEqual(ParticleBlendMode.Mix, asset.ParticleBlendMode, suffix);
+            Assert.AreEqual(2f, asset.ParticleMinPixelSize, 1e-5f, suffix);
             Assert.AreEqual(2f, asset.MixGain, 1e-5f, suffix);
             ParticleMixResolution resolution = suffix == "r1_mix_s10_full"
                 ? ParticleMixResolution.Full
