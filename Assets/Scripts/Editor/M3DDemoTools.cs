@@ -4812,6 +4812,40 @@ public static class M3DDemoTools
         Debug.Log("M3D: created particle mix demo effects.");
     }
 
+    [MenuItem("Tools/M3D/Create Particle Trail Demo Effects")]
+    public static void CreateParticleTrailDemoEffects()
+    {
+        string previous = EditorSceneManager.GetActiveScene().path;
+        string[] scenes =
+        {
+            CreateParticleTrailVariant("r1_mix_s05", "r2_trail_s05", 1.5f),
+            CreateParticleTrailVariant("r1_mix_s10", "r2_trail_s10", 1.5f),
+            CreateParticleTrailVariant("r1_mix_s10", "r2_trail_s10_long", 4f),
+        };
+        EnableInBuild(scenes);
+        AssetDatabase.SaveAssets();
+        if (!string.IsNullOrEmpty(previous))
+        {
+            EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+        }
+
+        Debug.Log("M3D: created particle trail demo effects.");
+    }
+
+    private static string CreateParticleTrailVariant(string sourceSuffix, string suffix, float lifetime)
+    {
+        string sourcePath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + sourceSuffix + ".asset";
+        string assetPath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + suffix + ".asset";
+        string scenePath = "Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_" + suffix + ".unity";
+        CopyEffectAsset(sourcePath, assetPath);
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(assetPath);
+        asset.SetTrail(true, lifetime, 0.6f, 1f, 0.25f, 1, 0f);
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+        CreateScaledScene(scenePath, assetPath, 65f, "M3D Boids Hash S20k Sep s0d-sep-ws3-w1p2 " + suffix);
+        return scenePath;
+    }
+
     private static string CreateParticleMixVariant(string suffix, float size, ParticleMixResolution resolution)
     {
         string assetPath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + suffix + ".asset";
