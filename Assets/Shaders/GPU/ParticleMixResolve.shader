@@ -20,6 +20,7 @@ Shader "M3D/ParticleMixResolve"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/Shaders/GPU/Includes/ParticleMixKernel.hlsl"
+            #include "Assets/Shaders/GPU/Includes/ParticleMixTrail.hlsl"
 
             Texture2D _AccumTex;
             SamplerState sampler_AccumTex;
@@ -43,6 +44,7 @@ Shader "M3D/ParticleMixResolve"
             float4 frag(Varyings input) : SV_Target
             {
                 float4 acc = _AccumTex.SampleLevel(sampler_AccumTex, input.uv, 0);
+                acc = ApplyTrail(acc, input.uv);
                 float3 rgb;
                 float alpha;
                 MixResolve(acc, _MixGain, rgb, alpha);
@@ -64,6 +66,7 @@ Shader "M3D/ParticleMixResolve"
             #pragma fragment frag
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Assets/Shaders/GPU/Includes/ParticleMixKernel.hlsl"
+            #include "Assets/Shaders/GPU/Includes/ParticleMixTrail.hlsl"
 
             Texture2D _AccumTex;
             SamplerState sampler_AccumTex;
@@ -87,6 +90,7 @@ Shader "M3D/ParticleMixResolve"
             float4 frag(Varyings input) : SV_Target
             {
                 float4 acc = _AccumTex.SampleLevel(sampler_AccumTex, input.uv, 0);
+                acc = ApplyTrail(acc, input.uv);
                 float3 rgb;
                 float alpha;
                 MixResolve(acc, _MixGain, rgb, alpha);
