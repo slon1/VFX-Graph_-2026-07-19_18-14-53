@@ -31,6 +31,59 @@ public sealed class SimulationWorld : MonoBehaviour
         set => logMixStats = value;
     }
 
+    private int trailStepIndex;
+    private int trailGeneration;
+    private float pendingTrailDt;
+    private bool trailClockActive;
+    private Action<int, int> trailConfirm;
+
+    public int TrailStepIndex => trailStepIndex;
+
+    public int TrailGeneration => trailGeneration;
+
+    public float PendingTrailDt => pendingTrailDt;
+
+    public void AdvanceTrailStep(float deltaTime)
+    {
+        bool trail = effect != null
+            && effect.TrailEnabled
+            && effect.ParticleBlendMode == ParticleBlendMode.Mix;
+        if (!trail)
+        {
+            pendingTrailDt = 0f;
+            trailClockActive = false;
+            return;
+        }
+
+        if (!trailClockActive)
+        {
+            pendingTrailDt = 0f;
+            trailClockActive = true;
+        }
+
+        if (deltaTime > 0f)
+        {
+            pendingTrailDt += deltaTime;
+            trailStepIndex++;
+        }
+    }
+
+    public void ConfirmTrailStep(int confirmedStep, int confirmedGeneration)
+    {
+        if (confirmedGeneration == trailGeneration && confirmedStep == trailStepIndex)
+        {
+            pendingTrailDt = 0f;
+        }
+    }
+
+    public void NextTrailGeneration()
+    {
+        trailGeneration++;
+        pendingTrailDt = 0f;
+        trailStepIndex = 0;
+        trailClockActive = false;
+    }
+
     public bool SetRenderedParticleSize(float value)
     {
         bool applied = false;
@@ -87,6 +140,7 @@ public sealed class SimulationWorld : MonoBehaviour
     /// <summary>Rebuilds the whole world without restarting Play Mode.</summary>
     public void Rebuild()
     {
+        NextTrailGeneration();
         Teardown();
         Build();
     }
@@ -100,6 +154,7 @@ public sealed class SimulationWorld : MonoBehaviour
 
         ParticleMixStats.LoggingEnabled = logMixStats;
         float deltaTime = Time.deltaTime * effect.SimulationSpeed;
+        AdvanceTrailStep(deltaTime);
         simulationTime += deltaTime;
         context.Time = simulationTime;
 
@@ -170,6 +225,7 @@ public sealed class SimulationWorld : MonoBehaviour
 
         Graphics.ExecuteCommandBuffer(commandBuffer);
 
+        PushTrailFrame();
         for (int i = 0; i < binders.Count; i++)
         {
             if (!renderParticles && binders[i] is PrimitiveParticleBinder)
@@ -178,6 +234,42 @@ public sealed class SimulationWorld : MonoBehaviour
             }
 
             binders[i].Execute(context);
+        }
+    }
+
+    private void PushTrailFrame()
+    {
+        if (effect == null)
+        {
+            return;
+        }
+
+        if (trailConfirm == null)
+        {
+            trailConfirm = ConfirmTrailStep;
+        }
+
+        TrailBounds.TryGet(effect, out Vector3 center, out Vector3 extents);
+        for (int i = 0; i < binders.Count; i++)
+        {
+            if (binders[i] is PrimitiveParticleBinder binder)
+            {
+                binder.SetTrail(
+                    effect.TrailEnabled,
+                    effect.TrailLifetime,
+                    effect.TrailIntensity,
+                    effect.TrailSizeScale,
+                    effect.TrailTexelSize,
+                    effect.TrailSampleStride,
+                    effect.TrailPlaneY);
+                binder.SetTrailFrame(
+                    pendingTrailDt,
+                    trailStepIndex,
+                    trailGeneration,
+                    center,
+                    extents,
+                    trailConfirm);
+            }
         }
     }
 

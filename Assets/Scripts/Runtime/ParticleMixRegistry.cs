@@ -13,6 +13,19 @@ public static class ParticleMixRegistry
         public float Gain;
         public ParticleMixResolution Resolution;
         public float WorldSize;
+        public bool TrailEnabled;
+        public float TrailLifetime;
+        public float TrailIntensity;
+        public float TrailSizeScale;
+        public float TrailTexelSize;
+        public int TrailSampleStride;
+        public float TrailPlaneY;
+        public float TrailDt;
+        public int TrailStep;
+        public int TrailGeneration;
+        public UnityEngine.Vector3 TrailCenter;
+        public UnityEngine.Vector3 TrailExtents;
+        public System.Action<int, int> TrailConfirm;
     }
 
     private static readonly List<PrimitiveParticleBinder> Entries = new List<PrimitiveParticleBinder>();

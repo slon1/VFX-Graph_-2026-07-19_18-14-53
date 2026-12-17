@@ -58,6 +58,13 @@ public sealed class EffectAsset : ScriptableObject
     [SerializeField, Min(0f)] private float particleMinPixelSize;
     [SerializeField] private float mixGain = 2f;
     [SerializeField] private ParticleMixResolution mixResolution = ParticleMixResolution.Half;
+    [SerializeField] private bool trailEnabled;
+    [SerializeField] private float trailLifetime = 1.5f;
+    [SerializeField] private float trailIntensity = 0.6f;
+    [SerializeField] private float trailSizeScale = 1f;
+    [SerializeField] private float trailTexelSize = 0.25f;
+    [SerializeField] private int trailSampleStride = 1;
+    [SerializeField] private float trailPlaneY;
 
     // Legacy flags — migrated into debugFieldQuads via OnValidate, then cleared.
     [SerializeField, HideInInspector] private bool showVelocityFieldQuad;
@@ -119,6 +126,13 @@ public sealed class EffectAsset : ScriptableObject
     public float ParticleMinPixelSize => particleMinPixelSize;
     public float MixGain => mixGain;
     public ParticleMixResolution MixResolution => mixResolution;
+    public bool TrailEnabled => trailEnabled;
+    public float TrailLifetime => trailLifetime;
+    public float TrailIntensity => trailIntensity;
+    public float TrailSizeScale => trailSizeScale;
+    public float TrailTexelSize => trailTexelSize;
+    public int TrailSampleStride => trailSampleStride;
+    public float TrailPlaneY => trailPlaneY;
 
     public void SetParticleBlend(
         ParticleBlendMode mode,
@@ -134,12 +148,55 @@ public sealed class EffectAsset : ScriptableObject
         mixResolution = resolution;
     }
 
+    public void SetTrail(
+        bool enabled,
+        float lifetime,
+        float intensity,
+        float sizeScale,
+        float texelSize,
+        int sampleStride,
+        float planeY)
+    {
+        trailEnabled = enabled;
+        trailLifetime = lifetime;
+        trailIntensity = intensity;
+        trailSizeScale = sizeScale;
+        trailTexelSize = texelSize;
+        trailSampleStride = sampleStride;
+        trailPlaneY = planeY;
+    }
+
     public System.Collections.Generic.IReadOnlyList<string> ValidateParticleFields()
     {
         var errors = new System.Collections.Generic.List<string>();
         if (mixGain <= 0f)
         {
             errors.Add("mixGain must be greater than 0.");
+        }
+
+        if (trailLifetime <= 0f)
+        {
+            errors.Add("trailLifetime must be greater than 0.");
+        }
+
+        if (trailIntensity < 0f)
+        {
+            errors.Add("trailIntensity must be greater than or equal to 0.");
+        }
+
+        if (trailSizeScale <= 0f)
+        {
+            errors.Add("trailSizeScale must be greater than 0.");
+        }
+
+        if (trailTexelSize < 0.05f || trailTexelSize > 2f)
+        {
+            errors.Add("trailTexelSize must be between 0.05 and 2.");
+        }
+
+        if (trailSampleStride < 1)
+        {
+            errors.Add("trailSampleStride must be greater than or equal to 1.");
         }
 
         return errors;

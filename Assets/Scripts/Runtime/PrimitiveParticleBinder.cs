@@ -30,6 +30,9 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     private static readonly int MinPixelSizeId = Shader.PropertyToID("_MinPixelSize");
 
     private const string MixFeatureWarning = "Mix requires M3DParticleMixFeature";
+    private const string TrailMixWarning = "trails require Mix";
+
+    private static bool trailMixWarningIssued;
 
     private float size;
     private ParticleBlendMode blendMode;
@@ -37,6 +40,20 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     private float minPixelSize;
     private float mixGain;
     private ParticleMixResolution mixResolution;
+    private bool trailRequested;
+    private bool trailEnabled;
+    private float trailLifetime = 1.5f;
+    private float trailIntensity = 0.6f;
+    private float trailSizeScale = 1f;
+    private float trailTexelSize = 0.25f;
+    private int trailSampleStride = 1;
+    private float trailPlaneY;
+    private float trailDt;
+    private int trailStep;
+    private int trailGeneration;
+    private Vector3 trailCenter;
+    private Vector3 trailExtents;
+    private Action<int, int> trailConfirm;
     private readonly Color color;
     private readonly Gradient gradient;
     private readonly float valueScale;
@@ -136,6 +153,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         blendMode = mode;
         EnsureAccumMaterial();
         ApplyMaterialState();
+        ApplyTrailGate();
         UpdateRegistration();
     }
 
@@ -143,6 +161,46 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     {
         mixGain = gain;
         mixResolution = resolution;
+    }
+
+    public void SetTrail(
+        bool enabled,
+        float lifetime,
+        float intensity,
+        float sizeScale,
+        float texelSize,
+        int sampleStride,
+        float planeY)
+    {
+        trailRequested = enabled;
+        trailLifetime = lifetime;
+        trailIntensity = intensity;
+        trailSizeScale = sizeScale;
+        trailTexelSize = texelSize;
+        trailSampleStride = sampleStride;
+        trailPlaneY = planeY;
+        ApplyTrailGate();
+    }
+
+    public void SetTrailFrame(
+        float dt,
+        int step,
+        int generation,
+        Vector3 center,
+        Vector3 extents,
+        Action<int, int> confirm)
+    {
+        trailDt = dt;
+        trailStep = step;
+        trailGeneration = generation;
+        trailCenter = center;
+        trailExtents = extents;
+        trailConfirm = confirm;
+    }
+
+    public static void ResetTrailWarningForTests()
+    {
+        trailMixWarningIssued = false;
     }
 
     public void SetSoftness(float value)
@@ -367,7 +425,37 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         draw.Gain = mixGain;
         draw.Resolution = mixResolution;
         draw.WorldSize = size;
+        draw.TrailEnabled = trailEnabled;
+        draw.TrailLifetime = trailLifetime;
+        draw.TrailIntensity = trailIntensity;
+        draw.TrailSizeScale = trailSizeScale;
+        draw.TrailTexelSize = trailTexelSize;
+        draw.TrailSampleStride = trailSampleStride;
+        draw.TrailPlaneY = trailPlaneY;
+        draw.TrailDt = trailDt;
+        draw.TrailStep = trailStep;
+        draw.TrailGeneration = trailGeneration;
+        draw.TrailCenter = trailCenter;
+        draw.TrailExtents = trailExtents;
+        draw.TrailConfirm = trailConfirm;
         return true;
+    }
+
+    private void ApplyTrailGate()
+    {
+        if (trailRequested && blendMode != ParticleBlendMode.Mix)
+        {
+            if (!trailMixWarningIssued)
+            {
+                trailMixWarningIssued = true;
+                Debug.LogWarning(TrailMixWarning);
+            }
+
+            trailEnabled = false;
+            return;
+        }
+
+        trailEnabled = trailRequested;
     }
 
     private void EnsureAccumMaterial()
