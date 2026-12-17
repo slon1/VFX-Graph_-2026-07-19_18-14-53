@@ -57,6 +57,7 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
     [SerializeField] private RenderPassEvent injectionPoint = RenderPassEvent.BeforeRenderingTransparents;
 
     private MixPass pass;
+    private M3DTrailPersistProbePass probePass;
     private Material resolveMaterial;
 
     public override void Create()
@@ -64,6 +65,7 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
         GraphicsFormatUsage usage = GraphicsFormatUsage.Blend | GraphicsFormatUsage.Render;
         Float16BlendSupported = SystemInfo.IsFormatSupported(GraphicsFormat.R16G16B16A16_SFloat, usage);
         pass = new MixPass();
+        probePass = new M3DTrailPersistProbePass();
         Shader resolve = Shader.Find("M3D/ParticleMixResolve");
         if (resolve != null)
         {
@@ -78,6 +80,8 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
             CoreUtils.Destroy(resolveMaterial);
             resolveMaterial = null;
         }
+
+        M3DTrailPersistProbe.Release();
     }
 
     public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
@@ -86,6 +90,16 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
         if (cameraType != CameraType.Game && cameraType != CameraType.SceneView)
         {
             return;
+        }
+
+        if (M3DTrailPersistProbe.Enabled && probePass != null)
+        {
+            M3DTrailPersistProbe.Ensure();
+            if (M3DTrailPersistProbe.Ready)
+            {
+                probePass.renderPassEvent = injectionPoint;
+                renderer.EnqueuePass(probePass);
+            }
         }
 
         if (!Float16BlendSupported || resolveMaterial == null || pass == null || ParticleMixRegistry.Count == 0)
