@@ -82,6 +82,7 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
         }
 
         M3DTrailPersistProbe.Release();
+        M3DTrailUpdate.Release();
     }
 
     public override void AddRenderPasses(ScriptableRenderer renderer, ref RenderingData renderingData)
@@ -130,6 +131,7 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
             public TextureHandle Accum;
             public Material Material;
             public float Gain;
+            public M3DTrailUpdate.Binding Trail;
         }
 
         public void Setup(Material material)
@@ -143,8 +145,11 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
             if (draws.Count == 0 || resolveMaterial == null)
             {
                 LastRecordedPassCount = 0;
+                M3DTrailUpdate.Release();
                 return;
             }
+
+            M3DTrailUpdate.Binding trail = M3DTrailUpdate.Record(renderGraph, draws);
 
             UniversalCameraData cameraData = frameData.Get<UniversalCameraData>();
             UniversalResourceData resources = frameData.Get<UniversalResourceData>();
@@ -227,12 +232,28 @@ public sealed class M3DParticleMixFeature : ScriptableRendererFeature
                     resolveData.Accum = accum;
                     resolveData.Material = resolveMaterial;
                     resolveData.Gain = gain;
+                    resolveData.Trail = trail;
                     builder.UseTexture(accum, AccessFlags.Read);
+                    if (trail.Enabled)
+                    {
+                        builder.UseTexture(trail.Texture, AccessFlags.Read);
+                    }
+
                     builder.SetRenderAttachment(resources.activeColorTexture, 0, AccessFlags.ReadWrite);
                     builder.SetRenderFunc(static (ResolveData data, RasterGraphContext context) =>
                     {
                         data.Material.SetFloat("_MixGain", data.Gain);
                         data.Material.SetTexture("_AccumTex", data.Accum);
+                        if (data.Trail != null && data.Trail.Enabled)
+                        {
+                            data.Material.SetTexture("_TrailTex", data.Trail.Texture);
+                            data.Material.SetVector("_TrailParams", data.Trail.Params);
+                            data.Material.SetVector("_TrailParams2", data.Trail.Params2);
+                        }
+                        else
+                        {
+                            data.Material.SetVector("_TrailParams2", Vector4.zero);
+                        }
                         context.cmd.DrawProcedural(
                             Matrix4x4.identity, data.Material, 0, MeshTopology.Triangles, 3, 1);
                     });

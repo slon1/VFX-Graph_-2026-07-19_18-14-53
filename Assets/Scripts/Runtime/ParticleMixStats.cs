@@ -14,6 +14,19 @@ public static class ParticleMixStats
 
     public static float LastOverdraw { get; private set; }
 
+    public static int LastTrailWidth { get; private set; }
+
+    public static int LastTrailHeight { get; private set; }
+
+    public static int LastTrailInstances { get; private set; }
+
+    public static void NoteTrail(int width, int height, int instances)
+    {
+        LastTrailWidth = width;
+        LastTrailHeight = height;
+        LastTrailInstances = instances;
+    }
+
     public static void Note(int instances, int width, int height, float overdraw)
     {
         LastInstanceCount = instances;
@@ -28,6 +41,8 @@ public static class ParticleMixStats
         Debug.Log(
             "M3D_MIXSTATS instances=" + instances +
             " accum=" + width + "x" + height +
-            " overdraw=" + overdraw.ToString("F4", CultureInfo.InvariantCulture));
+            " overdraw=" + overdraw.ToString("F4", CultureInfo.InvariantCulture) +
+            " trail=" + LastTrailWidth + "x" + LastTrailHeight +
+            " trailInstances=" + LastTrailInstances);
     }
 }
