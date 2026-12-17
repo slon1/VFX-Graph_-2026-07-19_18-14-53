@@ -1,0 +1,225 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
+
+[TestFixture]
+public class ParticleTrailSceneTests
+{
+    private const float DeltaTime = 1f / 60f;
+    private const int Frames = 30;
+
+    private static readonly string[] Suffixes = { "r2_trail_s05", "r2_trail_s10", "r2_trail_s10_long" };
+
+    private readonly List<EffectAsset> copies = new List<EffectAsset>();
+
+    [TearDown]
+    public void TearDown()
+    {
+        for (int i = 0; i < copies.Count; i++)
+        {
+            IReadOnlyList<SimPass> passes = copies[i].Passes;
+            for (int p = 0; p < passes.Count; p++)
+            {
+                if (passes[p] is System.IDisposable disposable)
+                {
+                    disposable.Dispose();
+                }
+            }
+
+            Object.DestroyImmediate(copies[i]);
+        }
+
+        copies.Clear();
+    }
+
+    [Test]
+    public void Presets_MatchTrailConstants()
+    {
+        for (int i = 0; i < Suffixes.Length; i++)
+        {
+            string suffix = Suffixes[i];
+            EffectAsset asset = Load(suffix);
+            Assert.AreEqual(suffix == "r2_trail_s05" ? 0.5f : 1f, asset.ParticleSize, 1e-5f, suffix);
+            Assert.AreEqual(ParticleBlendMode.Mix, asset.ParticleBlendMode, suffix);
+            Assert.AreEqual(2f, asset.ParticleMinPixelSize, 1e-5f, suffix);
+            Assert.IsTrue(asset.TrailEnabled, suffix);
+            float lifetime = suffix == "r2_trail_s10_long" ? 4f : 1.5f;
+            Assert.AreEqual(lifetime, asset.TrailLifetime, 1e-5f, suffix);
+            Assert.AreEqual(0.6f, asset.TrailIntensity, 1e-5f, suffix);
+            Assert.AreEqual(1f, asset.TrailSizeScale, 1e-5f, suffix);
+            Assert.AreEqual(0.25f, asset.TrailTexelSize, 1e-5f, suffix);
+            Assert.AreEqual(1, asset.TrailSampleStride, suffix);
+            Assert.AreEqual(0f, asset.TrailPlaneY, 1e-5f, suffix);
+            Assert.IsTrue(TrailBounds.TryGet(asset, out Vector3 center, out Vector3 extents), suffix);
+            Assert.AreEqual(Vector3.zero, center, suffix);
+            Assert.AreEqual(new Vector3(64f, 0f, 64f), extents, suffix);
+            Assert.AreEqual(512, Mathf.CeilToInt(Mathf.Max(extents.x, extents.z) * 2f / asset.TrailTexelSize), suffix);
+            string scenePath = "Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_" + suffix + ".unity";
+            Assert.IsTrue(IsEnabled(scenePath), suffix);
+        }
+    }
+
+    [Test]
+    public void Scenes_KeepMixStatsOff()
+    {
+        string previous = SceneManager.GetActiveScene().path;
+        try
+        {
+            for (int i = 0; i < Suffixes.Length; i++)
+            {
+                string scenePath = "Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_" + Suffixes[i] + ".unity";
+                EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+                Camera camera = Camera.main;
+                Assert.IsNotNull(camera, Suffixes[i]);
+                Assert.AreEqual(65f, camera.orthographicSize, 1e-4f, Suffixes[i]);
+                SimulationWorld world = Object.FindAnyObjectByType<SimulationWorld>();
+                Assert.IsNotNull(world, Suffixes[i]);
+                Assert.IsFalse(world.LogMixStats, Suffixes[i]);
+            }
+        }
+        finally
+        {
+            if (!string.IsNullOrEmpty(previous))
+            {
+                EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+            }
+        }
+    }
+
+    [Test]
+    [Timeout(600000)]
+    public void Chains_ThirtyFrames_StayFinite()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        for (int i = 0; i < Suffixes.Length; i++)
+        {
+            AssertFinite("Assets/Effects/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + Suffixes[i] + ".asset");
+        }
+    }
+
+    private void AssertFinite(string path)
+    {
+        EffectAsset asset = Object.Instantiate(LoadPath(path));
+        copies.Add(asset);
+        ParticleSet particles = new ParticleSet();
+        FieldSet fields = new FieldSet();
+        CommandBuffer cmd = new CommandBuffer { name = "ParticleTrailThirty" };
+        GraphicsBuffer teams = null;
+        try
+        {
+            SwarmSource swarm = (SwarmSource)asset.ResolveSource();
+            swarm.Setup(particles);
+            IReadOnlyList<SimPass> passes = asset.Passes;
+            for (int i = 0; i < passes.Count; i++)
+            {
+                RegisterMissing(particles, passes[i].Reads);
+                RegisterMissing(particles, passes[i].Writes);
+            }
+
+            Graphics.CopyBuffer(
+                particles.Get(BuiltinAttributes.RestPosition),
+                particles.Get(BuiltinAttributes.Position));
+            fields.Allocate(asset.Fields, cmd);
+            Graphics.ExecuteCommandBuffer(cmd);
+            cmd.Clear();
+            teams = new GraphicsBuffer(GraphicsBuffer.Target.Structured, TeamProfile.MaxTeams, TeamParams.Stride);
+            TeamParams.Upload(teams, asset.Teams);
+            SimContext context = new SimContext(particles, fields, LoadLibrary(), null);
+            context.Cmd = cmd;
+            context.Teams = teams;
+            for (int i = 0; i < passes.Count; i++)
+            {
+                passes[i].Initialize(context);
+            }
+
+            for (int frame = 0; frame < Frames; frame++)
+            {
+                cmd.Clear();
+                for (int i = 0; i < passes.Count; i++)
+                {
+                    passes[i].Execute(context, DeltaTime);
+                }
+
+                Graphics.ExecuteCommandBuffer(cmd);
+            }
+
+            Assert.AreEqual(20000, particles.Count, path);
+            Vector3[] position = new Vector3[particles.Count];
+            particles.Get(BuiltinAttributes.Position).GetData(position);
+            for (int i = 0; i < position.Length; i++)
+            {
+                Assert.IsFalse(float.IsNaN(position[i].x) || float.IsNaN(position[i].z), path);
+                Assert.IsFalse(float.IsInfinity(position[i].x) || float.IsInfinity(position[i].z), path);
+            }
+        }
+        finally
+        {
+            teams?.Dispose();
+            cmd.Release();
+            fields.Dispose();
+            particles.Dispose();
+        }
+    }
+
+    private static EffectAsset Load(string suffix)
+    {
+        return LoadPath("Assets/Effects/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + suffix + ".asset");
+    }
+
+    private static EffectAsset LoadPath(string path)
+    {
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(path);
+        Assert.IsNotNull(asset, path);
+        return asset;
+    }
+
+    private static bool IsEnabled(string scenePath)
+    {
+        EditorBuildSettingsScene[] scenes = EditorBuildSettings.scenes;
+        for (int i = 0; i < scenes.Length; i++)
+        {
+            if (scenes[i].path == scenePath)
+            {
+                return scenes[i].enabled;
+            }
+        }
+
+        return false;
+    }
+
+    private static ComputeShader[] LoadLibrary()
+    {
+        string[] paths =
+        {
+            "Assets/Shaders/GPU/Passes/SpatialHashPasses.compute",
+            "Assets/Shaders/GPU/Passes/DynamicsPasses.compute",
+            "Assets/Shaders/GPU/Passes/BoidsPasses.compute",
+            "Assets/Shaders/GPU/Passes/FieldNeighborPasses.compute",
+            "Assets/Shaders/GPU/Passes/FieldDensityPressure.compute",
+        };
+        ComputeShader[] shaders = new ComputeShader[paths.Length];
+        for (int i = 0; i < paths.Length; i++)
+        {
+            shaders[i] = AssetDatabase.LoadAssetAtPath<ComputeShader>(paths[i]);
+            Assert.IsNotNull(shaders[i], paths[i]);
+        }
+
+        return shaders;
+    }
+
+    private static void RegisterMissing(ParticleSet particles, IReadOnlyList<AttributeId> ids)
+    {
+        for (int i = 0; i < ids.Count; i++)
+        {
+            if (!particles.Schema.Has(ids[i]))
+            {
+                GraphicsBuffer buffer = particles.RegisterAttribute(ids[i]);
+                buffer.SetData(new byte[buffer.count * buffer.stride]);
+            }
+        }
+    }
+}
