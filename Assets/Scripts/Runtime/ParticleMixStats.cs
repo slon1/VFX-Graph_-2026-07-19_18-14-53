@@ -20,11 +20,14 @@ public static class ParticleMixStats
 
     public static int LastTrailInstances { get; private set; }
 
-    public static void NoteTrail(int width, int height, int instances)
+    public static string LastTrailMode { get; private set; } = "";
+
+    public static void NoteTrail(int width, int height, int instances, string mode = "")
     {
         LastTrailWidth = width;
         LastTrailHeight = height;
         LastTrailInstances = instances;
+        LastTrailMode = mode ?? "";
     }
 
     public static void Note(int instances, int width, int height, float overdraw)
@@ -43,6 +46,7 @@ public static class ParticleMixStats
             " accum=" + width + "x" + height +
             " overdraw=" + overdraw.ToString("F4", CultureInfo.InvariantCulture) +
             " trail=" + LastTrailWidth + "x" + LastTrailHeight +
-            " trailInstances=" + LastTrailInstances);
+            " trailInstances=" + LastTrailInstances +
+            " trailMode=" + LastTrailMode);
     }
 }

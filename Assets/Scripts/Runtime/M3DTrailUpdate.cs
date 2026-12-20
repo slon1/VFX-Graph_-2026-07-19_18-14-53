@@ -13,6 +13,7 @@ public static class M3DTrailUpdate
     public const string ExtraBinderWarning = "trail supports one binder per camera";
     public const string MissingBoundsWarning = "trail has no world bounds";
     public const string TexelCapWarning = "trail texel raised to stay within 2048";
+    public const string StrokeWidthWarning = "stroke width raised to two texels";
 
     private const int MaxSide = 2048;
 
@@ -24,18 +25,25 @@ public static class M3DTrailUpdate
     private static readonly int SizeScaleId = Shader.PropertyToID("_TrailSizeScale");
     private static readonly int WeightId = Shader.PropertyToID("_TrailSplatWeight");
     private static readonly int StrideId = Shader.PropertyToID("_TrailStride");
+    private static readonly int DtSumId = Shader.PropertyToID("_TrailDtSum");
+    private static readonly int StrokeWidthId = Shader.PropertyToID("_StrokeWidth");
+    private static readonly int StrokeEdgeId = Shader.PropertyToID("_StrokeEdge");
+    private static readonly int StrokeMaxLengthId = Shader.PropertyToID("_StrokeMaxLength");
 
     private static RenderTexture target;
     private static RTHandle handle;
     private static Material decayMaterial;
     private static Material splatMaterial;
+    private static Material strokeMaterial;
     private static RenderTexture readback;
     private static RTHandle readbackHandle;
     private static int lastStep = -1;
     private static int lastGeneration = int.MinValue;
+    private static int lastMode = -1;
     private static bool warnedExtra;
     private static bool warnedBounds;
     private static bool warnedTexel;
+    private static bool warnedStrokeWidth;
     private static float originX;
     private static float originZ;
     private static float worldSize = 1f;
@@ -65,6 +73,8 @@ public static class M3DTrailUpdate
         public Material SplatMaterial;
         public ParticleMixRegistry.DrawCall Draw;
         public float SplatWeight;
+        public bool Stroke;
+        public float StrokeWidth;
     }
 
     public static RenderTexture Readback
@@ -91,9 +101,11 @@ public static class M3DTrailUpdate
         UpdateCount = 0;
         lastStep = -1;
         lastGeneration = int.MinValue;
+        lastMode = -1;
         warnedExtra = false;
         warnedBounds = false;
         warnedTexel = false;
+        warnedStrokeWidth = false;
         Release();
     }
 
@@ -111,6 +123,12 @@ public static class M3DTrailUpdate
             splatMaterial = null;
         }
 
+        if (strokeMaterial != null)
+        {
+            CoreUtils.Destroy(strokeMaterial);
+            strokeMaterial = null;
+        }
+
         if (handle != null)
         {
             handle.Release();
@@ -126,6 +144,7 @@ public static class M3DTrailUpdate
 
         lastStep = -1;
         lastGeneration = int.MinValue;
+        lastMode = -1;
         ParticleMixStats.NoteTrail(0, 0, 0);
     }
 
@@ -176,7 +195,11 @@ public static class M3DTrailUpdate
         bool created = EnsureTarget(trail, extent * 2f);
         int stride = Mathf.Max(1, trail.TrailSampleStride);
         int trailInstances = (trail.InstanceCount + stride - 1) / stride;
-        ParticleMixStats.NoteTrail(target.width, target.height, trailInstances);
+        ParticleMixStats.NoteTrail(
+            target.width,
+            target.height,
+            trailInstances,
+            trail.TrailMode == TrailMode.Stroke ? "Stroke" : "Soft");
         bool generationChanged = trail.TrailGeneration != lastGeneration;
         bool newStep = generationChanged || trail.TrailStep != lastStep;
         if (!newStep && !created)
@@ -195,10 +218,23 @@ public static class M3DTrailUpdate
         float decay = trail.TrailDt > 0f ? Mathf.Exp(-trail.TrailDt / lifetime) : 0f;
         bool clear = created || generationChanged;
         bool splat = trail.TrailDt > 0f;
-        if (decayMaterial == null || splatMaterial == null)
+        bool stroke = trail.TrailMode == TrailMode.Stroke;
+        Material contribution = stroke ? strokeMaterial : splatMaterial;
+        if (decayMaterial == null || contribution == null)
         {
             Release();
             return Disabled();
+        }
+
+        float strokeWidth = trail.StrokeWidth;
+        if (stroke && strokeWidth < 2f * trail.TrailTexelSize)
+        {
+            strokeWidth = 2f * trail.TrailTexelSize;
+            if (!warnedStrokeWidth)
+            {
+                warnedStrokeWidth = true;
+                Debug.LogWarning(StrokeWidthWarning);
+            }
         }
 
         TextureHandle texture = Import(renderGraph);
@@ -209,9 +245,11 @@ public static class M3DTrailUpdate
             data.Splat = splat;
             data.Decay = decay;
             data.DecayMaterial = decayMaterial;
-            data.SplatMaterial = splatMaterial;
+            data.SplatMaterial = contribution;
             data.Draw = trail;
             data.SplatWeight = (1f - decay) * stride;
+            data.Stroke = stroke;
+            data.StrokeWidth = strokeWidth;
             builder.SetRenderAttachment(texture, 0, AccessFlags.ReadWrite);
             builder.SetRenderFunc(static (PassData pass, RasterGraphContext context) =>
             {
@@ -234,9 +272,19 @@ public static class M3DTrailUpdate
                 pass.SplatMaterial.SetVector(OriginId, new Vector4(originX, originZ, 0f, 0f));
                 pass.SplatMaterial.SetFloat(WorldSizeId, worldSize);
                 pass.SplatMaterial.SetFloat(TexelId, pass.Draw.TrailTexelSize);
-                pass.SplatMaterial.SetFloat(SizeScaleId, pass.Draw.TrailSizeScale);
-                pass.SplatMaterial.SetFloat(WeightId, pass.SplatWeight);
                 pass.SplatMaterial.SetFloat(StrideId, Mathf.Max(1, pass.Draw.TrailSampleStride));
+                if (pass.Stroke)
+                {
+                    pass.SplatMaterial.SetFloat(DtSumId, pass.Draw.TrailDt);
+                    pass.SplatMaterial.SetFloat(StrokeWidthId, pass.StrokeWidth);
+                    pass.SplatMaterial.SetFloat(StrokeEdgeId, pass.Draw.StrokeEdge);
+                    pass.SplatMaterial.SetFloat(StrokeMaxLengthId, pass.Draw.StrokeMaxLength);
+                }
+                else
+                {
+                    pass.SplatMaterial.SetFloat(SizeScaleId, pass.Draw.TrailSizeScale);
+                    pass.SplatMaterial.SetFloat(WeightId, pass.SplatWeight);
+                }
                 context.cmd.DrawProcedural(
                     Matrix4x4.identity,
                     pass.SplatMaterial,
@@ -303,12 +351,14 @@ public static class M3DTrailUpdate
         }
 
         side = Mathf.Max(1, side);
-        bool created = target == null || target.width != side || target.height != side;
+        bool modeChanged = lastMode >= 0 && lastMode != (int)trail.TrailMode;
+        bool created = target == null || target.width != side || target.height != side || modeChanged;
         if (!created)
         {
             originX = trail.TrailCenter.x - size * 0.5f;
             originZ = trail.TrailCenter.z - size * 0.5f;
             worldSize = size;
+            lastMode = (int)trail.TrailMode;
             return false;
         }
 
@@ -337,6 +387,7 @@ public static class M3DTrailUpdate
         originZ = trail.TrailCenter.z - size * 0.5f;
         worldSize = size;
         lastStep = -1;
+        lastMode = (int)trail.TrailMode;
         return true;
     }
 
@@ -363,6 +414,19 @@ public static class M3DTrailUpdate
                 splatMaterial = new Material(shader)
                 {
                     name = "M3D_TrailSplat",
+                    hideFlags = HideFlags.HideAndDontSave,
+                };
+            }
+        }
+
+        if (strokeMaterial == null)
+        {
+            Shader shader = Shader.Find("M3D/TrailStroke");
+            if (shader != null)
+            {
+                strokeMaterial = new Material(shader)
+                {
+                    name = "M3D_TrailStroke",
                     hideFlags = HideFlags.HideAndDontSave,
                 };
             }
