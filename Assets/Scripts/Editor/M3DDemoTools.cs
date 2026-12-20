@@ -4832,6 +4832,46 @@ public static class M3DDemoTools
         Debug.Log("M3D: created particle trail demo effects.");
     }
 
+    [MenuItem("Tools/M3D/Create Particle Stroke Demo Effects")]
+    public static void CreateParticleStrokeDemoEffects()
+    {
+        string previous = EditorSceneManager.GetActiveScene().path;
+        string[] scenes =
+        {
+            CreateParticleStrokeVariant("r2_trail_s05", "r3_stroke_s05", 1.5f),
+            CreateParticleStrokeVariant("r2_trail_s10", "r3_stroke_s10", 1.5f),
+            CreateParticleStrokeVariant("r2_trail_s10", "r3_stroke_s10_long", 4f),
+        };
+        EnableInBuild(scenes);
+        AssetDatabase.SaveAssets();
+        if (!string.IsNullOrEmpty(previous))
+        {
+            EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+        }
+
+        Debug.Log("M3D: created particle stroke demo effects.");
+    }
+
+    private static string CreateParticleStrokeVariant(string sourceSuffix, string suffix, float lifetime)
+    {
+        string sourcePath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + sourceSuffix + ".asset";
+        string assetPath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + suffix + ".asset";
+        string scenePath = "Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_" + suffix + ".unity";
+        CopyEffectAsset(sourcePath, assetPath);
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(assetPath);
+        asset.SetParticleBlend(
+            ParticleBlendMode.Mix,
+            asset.ParticleSoftness,
+            asset.ParticleMinPixelSize,
+            3f,
+            asset.MixResolution);
+        asset.SetTrail(true, lifetime, 1f, 1f, 0.125f, 1, 0f, TrailMode.Stroke, 0.25f, 1f, 4f);
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+        CreateScaledScene(scenePath, assetPath, 65f, "M3D Boids Hash S20k Sep s0d-sep-ws3-w1p2 " + suffix);
+        return scenePath;
+    }
+
     private static string CreateParticleTrailVariant(string sourceSuffix, string suffix, float lifetime)
     {
         string sourcePath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + sourceSuffix + ".asset";

@@ -317,5 +317,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_r2_trail_s10_long.unity
     guid: d416c152bd422d040986c4fa22dcf089
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_r3_stroke_s05.unity
+    guid: a24050aaae05f8a46b33d3d9d60382eb
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_r3_stroke_s10.unity
+    guid: 5982f61a3704f004dad68ad544bc0aae
+  - enabled: 1
+    path: Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_r3_stroke_s10_long.unity
+    guid: 7f519d3c801859f458205f84af1c8838
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
