@@ -27,6 +27,12 @@ public enum ParticleMixResolution
     Full = 1,
 }
 
+public enum TrailMode
+{
+    Soft = 0,
+    Stroke = 1,
+}
+
 /// <summary>
 /// One effect = one asset: data source config + field declarations + ordered pass list.
 /// Field resources are declaration-owned (policy C): runtime never auto-creates them.
@@ -65,6 +71,10 @@ public sealed class EffectAsset : ScriptableObject
     [SerializeField] private float trailTexelSize = 0.25f;
     [SerializeField] private int trailSampleStride = 1;
     [SerializeField] private float trailPlaneY;
+    [SerializeField] private TrailMode trailMode;
+    [SerializeField] private float strokeWidth = 0.2f;
+    [SerializeField] private float strokeEdge = 1f;
+    [SerializeField] private float strokeMaxLength = 4f;
 
     // Legacy flags — migrated into debugFieldQuads via OnValidate, then cleared.
     [SerializeField, HideInInspector] private bool showVelocityFieldQuad;
@@ -133,6 +143,10 @@ public sealed class EffectAsset : ScriptableObject
     public float TrailTexelSize => trailTexelSize;
     public int TrailSampleStride => trailSampleStride;
     public float TrailPlaneY => trailPlaneY;
+    public TrailMode TrailMode => trailMode;
+    public float StrokeWidth => strokeWidth;
+    public float StrokeEdge => strokeEdge;
+    public float StrokeMaxLength => strokeMaxLength;
 
     public void SetParticleBlend(
         ParticleBlendMode mode,
@@ -155,7 +169,11 @@ public sealed class EffectAsset : ScriptableObject
         float sizeScale,
         float texelSize,
         int sampleStride,
-        float planeY)
+        float planeY,
+        TrailMode mode = TrailMode.Soft,
+        float strokeWidth = 0.2f,
+        float strokeEdge = 1f,
+        float strokeMaxLength = 4f)
     {
         trailEnabled = enabled;
         trailLifetime = lifetime;
@@ -164,6 +182,10 @@ public sealed class EffectAsset : ScriptableObject
         trailTexelSize = texelSize;
         trailSampleStride = sampleStride;
         trailPlaneY = planeY;
+        trailMode = mode;
+        this.strokeWidth = strokeWidth;
+        this.strokeEdge = strokeEdge;
+        this.strokeMaxLength = strokeMaxLength;
     }
 
     public System.Collections.Generic.IReadOnlyList<string> ValidateParticleFields()
@@ -197,6 +219,21 @@ public sealed class EffectAsset : ScriptableObject
         if (trailSampleStride < 1)
         {
             errors.Add("trailSampleStride must be greater than or equal to 1.");
+        }
+
+        if (strokeWidth <= 0f)
+        {
+            errors.Add("strokeWidth must be greater than 0.");
+        }
+
+        if (strokeEdge < 0f)
+        {
+            errors.Add("strokeEdge must be greater than or equal to 0.");
+        }
+
+        if (strokeMaxLength <= 0f)
+        {
+            errors.Add("strokeMaxLength must be greater than 0.");
         }
 
         return errors;

@@ -48,6 +48,10 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     private float trailTexelSize = 0.25f;
     private int trailSampleStride = 1;
     private float trailPlaneY;
+    private TrailMode trailMode;
+    private float strokeWidth = 0.2f;
+    private float strokeEdge = 1f;
+    private float strokeMaxLength = 4f;
     private float trailDt;
     private int trailStep;
     private int trailGeneration;
@@ -170,7 +174,11 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         float sizeScale,
         float texelSize,
         int sampleStride,
-        float planeY)
+        float planeY,
+        TrailMode mode = TrailMode.Soft,
+        float strokeWidth = 0.2f,
+        float strokeEdge = 1f,
+        float strokeMaxLength = 4f)
     {
         trailRequested = enabled;
         trailLifetime = lifetime;
@@ -179,6 +187,10 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         trailTexelSize = texelSize;
         trailSampleStride = sampleStride;
         trailPlaneY = planeY;
+        trailMode = mode;
+        this.strokeWidth = strokeWidth;
+        this.strokeEdge = strokeEdge;
+        this.strokeMaxLength = strokeMaxLength;
         ApplyTrailGate();
     }
 
@@ -294,7 +306,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
             dummyLut.Apply(false, true);
         }
 
-        if (!UsesDirectionColor)
+        if (velocitiesBuffer == null)
         {
             dummyVelocities = new GraphicsBuffer(GraphicsBuffer.Target.Structured, 1, sizeof(float) * 3);
         }
@@ -341,15 +353,14 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         props.SetBuffer(PositionsId, positions);
         props.SetFloat(SizeId, size);
         props.SetColor(ColorId, color);
+        props.SetBuffer(VelocitiesId, velocitiesBuffer != null ? velocitiesBuffer : dummyVelocities);
         if (UsesDirectionColor)
         {
-            props.SetBuffer(VelocitiesId, velocitiesBuffer);
             props.SetFloat(UseDirectionId, 1f);
             props.SetVector(DirAxisId, resolvedAxis);
         }
         else
         {
-            props.SetBuffer(VelocitiesId, dummyVelocities);
             props.SetFloat(UseDirectionId, 0f);
             props.SetVector(DirAxisId, new Vector4(0f, 0f, 1f, 0f));
         }
@@ -432,6 +443,10 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         draw.TrailTexelSize = trailTexelSize;
         draw.TrailSampleStride = trailSampleStride;
         draw.TrailPlaneY = trailPlaneY;
+        draw.TrailMode = trailMode;
+        draw.StrokeWidth = strokeWidth;
+        draw.StrokeEdge = strokeEdge;
+        draw.StrokeMaxLength = strokeMaxLength;
         draw.TrailDt = trailDt;
         draw.TrailStep = trailStep;
         draw.TrailGeneration = trailGeneration;

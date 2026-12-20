@@ -20,6 +20,10 @@ public static class ParticleMixRegistry
         public float TrailTexelSize;
         public int TrailSampleStride;
         public float TrailPlaneY;
+        public TrailMode TrailMode;
+        public float StrokeWidth;
+        public float StrokeEdge;
+        public float StrokeMaxLength;
         public float TrailDt;
         public int TrailStep;
         public int TrailGeneration;

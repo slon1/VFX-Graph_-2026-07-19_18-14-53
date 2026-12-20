@@ -261,7 +261,11 @@ public sealed class SimulationWorld : MonoBehaviour
                     effect.TrailSizeScale,
                     effect.TrailTexelSize,
                     effect.TrailSampleStride,
-                    effect.TrailPlaneY);
+                    effect.TrailPlaneY,
+                    effect.TrailMode,
+                    effect.StrokeWidth,
+                    effect.StrokeEdge,
+                    effect.StrokeMaxLength);
                 binder.SetTrailFrame(
                     pendingTrailDt,
                     trailStepIndex,
