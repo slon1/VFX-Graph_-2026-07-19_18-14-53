@@ -36,6 +36,8 @@ public sealed class SimulationWorld : MonoBehaviour
     private float pendingTrailDt;
     private bool trailClockActive;
     private Action<int, int> trailConfirm;
+    private bool trailOverrideActive;
+    private TrailParams trailOverride;
 
     public int TrailStepIndex => trailStepIndex;
 
@@ -43,10 +45,32 @@ public sealed class SimulationWorld : MonoBehaviour
 
     public float PendingTrailDt => pendingTrailDt;
 
+    public void SetTrailOverride(in TrailParams value)
+    {
+        trailOverride = value;
+        trailOverrideActive = true;
+    }
+
+    public void ClearTrailOverride()
+    {
+        trailOverrideActive = false;
+    }
+
+    internal TrailParams CurrentTrail()
+    {
+        if (trailOverrideActive)
+        {
+            return trailOverride;
+        }
+
+        return effect != null ? effect.ResolveTrail() : default;
+    }
+
     public void AdvanceTrailStep(float deltaTime)
     {
+        TrailParams trailParams = CurrentTrail();
         bool trail = effect != null
-            && effect.TrailEnabled
+            && trailParams.Enabled
             && effect.ParticleBlendMode == ParticleBlendMode.Mix;
         if (!trail)
         {
@@ -237,7 +261,7 @@ public sealed class SimulationWorld : MonoBehaviour
         }
     }
 
-    private void PushTrailFrame()
+    internal void PushTrailFrame()
     {
         if (effect == null)
         {
@@ -249,23 +273,24 @@ public sealed class SimulationWorld : MonoBehaviour
             trailConfirm = ConfirmTrailStep;
         }
 
+        TrailParams trailParams = CurrentTrail();
         TrailBounds.TryGet(effect, out Vector3 center, out Vector3 extents);
         for (int i = 0; i < binders.Count; i++)
         {
             if (binders[i] is PrimitiveParticleBinder binder)
             {
                 binder.SetTrail(
-                    effect.TrailEnabled,
-                    effect.TrailLifetime,
-                    effect.TrailIntensity,
-                    effect.TrailSizeScale,
-                    effect.TrailTexelSize,
-                    effect.TrailSampleStride,
-                    effect.TrailPlaneY,
-                    effect.TrailMode,
-                    effect.StrokeWidth,
-                    effect.StrokeEdge,
-                    effect.StrokeMaxLength);
+                    trailParams.Enabled,
+                    trailParams.Lifetime,
+                    trailParams.Intensity,
+                    trailParams.SizeScale,
+                    trailParams.TexelSize,
+                    trailParams.SampleStride,
+                    trailParams.PlaneY,
+                    trailParams.Mode,
+                    trailParams.StrokeWidth,
+                    trailParams.StrokeEdge,
+                    trailParams.StrokeMaxLength);
                 binder.SetTrailFrame(
                     pendingTrailDt,
                     trailStepIndex,
