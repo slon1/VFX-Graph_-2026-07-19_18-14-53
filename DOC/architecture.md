@@ -1,7 +1,7 @@
 # Архитектура фреймворка GPU-симуляций (M3D Framework)
 
-**Дата:** 2026-07-26, обновлено 2026-08-08
-**Статус:** M2a … M2c.1 реализованы; `DataSourceKind.None` для field-only (см. [`status.md`](status.md), roadmap [`last/roadmap_m2a.md`](last/roadmap_m2a.md))
+**Дата:** 2026-07-26, обновлено 2026-12-22
+**Статус:** M2a … M2c.1 реализованы; `DataSourceKind.None` для field-only. Шлейф частиц R1–R4 сдан на `feature/r4-trail-settings` ([ADR-069](ADR/ADR-069-R4-Trail-Settings-And-Switch.md), см. [`status.md`](status.md), roadmap [`last/roadmap_m2a.md`](last/roadmap_m2a.md))
 **Онбординг:** [`getting-started.md`](getting-started.md)
 **Стек:** Unity 6 · URP · Compute Shaders · VFX Graph (renderer) · UniTask
 **Платформа:** Android (Vulkan) / iOS (Metal), тач-управление, GPU-first
@@ -238,4 +238,10 @@ fields — только из деклараций (намеренная асим
 **M2b.1 / M2b.1.1 (готово):** P2G scatter + generic `FieldRead`/`FieldWrite` slots.  
 **M2b.2 … M2b.3.1 (готово):** Gradient, Density P2G (sum), Diffuse, Scalar Decay; debug quads — список слотов.  
 **M2c / M2c.1 (готово):** multi-field Role A/B, Gray-Scott + Seed; `Source Kind = None`.  
-**Дальше по снимку августа 2026 этот абзац устарел.** M2d.1 LUT закрыт в EditMode ([ADR-031](ADR/ADR-031-Primitive-Only-And-Value-Palette.md)). M2d.2 trail не начат. Spatial hash, сила соседей, команды и пресеты стай есть ([ADR-034](ADR/ADR-034-Spatial-Hash-And-Teams.md) … [ADR-045](ADR/ADR-045-Direction-Coloring-And-Needle.md)). **2026-10-14:** числа S10 в [`status.md`](status.md) недействительны (энергосбережение). Визуальная приёмка C1 действует. Фазы по этим числам (оптимизация обхода, C2) ждут новой базы. Emitters — позже.
+**Дальше по снимку августа 2026 этот абзац устарел.** M2d.1 LUT закрыт в EditMode ([ADR-031](ADR/ADR-031-Primitive-Only-And-Value-Palette.md)). Spatial hash, сила соседей, команды и пресеты стай есть ([ADR-034](ADR/ADR-034-Spatial-Hash-And-Teams.md) … [ADR-045](ADR/ADR-045-Direction-Coloring-And-Needle.md)). **2026-10-14:** числа S10 в [`status.md`](status.md) недействительны (энергосбережение). Визуальная приёмка C1 действует. Фазы по этим числам (оптимизация обхода, C2) ждут новой базы. Emitters — позже.
+
+## Шлейф частиц
+
+Режим `Mix` копит частицы во взвешенное накопление и разрешает его ([ADR-066](ADR/ADR-066-R1-Particle-Mix-Blending.md)). Поверх него постоянная мировая текстура `T` хранит шлейф: раз за шаг симуляции она умножается на `exp(−dt/τ)` и пополняется частицами ([ADR-067](ADR/ADR-067-R2-Particle-Trails.md)). Режим `Stroke` кладёт капсулу вдоль пути частицы и склеивает историю максимумом ([ADR-068](ADR/ADR-068-R3-Particle-Strokes.md)). По умолчанию остаётся `Soft`.
+
+Параметры шлейфа можно вынести в `ParticleTrailSettings`. `EffectAsset.ResolveTrail()` берёт этот ассет, если ссылка задана, иначе прежние поля эффекта. `SimulationWorld.SetTrailOverride` подменяет параметры на время работы и в ассеты не пишет. `ParticleTrailController` переключает пресеты `Trail_Soft` и `Trail_Stroke` и в редакторе показывает панель ([ADR-069](ADR/ADR-069-R4-Trail-Settings-And-Switch.md)). Смена режима или текселя пересоздаёт и очищает `T`.
