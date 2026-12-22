@@ -68,7 +68,7 @@ public class ParticleStrokeTests
         EffectAsset asset = ScriptableObject.CreateInstance<EffectAsset>();
         owned.Add(asset);
         Assert.AreEqual(TrailMode.Soft, asset.TrailMode);
-        Assert.AreEqual(0.2f, asset.StrokeWidth, 1e-5f);
+        Assert.AreEqual(0.25f, asset.StrokeWidth, 1e-5f);
         Assert.AreEqual(1f, asset.StrokeEdge, 1e-5f);
         Assert.AreEqual(4f, asset.StrokeMaxLength, 1e-5f);
         Assert.IsEmpty(asset.ValidateParticleFields());

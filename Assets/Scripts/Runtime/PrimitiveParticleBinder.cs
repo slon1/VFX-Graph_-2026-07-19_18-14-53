@@ -49,7 +49,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     private int trailSampleStride = 1;
     private float trailPlaneY;
     private TrailMode trailMode;
-    private float strokeWidth = 0.2f;
+    private float strokeWidth = 0.25f;
     private float strokeEdge = 1f;
     private float strokeMaxLength = 4f;
     private float trailDt;
@@ -176,7 +176,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
         int sampleStride,
         float planeY,
         TrailMode mode = TrailMode.Soft,
-        float strokeWidth = 0.2f,
+        float strokeWidth = 0.25f,
         float strokeEdge = 1f,
         float strokeMaxLength = 4f)
     {
