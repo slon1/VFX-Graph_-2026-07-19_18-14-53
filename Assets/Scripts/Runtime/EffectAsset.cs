@@ -72,9 +72,10 @@ public sealed class EffectAsset : ScriptableObject
     [SerializeField] private int trailSampleStride = 1;
     [SerializeField] private float trailPlaneY;
     [SerializeField] private TrailMode trailMode;
-    [SerializeField] private float strokeWidth = 0.2f;
+    [SerializeField] private float strokeWidth = 0.25f;
     [SerializeField] private float strokeEdge = 1f;
     [SerializeField] private float strokeMaxLength = 4f;
+    [SerializeField] private ParticleTrailSettings trailSettings;
 
     // Legacy flags — migrated into debugFieldQuads via OnValidate, then cleared.
     [SerializeField, HideInInspector] private bool showVelocityFieldQuad;
@@ -147,6 +148,22 @@ public sealed class EffectAsset : ScriptableObject
     public float StrokeWidth => strokeWidth;
     public float StrokeEdge => strokeEdge;
     public float StrokeMaxLength => strokeMaxLength;
+    public ParticleTrailSettings TrailSettings => trailSettings;
+
+    public TrailParams ResolveTrail()
+    {
+        if (trailSettings != null)
+        {
+            return TrailParams.FromSettings(trailSettings);
+        }
+
+        return TrailParams.FromEffect(this);
+    }
+
+    public void SetTrailSettings(ParticleTrailSettings settings)
+    {
+        trailSettings = settings;
+    }
 
     public void SetParticleBlend(
         ParticleBlendMode mode,
@@ -171,7 +188,7 @@ public sealed class EffectAsset : ScriptableObject
         int sampleStride,
         float planeY,
         TrailMode mode = TrailMode.Soft,
-        float strokeWidth = 0.2f,
+        float strokeWidth = 0.25f,
         float strokeEdge = 1f,
         float strokeMaxLength = 4f)
     {
@@ -196,44 +213,21 @@ public sealed class EffectAsset : ScriptableObject
             errors.Add("mixGain must be greater than 0.");
         }
 
-        if (trailLifetime <= 0f)
+        if (trailSettings != null)
         {
-            errors.Add("trailLifetime must be greater than 0.");
+            IReadOnlyList<string> settingsErrors = trailSettings.Validate();
+            for (int i = 0; i < settingsErrors.Count; i++)
+            {
+                errors.Add("trailSettings: " + settingsErrors[i]);
+            }
+
+            return errors;
         }
 
-        if (trailIntensity < 0f)
+        IReadOnlyList<string> trailErrors = TrailParams.FromEffect(this).Validate();
+        for (int i = 0; i < trailErrors.Count; i++)
         {
-            errors.Add("trailIntensity must be greater than or equal to 0.");
-        }
-
-        if (trailSizeScale <= 0f)
-        {
-            errors.Add("trailSizeScale must be greater than 0.");
-        }
-
-        if (trailTexelSize < 0.05f || trailTexelSize > 2f)
-        {
-            errors.Add("trailTexelSize must be between 0.05 and 2.");
-        }
-
-        if (trailSampleStride < 1)
-        {
-            errors.Add("trailSampleStride must be greater than or equal to 1.");
-        }
-
-        if (strokeWidth <= 0f)
-        {
-            errors.Add("strokeWidth must be greater than 0.");
-        }
-
-        if (strokeEdge < 0f)
-        {
-            errors.Add("strokeEdge must be greater than or equal to 0.");
-        }
-
-        if (strokeMaxLength <= 0f)
-        {
-            errors.Add("strokeMaxLength must be greater than 0.");
+            errors.Add(trailErrors[i]);
         }
 
         return errors;
