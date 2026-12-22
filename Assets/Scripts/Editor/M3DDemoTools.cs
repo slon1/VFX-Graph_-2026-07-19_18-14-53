@@ -4852,6 +4852,104 @@ public static class M3DDemoTools
         Debug.Log("M3D: created particle stroke demo effects.");
     }
 
+    [MenuItem("Tools/M3D/Create Trail Switch Demo Effects")]
+    public static void CreateTrailSwitchDemoEffects()
+    {
+        string previous = EditorSceneManager.GetActiveScene().path;
+        ParticleTrailSettings soft = EnsureTrailPreset(
+            "Assets/Settings/Trail/Trail_Soft.asset",
+            TrailMode.Soft,
+            0.6f,
+            0.25f);
+        ParticleTrailSettings stroke = EnsureTrailPreset(
+            "Assets/Settings/Trail/Trail_Stroke.asset",
+            TrailMode.Stroke,
+            1f,
+            0.125f);
+        string[] scenes =
+        {
+            CreateTrailSwitchVariant("r3_stroke_s05", "r4_switch_s05", soft, stroke),
+            CreateTrailSwitchVariant("r3_stroke_s10", "r4_switch_s10", soft, stroke),
+        };
+        EnableInBuild(scenes);
+        AssetDatabase.SaveAssets();
+        if (!string.IsNullOrEmpty(previous))
+        {
+            EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+        }
+
+        Debug.Log("M3D: created trail switch demo effects.");
+    }
+
+    private static ParticleTrailSettings EnsureTrailPreset(
+        string path,
+        TrailMode mode,
+        float intensity,
+        float texel)
+    {
+        string folder = "Assets/Settings/Trail";
+        if (!AssetDatabase.IsValidFolder("Assets/Settings"))
+        {
+            AssetDatabase.CreateFolder("Assets", "Settings");
+        }
+
+        if (!AssetDatabase.IsValidFolder(folder))
+        {
+            AssetDatabase.CreateFolder("Assets/Settings", "Trail");
+        }
+
+        ParticleTrailSettings settings = AssetDatabase.LoadAssetAtPath<ParticleTrailSettings>(path);
+        if (settings == null)
+        {
+            settings = ScriptableObject.CreateInstance<ParticleTrailSettings>();
+            AssetDatabase.CreateAsset(settings, path);
+        }
+
+        settings.SetTrail(true, mode, 1.5f, intensity, 1f, texel, 1, 0f, 0.25f, 1f, 4f);
+        EditorUtility.SetDirty(settings);
+        AssetDatabase.SaveAssetIfDirty(settings);
+        return settings;
+    }
+
+    private static string CreateTrailSwitchVariant(
+        string sourceSuffix,
+        string suffix,
+        ParticleTrailSettings soft,
+        ParticleTrailSettings stroke)
+    {
+        string sourcePath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + sourceSuffix + ".asset";
+        string assetPath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + suffix + ".asset";
+        string scenePath = "Assets/Scenes/Boids_Hash_S20k_Sep_s0d-sep-ws3-w1p2_" + suffix + ".unity";
+        CopyEffectAsset(sourcePath, assetPath);
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(assetPath);
+        asset.SetTrail(false, asset.TrailLifetime, asset.TrailIntensity, asset.TrailSizeScale,
+            asset.TrailTexelSize, asset.TrailSampleStride, asset.TrailPlaneY, asset.TrailMode,
+            asset.StrokeWidth, asset.StrokeEdge, asset.StrokeMaxLength);
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+        CreateScaledScene(scenePath, assetPath, 65f, "M3D Boids Hash S20k Sep s0d-sep-ws3-w1p2 " + suffix);
+        EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+        SimulationWorld world = Object.FindAnyObjectByType<SimulationWorld>();
+        var host = new GameObject("ParticleTrailController");
+        ParticleTrailController controller = host.AddComponent<ParticleTrailController>();
+        SetControllerField(controller, "world", world);
+        SetControllerField(controller, "softPreset", soft);
+        SetControllerField(controller, "strokePreset", stroke);
+        SetControllerField(controller, "startMode", TrailMode.Soft);
+        SetControllerField(controller, "showPanel", true);
+        EditorUtility.SetDirty(controller);
+        EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), scenePath);
+        return scenePath;
+    }
+
+    private static void SetControllerField(ParticleTrailController controller, string name, object value)
+    {
+        typeof(ParticleTrailController).GetField(
+            name,
+            System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+            .SetValue(controller, value);
+    }
+
     private static string CreateParticleStrokeVariant(string sourceSuffix, string suffix, float lifetime)
     {
         string sourcePath = EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_" + sourceSuffix + ".asset";
