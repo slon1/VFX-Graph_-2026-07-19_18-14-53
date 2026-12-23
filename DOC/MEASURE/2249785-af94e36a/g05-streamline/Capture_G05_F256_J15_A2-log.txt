@@ -1,0 +1,346 @@
+mWakefulness=Awake
+--------- beginning of main
+12-23 02:28:21.954 24991 24991 V Unity   : Context Type: GameActivity
+12-23 02:28:21.955 24991 24991 D Unity   : CommandLine:  -m3d_force 1 -m3d_render 1 -m3d_maxn 48 -m3d_warmup 60 -m3d_measure 25 -m3d_autorun -m3d_quit -m3d_tag A -m3d_scene InkTide_G05_Fluid_256_J15
+12-23 02:28:21.974 24991 25054 I Unity   : UnityApplication::CreateInstance
+12-23 02:28:21.974 24991 25054 I Unity   : GameActivity Package Version '4.4.0'
+12-23 02:28:21.974 24991 25054 I Unity   : Starting Game Loop
+12-23 02:28:21.996 24991 24991 I Unity   : resumeUnity
+12-23 02:28:22.001 24991 25054 I Unity   : Handle cmd APP_CMD_START(11)
+12-23 02:28:22.002 24991 24991 I Unity   : onResume
+12-23 02:28:22.003 24991 25054 I Unity   : Handle cmd APP_CMD_RESUME(12)
+12-23 02:28:22.031 24991 25054 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-23 02:28:22.045 24991 25054 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-23 02:28:22.047 24991 25054 I Unity   : Handle cmd APP_CMD_CONTENT_RECT_CHANGED(5)
+12-23 02:28:22.050 24991 25054 I Unity   : Handle cmd APP_CMD_INIT_WINDOW(1)
+12-23 02:28:22.062 24991 25054 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-23 02:28:22.062 24991 25054 D Unity   : [UnityMemory] Configuration Parameters - Can be set up in boot.config
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-temp-allocator-size-cloud-worker=32768"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-temp-allocator-size-audio-worker=65536"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-allocator-temp-initial-block-size-main=262144"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-allocator-temp-initial-block-size-worker=262144"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-remapper-allocator-initial-capacity=32768"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-temp-allocator-size-preload-manager=262144"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-temp-allocator-size-gfx=262144"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-temp-allocator-size-background-worker=32768"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-temp-allocator-size-job-worker=262144"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-bucket-allocator-granularity=16"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-bucket-allocator-bucket-count=8"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-bucket-allocator-block-size=4194304"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-bucket-allocator-block-count=1"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-main-allocator-block-size=16777216"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-thread-allocator-block-size=16777216"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-main-allocator-mimalloc-enabled=0"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-gfx-main-allocator-block-size=16777216"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-gfx-thread-allocator-block-size=16777216"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-cache-allocator-block-size=4194304"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-typetree-allocator-block-size=2097152"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-profiler-bucket-allocator-granularity=16"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-profiler-bucket-allocator-bucket-count=8"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-profiler-bucket-allocator-block-size=4194304"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-profiler-bucket-allocator-block-count=1"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-profiler-allocator-block-size=16777216"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-profiler-editor-allocator-block-size=1048576"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-temp-allocator-size-main=4194304"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-job-temp-allocator-block-size=2097152"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-job-temp-allocator-block-size-background=1048576"
+12-23 02:28:22.062 24991 25054 D Unity   :     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+12-23 02:28:22.078 24991 25054 D Unity   : Enabling Unity systrace
+12-23 02:28:22.078 24991 25054 D Unity   : Starting Unity systrace
+12-23 02:28:22.088 24991 24991 I Unity   : windowFocusChanged: true
+12-23 02:28:22.091 24991 25054 D Unity   : [VFS] Mount /data/app/~~NWaFqNHgJk7HcqfEcZKe8Q==/com.slonInc.vfx-0Az2GYPR8pTmOypkZgQ8WQ==/base.apk
+12-23 02:28:22.093 24991 25054 D Unity   : Loading player data from /data/app/~~NWaFqNHgJk7HcqfEcZKe8Q==/com.slonInc.vfx-0Az2GYPR8pTmOypkZgQ8WQ==/base.apk/assets/bin/Data/data.unity3d
+12-23 02:28:22.097 24991 25054 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~NWaFqNHgJk7HcqfEcZKe8Q==/com.slonInc.vfx-0Az2GYPR8pTmOypkZgQ8WQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~NWaFqNHgJk7HcqfEcZKe8Q==/com.slonInc.vfx-0Az2GYPR8pTmOypkZgQ8WQ==/lib/arm64, /data/app/~~NWaFqNHgJk7HcqfEcZKe8Q==/com.slonInc.vfx-0Az2GYPR8pTmOypkZgQ8WQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+12-23 02:28:22.106 24991 25054 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7419mb
+12-23 02:28:22.106 24991 25054 I Unity   : SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf0), 4 little (mask: 0xf)
+12-23 02:28:22.107 24991 25054 I Unity   : ApplicationInfo 'com.slonInc.vfx', Version '0.1.0', Min API Level '26', Target API Level '36'
+12-23 02:28:22.107 24991 25054 I Unity   : Built from '6000.5/staging' branch, Version '6000.5.9f1 (b57deb96f08d)', Build type 'Development', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+12-23 02:28:22.107 24991 25054 I Unity   : Device Model 'samsung SM-G973F', OS 'Android OS 12 (API 31)'
+12-23 02:28:22.109 24991 25054 D Unity   : Determine if il2cpp resources need to be extracted:
+12-23 02:28:22.109 24991 25054 D Unity   :     il2cpp resources are up to date, not extracting
+12-23 02:28:22.230 24991 25054 D Unity   : CodeReloadManager initialized
+12-23 02:28:22.230 24991 25054 D Unity   : InitializeScriptEngine OK (0x76fd7cbf40)
+12-23 02:28:22.230 24991 25054 D Unity   : [EGL] Attaching window :0x7899cabd00
+12-23 02:28:22.230 24991 25054 D Unity   : Found 2 interfaces on host :
+12-23 02:28:22.230 24991 25054 D Unity   :  0) 10.113.9.245
+12-23 02:28:22.231 24991 25054 D Unity   :  1) 192.168.0.52
+12-23 02:28:22.231 24991 25054 D Unity   : 
+12-23 02:28:22.233 24991 25054 D Unity   : Player connection [511042964656]  Target information:
+12-23 02:28:22.233 24991 25054 D Unity   : 
+12-23 02:28:22.233 24991 25054 D Unity   : Player connection [511042964656]  * "[IP] 10.113.9.245 [Port] 55000 [Flags] 2 [Guid] 2909150900 [EditorId] 2403110533 [Version] 1048832 [Id] AndroidPlayer(11,samsung_SM-G973F@192.168.0.52) [Debug] 0 [PackageName] AndroidPlayer [ProjectName] VFX Graph_" 
+12-23 02:28:22.233 24991 25054 D Unity   : 
+12-23 02:28:22.233 24991 25054 D Unity   : Player connection [511042964656]  * "[IP] 192.168.0.52 [Port] 55000 [Flags] 2 [Guid] 2909150900 [EditorId] 2403110533 [Version] 1048832 [Id] AndroidPlayer(11,samsung_SM-G973F@192.168.0.52) [Debug] 0 [PackageName] AndroidPlayer [ProjectName] VFX Graph_" 
+12-23 02:28:22.233 24991 25054 D Unity   : 
+12-23 02:28:22.233 24991 25054 D Unity   : Player connection [511042964656] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+12-23 02:28:22.233 24991 25054 D Unity   : 
+12-23 02:28:22.245 24991 25054 D Unity   : Input System module state changed to: Initialized.
+12-23 02:28:22.250 24991 25054 D Unity   : [Physics::Module] Initialized fallback backend.
+12-23 02:28:22.250 24991 25054 D Unity   : [Physics::Module] Id: 0xdecafbad
+12-23 02:28:22.251 24991 25054 D Unity   : Loading player data from assets/bin/Data/data.unity3d
+12-23 02:28:22.252 24991 25054 D Unity   : PlayerInitEngineNoGraphics OK
+12-23 02:28:22.252 24991 25054 I Unity   : Company Name: SlonInc
+12-23 02:28:22.252 24991 25054 I Unity   : Product Name: VFX Graph_
+12-23 02:28:22.252 24991 25054 D Unity   : AndroidGraphics::Startup window =  0x7899cabd00
+12-23 02:28:22.252 24991 25054 D Unity   : [EGL] Attaching window :0x7899cabd00
+12-23 02:28:22.255 24991 25054 D Unity   : [Subsystems] Discovering subsystems at path /data/app/~~NWaFqNHgJk7HcqfEcZKe8Q==/com.slonInc.vfx-0Az2GYPR8pTmOypkZgQ8WQ==/base.apk/assets/bin/Data/UnitySubsystems
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: count=10
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_debug_report [enabled=1, external=0]
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_swapchain_colorspace [enabled=1, external=0]
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_android_surface [enabled=1, external=0]
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_device_group_creation [enabled=0, external=0]
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence_capabilities [enabled=1, external=0]
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory_capabilities [enabled=1, external=0]
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore_capabilities [enabled=1, external=0]
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_physical_device_properties2 [enabled=1, external=0]
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_surface_capabilities2 [enabled=0, external=0]
+12-23 02:28:22.257 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_surface [enabled=1, external=0]
+12-23 02:28:22.284 24991 25054 D Unity   : [Vulkan init] SelectPhysicalDevice requestedDeviceIndex=-1 xrDevice=0x0
+12-23 02:28:22.284 24991 25054 D Unity   : [Vulkan init] Physical Device 0x77f9c9ffc8 [0]: "Mali-G76" deviceType=1 vendorID=13b5 deviceID=72110000
+12-23 02:28:22.284 24991 25054 D Unity   : [VULKAN] Android Device Info:
+12-23 02:28:22.284 24991 25054 D Unity   : {"Vendor": "ARM","Device Name": "Mali-G76","Brand": "samsung","Product Name": "beyond1lteeea","Android OS Version": "12","Vulkan API Version": "Variant: 0 major.minor.patch:1.1.177","Driver Version": "134221824"}
+12-23 02:28:22.285 24991 25054 D Unity   : Vulkan detection: 2
+12-23 02:28:22.285 24991 25054 D Unity   : GfxDevice: creating device client; kGfxThreadingModeThreaded
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: count=10
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_debug_report [enabled=1, external=0]
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_swapchain_colorspace [enabled=1, external=0]
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_android_surface [enabled=1, external=0]
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_device_group_creation [enabled=0, external=0]
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence_capabilities [enabled=1, external=0]
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory_capabilities [enabled=1, external=0]
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore_capabilities [enabled=1, external=0]
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_physical_device_properties2 [enabled=1, external=0]
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_surface_capabilities2 [enabled=0, external=0]
+12-23 02:28:22.285 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_surface [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] SelectPhysicalDevice requestedDeviceIndex=-1 xrDevice=0x0
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] Physical Device 0x77f9c9ffc8 [0]: "Mali-G76" deviceType=1 vendorID=13b5 deviceID=72110000
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] Selected physical device 0x77f9c9ffc8
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] Graphics queue count=1
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: count=66
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_ANDROID_external_memory_android_hardware_buffer [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_4444_formats [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_astc_decode_mode [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_calibrated_timestamps [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_custom_border_color [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_device_memory_report [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_external_memory_dma_buf [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_global_priority [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_hdr_metadata [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_host_query_reset [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_image_drm_format_modifier [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_image_robustness [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_index_type_uint8 [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_inline_uniform_block [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_line_rasterization [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_provoking_vertex [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_queue_family_foreign [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_scalar_block_layout [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_separate_stencil_usage [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_shader_subgroup_ballot [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_shader_subgroup_vote [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_subgroup_size_control [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_texture_compression_astc_hdr [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_EXT_transform_feedback [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_GOOGLE_display_timing [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_16bit_storage [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_8bit_storage [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_bind_memory2 [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_buffer_device_address [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_create_renderpass2 [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_dedicated_allocation [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_depth_stencil_resolve [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_descriptor_update_template [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_device_group [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_driver_properties [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence_fd [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory_fd [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore_fd [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_memory_requirements2 [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_image_format_list [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_imageless_framebuffer [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_incremental_present [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_maintenance1 [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_maintenance2 [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_maintenance3 [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_multiview [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_relaxed_block_layout [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_sampler_mirror_clamp_to_edge [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_sampler_ycbcr_conversion [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_separate_depth_stencil_layouts [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_draw_parameters [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_float16_int8 [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_float_controls [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_non_semantic_info [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_subgroup_extended_types [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_shared_presentable_image [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_spirv_1_4 [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_storage_buffer_storage_class [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_swapchain [enabled=1, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_timeline_semaphore [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_uniform_buffer_standard_layout [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_variable_pointers [enabled=0, external=0]
+12-23 02:28:22.309 24991 25054 D Unity   : [Vulkan init] extensions: name=VK_KHR_vulkan_memory_model [enabled=0, external=0]
+12-23 02:28:22.314 24991 25054 D Unity   : Vulkan API version 1.1.0 (1.1.177 supported by driver, 1.1.0 requested)
+12-23 02:28:22.315 24991 25054 D Unity   : Vulkan vendor=[ARM] id=[13b5]
+12-23 02:28:22.315 24991 25054 D Unity   : Vulkan renderer=[Mali-G76] id=[72110000]
+12-23 02:28:22.315 24991 25054 D Unity   : Vulkan device type 1
+12-23 02:28:22.315 24991 25054 D Unity   : Vulkan driverversion=[32.1.0 (0x08001000)] uint=[134221824]
+12-23 02:28:22.315 24991 25054 D Unity   : Vulkan driverLibraryString=[Mali-G76 (9), v1.r32p1-01bet2-mbs2v39_0.131801e953429f661ecce1d5e1d2b3ef]
+12-23 02:28:22.315 24991 25054 D Unity   : VK use pretransform: 1
+12-23 02:28:22.321 24991 25054 D Unity   : Vulkan PSO: Cache data successfully loaded [size=319575,path=/storage/emulated/0/Android/data/com.slonInc.vfx/cache/vulkan_pso_cache.bin]
+12-23 02:28:22.325 24991 25054 D Unity   : [EGL] Attaching window :0x0
+12-23 02:28:22.325 24991 25054 D Unity   : AndroidDisplayManagerVulkan::AttachWindow(0x7899cabd00, 0)
+12-23 02:28:22.326 24991 25054 D Unity   : InitializeOrResetSwapChain 1520x720 hdr=0 samples=0
+12-23 02:28:22.349 24991 25054 D Unity   : AndroidDisplayManagerVulkan::AttachWindow(0x7899cabd00, 0)
+12-23 02:28:22.349 24991 25054 D Unity   : Initialize engine version: 6000.5.9f1 (b57deb96f08d)
+12-23 02:28:22.526 24991 25054 D Unity   : [Physics::Module] Selected backend.
+12-23 02:28:22.526 24991 25054 D Unity   : [Physics::Module] Name: PhysX
+12-23 02:28:22.526 24991 25054 D Unity   : [Physics::Module] Id: 0xf2b8ea05
+12-23 02:28:22.526 24991 25054 D Unity   : [Physics::Module] SDK Version: 4.1.2
+12-23 02:28:22.526 24991 25054 D Unity   : [Physics::Module] Integration Version: 1.0.0
+12-23 02:28:22.526 24991 25054 D Unity   : [Physics::Module] Threading Mode: Multi-Threaded
+12-23 02:28:22.690 24991 25054 D Unity   : PlayerInitEngineGraphics OK
+12-23 02:28:22.715 24991 25054 I Unity   :     HasWindow = 1, HasFocus = 0
+12-23 02:28:22.715 24991 25054 I Unity   : Handle cmd APP_CMD_WINDOW_RESIZED(3)
+12-23 02:28:22.715 24991 25054 D Unity   : NativeWindow resized 1520x720
+12-23 02:28:22.716 24991 25054 I Unity   : Handle cmd APP_CMD_WINDOW_REDRAW_NEEDED(4)
+12-23 02:28:22.716 24991 25054 I Unity   : Handle cmd APP_CMD_GAINED_FOCUS(7)
+12-23 02:28:22.716 24991 25054 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-23 02:28:22.719 24991 25054 D Unity   : InitializeOrResetSwapChain 1520x720 hdr=0 samples=0
+12-23 02:28:24.818 24991 25054 D Unity   : UnloadTime: 2.129385 ms
+12-23 02:28:24.828 24991 25054 D Unity   : UUID: 3144b8c8dd9ea690 => 67c60be0ba82f0c8accba300f5f2a120
+12-23 02:28:24.959 24991 25054 E Unity   : Can't add component because class 'MeshCollider' doesn't exist!
+12-23 02:28:24.959 24991 25054 E Unity   : UnityEngine.GameObject:CreatePrimitive(PrimitiveType)
+12-23 02:28:24.959 24991 25054 E Unity   : FieldDebugQuadsBinder:Initialize(SimContext)
+12-23 02:28:24.959 24991 25054 E Unity   : SimulationWorld:SetupBinders()
+12-23 02:28:24.959 24991 25054 E Unity   : SimulationWorld:Build()
+12-23 02:28:24.959 24991 25054 E Unity   : 
+12-23 02:28:24.959 24991 25054 E Unity   : [./Runtime/Misc/GameObjectUtility.cpp line -58147904]
+12-23 02:28:24.959 24991 25054 E Unity   : 
+12-23 02:28:24.988 24991 25054 I Unity   : SimulationWorld: effect 'Boids_hash100k' ready (100000 points, 1 fields, source 'Swarm', 8 passes).
+12-23 02:28:24.988 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:24.988 24991 25054 I Unity   : SimulationWorld:Build()
+12-23 02:28:24.988 24991 25054 I Unity   : 
+12-23 02:28:25.009 24991 25120 D Unity   : Unloading 7 Unused Serialized files (Serialized files now loaded: 0)
+12-23 02:28:25.013 24991 25054 D Unity   : UnloadTime: 3.561846 ms
+12-23 02:28:25.018 24991 25054 E Unity   : Can't add component because class 'MeshCollider' doesn't exist!
+12-23 02:28:25.018 24991 25054 E Unity   : UnityEngine.GameObject:CreatePrimitive(PrimitiveType)
+12-23 02:28:25.018 24991 25054 E Unity   : FieldDebugQuadsBinder:Initialize(SimContext)
+12-23 02:28:25.018 24991 25054 E Unity   : SimulationWorld:SetupBinders()
+12-23 02:28:25.018 24991 25054 E Unity   : SimulationWorld:Build()
+12-23 02:28:25.018 24991 25054 E Unity   : 
+12-23 02:28:25.018 24991 25054 E Unity   : [./Runtime/Misc/GameObjectUtility.cpp line -58147888]
+12-23 02:28:25.018 24991 25054 E Unity   : 
+12-23 02:28:25.019 24991 25054 I Unity   : SimulationWorld: effect 'InkTide_G05_Fluid_256_J15' ready (0 points, 4 fields, source 'None', 10 passes).
+12-23 02:28:25.019 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:25.019 24991 25054 I Unity   : SimulationWorld:Build()
+12-23 02:28:25.019 24991 25054 I Unity   : 
+12-23 02:28:25.020 24991 25054 I Unity   : M3D_GPUCAPS device=samsung SM-G973F Android OS 12 / API-31 (SP1A.210812.016/G973FXXSGHWC2) api=Vulkan format=RGBA16F sample=1 linear=1 render=1 blend=1 loadstore=1
+12-23 02:28:25.020 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:25.020 24991 25054 I Unity   : FPSDisplay:LogGpuCaps()
+12-23 02:28:25.020 24991 25054 I Unity   : FPSDisplay:Awake()
+12-23 02:28:25.020 24991 25054 I Unity   : 
+12-23 02:28:25.020 24991 25054 I Unity   : M3D_GPUCAPS device=samsung SM-G973F Android OS 12 / API-31 (SP1A.210812.016/G973FXXSGHWC2) api=Vulkan format=RGBA32F sample=1 linear=1 render=1 blend=0 loadstore=1
+12-23 02:28:25.020 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:25.020 24991 25054 I Unity   : FPSDisplay:LogGpuCaps()
+12-23 02:28:25.020 24991 25054 I Unity   : FPSDisplay:Awake()
+12-23 02:28:25.020 24991 25054 I Unity   : 
+12-23 02:28:25.020 24991 25054 I Unity   : M3D_GPUCAPS device=samsung SM-G973F Android OS 12 / API-31 (SP1A.210812.016/G973FXXSGHWC2) api=Vulkan format=RG16F sample=1 linear=1 render=1 blend=1 loadstore=1
+12-23 02:28:25.020 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:25.020 24991 25054 I Unity   : FPSDisplay:LogGpuCaps()
+12-23 02:28:25.020 24991 25054 I Unity   : FPSDisplay:Awake()
+12-23 02:28:25.020 24991 25054 I Unity   : 
+12-23 02:28:25.021 24991 25054 I Unity   : M3D_GPUCAPS device=samsung SM-G973F Android OS 12 / API-31 (SP1A.210812.016/G973FXXSGHWC2) api=Vulkan format=RG32F sample=1 linear=1 render=1 blend=0 loadstore=1
+12-23 02:28:25.021 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:25.021 24991 25054 I Unity   : FPSDisplay:LogGpuCaps()
+12-23 02:28:25.021 24991 25054 I Unity   : FPSDisplay:Awake()
+12-23 02:28:25.021 24991 25054 I Unity   : 
+12-23 02:28:25.033 24991 25054 D Unity   : Unloading 9 unused Assets / (4.3 KB). Loaded Objects now: 1837.
+12-23 02:28:25.033 24991 25054 D Unity   : Memory consumption went from 86.5 MB to 86.5 MB.
+12-23 02:28:25.033 24991 25054 D Unity   : Total: 7.821000 ms (FindLiveObjects: 0.116616 ms CreateObjectMapping: 0.201308 ms MarkObjects: 7.419461 ms  DeleteObjects: 0.082308 ms)
+12-23 02:28:25.033 24991 25054 D Unity   : 
+12-23 02:28:25.034 24991 25054 D Unity   : Using NDK Choreographer.
+12-23 02:28:25.061 24991 25054 D Unity   : Stopping Unity systrace
+12-23 02:28:25.072 24991 25054 I Unity   : M3D_PERF_WARN args-not-applied
+12-23 02:28:25.072 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:25.072 24991 25054 I Unity   : FPSDisplay:AdvanceArgs(Single)
+12-23 02:28:25.072 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:28:25.072 24991 25054 I Unity   : 
+12-23 02:28:25.075 24991 25054 I Unity   : M3D_PERF_INFO device=samsung SM-G973F api=Vulkan gpu=Mali-G76 screen=1520x720 unity=6000.5.9f1 applied=0 dirtyhash=af94e36a scene=InkTide_G05_Fluid_256_J15 camera=22.5 build=2249785 dirty=1 powersave=0 battery=58 charging=1 tag=A args=force=na,render=1,maxn=na,warmup=60,measure=25,autorun=1,quit=1,tag=A,scene=InkTide_G05_Fluid_256_J15 devbuild=1 walk=na
+12-23 02:28:25.075 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:25.075 24991 25054 I Unity   : FPSDisplay:LogDeviceInfo(Boolean)
+12-23 02:28:25.075 24991 25054 I Unity   : FPSDisplay:AdvanceArgs(Single)
+12-23 02:28:25.075 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:28:25.075 24991 25054 I Unity   : 
+12-23 02:28:32.805 24991 25054 I Unity   : M3D_PERF count=na maxNeighbors=na force=na render=1 debug=na phase=WARMUP t=10.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=23.4 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=na forcerep=na fieldstage=na fieldrep=na psize=na
+12-23 02:28:32.805 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:32.805 24991 25054 I Unity   : FPSDisplay:WriteLog()
+12-23 02:28:32.805 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:28:32.805 24991 25054 I Unity   : 
+12-23 02:28:42.801 24991 25054 I Unity   : M3D_PERF count=na maxNeighbors=na force=na render=1 debug=na phase=WARMUP t=20.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=23.4/16.7 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=na forcerep=na fieldstage=na fieldrep=na psize=na
+12-23 02:28:42.801 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:42.801 24991 25054 I Unity   : FPSDisplay:WriteLog()
+12-23 02:28:42.801 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:28:42.801 24991 25054 I Unity   : 
+12-23 02:28:52.796 24991 25054 I Unity   : M3D_PERF count=na maxNeighbors=na force=na render=1 debug=na phase=WARMUP t=30.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=23.4/16.7/16.7 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=na forcerep=na fieldstage=na fieldrep=na psize=na
+12-23 02:28:52.796 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:28:52.796 24991 25054 I Unity   : FPSDisplay:WriteLog()
+12-23 02:28:52.796 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:28:52.796 24991 25054 I Unity   : 
+12-23 02:29:02.793 24991 25054 I Unity   : M3D_PERF count=na maxNeighbors=na force=na render=1 debug=na phase=WARMUP t=40.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=23.4/16.7/16.7/16.7 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=na forcerep=na fieldstage=na fieldrep=na psize=na
+12-23 02:29:02.793 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:29:02.793 24991 25054 I Unity   : FPSDisplay:WriteLog()
+12-23 02:29:02.793 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:29:02.793 24991 25054 I Unity   : 
+12-23 02:29:12.790 24991 25054 I Unity   : M3D_PERF count=na maxNeighbors=na force=na render=1 debug=na phase=WARMUP t=50.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=23.4/16.7/16.7/16.7/16.7 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=na forcerep=na fieldstage=na fieldrep=na psize=na
+12-23 02:29:12.790 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:29:12.790 24991 25054 I Unity   : FPSDisplay:WriteLog()
+12-23 02:29:12.790 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:29:12.790 24991 25054 I Unity   : 
+12-23 02:29:22.787 24991 25054 I Unity   : M3D_PERF count=na maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=60.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=23.4/16.7/16.7/16.7/16.7/16.7 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=na forcerep=na fieldstage=na fieldrep=na psize=na
+12-23 02:29:22.787 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:29:22.787 24991 25054 I Unity   : FPSDisplay:WriteLog()
+12-23 02:29:22.787 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:29:22.787 24991 25054 I Unity   : 
+12-23 02:29:32.802 24991 25054 I Unity   : M3D_PERF count=na maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=70.0 frameAvg=16.72 frameP95=16.79 frameMax=17.68 long=0.002 cpuFrame=16.72 cpuMainAvg=5.99 cpuMainP95=7.81 cpuRenderAvg=1.25 cpuRenderP95=1.71 cpuWaitAvg=10.67 cpuWaitP95=12.30 gpuAvg=12.84 gpuP95=15.46 thermal=0 thermalStart=0 thermalMax=0 buckets=23.4/16.7/16.7/16.7/16.7/16.7/16.7 res=1520x720 hist=0/599/0/0/0/0 walk=na walkeff=na cam=22.5 capfrac=na hashrep=na forcerep=na fieldstage=na fieldrep=na psize=na
+12-23 02:29:32.802 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:29:32.802 24991 25054 I Unity   : FPSDisplay:WriteLog()
+12-23 02:29:32.802 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:29:32.802 24991 25054 I Unity   : 
+12-23 02:29:42.800 24991 25054 I Unity   : M3D_PERF count=na maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=80.0 frameAvg=16.72 frameP95=16.79 frameMax=17.71 long=0.002 cpuFrame=16.72 cpuMainAvg=5.96 cpuMainP95=7.67 cpuRenderAvg=1.26 cpuRenderP95=1.72 cpuWaitAvg=10.69 cpuWaitP95=12.47 gpuAvg=12.78 gpuP95=15.28 thermal=0 thermalStart=0 thermalMax=0 buckets=23.4/16.7/16.7/16.7/16.7/16.7/16.7/16.7 res=1520x720 hist=0/1197/0/0/0/0 walk=na walkeff=na cam=22.5 capfrac=na hashrep=na forcerep=na fieldstage=na fieldrep=na psize=na
+12-23 02:29:42.800 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:29:42.800 24991 25054 I Unity   : FPSDisplay:WriteLog()
+12-23 02:29:42.800 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:29:42.800 24991 25054 I Unity   : 
+12-23 02:29:47.798 24991 25054 I Unity   : M3D_PERF count=na maxNeighbors=na force=na render=1 debug=na phase=DONE t=85.0 frameAvg=16.72 frameP95=16.78 frameMax=17.71 long=0.001 cpuFrame=16.72 cpuMainAvg=5.99 cpuMainP95=7.81 cpuRenderAvg=1.26 cpuRenderP95=1.72 cpuWaitAvg=10.67 cpuWaitP95=12.51 gpuAvg=12.75 gpuP95=15.27 thermal=0 thermalStart=0 thermalMax=0 buckets=23.4/16.7/16.7/16.7/16.7/16.7/16.7/16.7/16.7 res=1520x720 hist=0/1496/0/0/0/0 walk=na walkeff=na cam=22.5 capfrac=na hashrep=na forcerep=na fieldstage=na fieldrep=na psize=na
+12-23 02:29:47.798 24991 25054 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-23 02:29:47.798 24991 25054 I Unity   : FPSDisplay:WriteLog()
+12-23 02:29:47.798 24991 25054 I Unity   : FPSDisplay:Update()
+12-23 02:29:47.798 24991 25054 I Unity   : 
+12-23 02:29:50.798 24991 25054 I Unity   : Quit requested
+12-23 02:29:50.798 24991 25054 I Unity   : UnityApplication::DestroyInstance
+12-23 02:29:50.905 24991 25054 D Unity   : [Physics::Module] Cleanup current backend.
+12-23 02:29:50.905 24991 25054 D Unity   : [Physics::Module] Id: 0xf2b8ea05
+12-23 02:29:50.907 24991 25054 D Unity   : Input System module state changed to: ShutdownInProgress.
+12-23 02:29:50.907 24991 25054 D Unity   : Input Polling Thread exited.
+12-23 02:29:50.907 24991 25054 D Unity   : Input System module state changed to: Shutdown.
+12-23 02:29:50.932 24991 25054 D Unity   : CodeReloadManager destroyed
+12-23 02:29:50.935 24991 25054 D Unity   : PlayerConnection::Cleanup
+12-23 02:29:50.937 24991 25054 D Unity   : Vulkan PSO: Pipeline cache has not changed skipping save handle[39c9f7f0]
+12-23 02:29:50.954 24991 25054 I Unity   : Starting Idle Loop
+12-23 02:29:50.997 24991 24991 I Unity   : onPause
+12-23 02:29:51.043 24991 24991 I Unity   : windowFocusChanged: false
+12-23 02:29:51.476 24991 24991 D Unity   : PersistentUnitySurface.preserveContent: com.unity3d.player.UnityPlayerGameActivity$GameActivitySurfaceView{36948b9 VFE...... .F....I. 0,0-1520,720 #7f080125 app:id/unitySurfaceView aid=1073741824}
+12-23 02:29:51.483 24991 24991 D Unity   : PersistentUnitySurface.PlaceholderView.Copy: com.unity3d.player.UnityPlayerGameActivity$GameActivitySurfaceView{36948b9 VFE...... .F....I. 0,0-1520,720 #7f080125 app:id/unitySurfaceView aid=1073741824} Width 1520  Height 720
+12-23 02:29:51.494 24991 25248 D Unity   : PixelCopy finished: 3
+12-23 02:29:51.494 24991 24991 I Unity   : Surface destroyed while running without focus - pausing Unity
+12-23 02:29:51.495 24991 24991 I Unity   : pauseUnity
+12-23 02:29:51.513 24991 24991 I Unity   : onDestroy
+12-23 02:29:51.516 24991 25054 I Unity   : UnityApplication::FinalDestroyInstance
+12-23 02:29:51.538 24991 25132 D Unity   : ChoreographerNDK: Ignoring event, since Choreographer is disabled
+12-23 02:29:51.559 24991 25054 I Unity   : ##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797989391559,"processId":24991,"allocatedMemory":1177601,"memoryLabels":[{"Default":12844},{"Permanent":8},{"Thread":2240},{"Manager":8515},{"Shader":8},{"GfxDevice":5504},{"Animation":832},{"Audio":752},{"Serialization":920},{"ScriptingNativeRuntime":1086768},{"Renderer":9876},{"File":312},{"String":698},{"Utility":4192},{"PoolAlloc":96},{"CodeReload":440},{"CloudService":144},{"WebRequest":3918},{"VR":1904},{"NativeArray":15614},{"Secure":10072},{"Subsystems":96},{"Gui":12264},{"CoreBusinessMetrics":128}]}
+12-23 02:29:51.575 24991 25054 I Unity   : No leftover JNI Proxy objects detected
+12-23 02:29:51.575 24991 25054 I Unity   : Quitting process

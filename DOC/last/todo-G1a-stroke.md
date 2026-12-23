@@ -15,7 +15,7 @@
 4. **Сборка и телефон только после слова владельца.**
 5. Если ADR-070 противоречит коду: остановиться и записать расхождение, замену не придумывать.
 
-**Менять можно:** `SimulationWorld.cs`, `SimContext.cs` (по §2), `SampleVelocityFieldPass` (только публичное свойство `VelocityFieldName`), список `PassLibraryPaths` в `M3DDemoTools.cs`, новые файлы, Build Settings, тесты.
+**Менять можно:** `SimulationWorld.cs`, `SimContext.cs` (по §2), `SampleVelocityFieldPass` (только публичное свойство `VelocityFieldName`), список `PassLibraryPaths` в `M3DDemoTools.cs`, `FieldDebugQuadsBinder` (только создание квада без `CreatePrimitive`: на телефоне он пишет ошибку `MeshCollider`, и Development Console перекрывает экран), новые файлы, Build Settings, тесты.
 **Не менять:** остальные пассы и шейдеры, `InputRouter`, `TouchForce`, `ScriptedTouchStroke`, `FPSDisplay`, `Tools/s10`, существующие ассеты и сцены.
 
 ## 1. Этап 1. Пасс впечатывания
@@ -98,6 +98,8 @@ Play в редакторе 10 с на каждой сцене без ошибо�
 Коммиты, отчёт по этапам 1–5, **остановка до слова владельца о сборке**.
 
 ## 6. Этап 6. Телефон
+
+Перед пробой и замерами проверить `logcat`: нет строк `E Unity` от M3D, `not found` для шейдеров и `Mix requires`. Если есть, остановиться.
 
 1. Дать владельцу одну готовую команду `adb`, которая запускает `InkTide_G1_Play` через `-m3d_scene`.
 2. **Владелец играет:** проба 20 жестов и не меньше 5 петель. Исполнитель снимает `logcat` и выписывает `INK_GESTURE`, `INK_LOOP`, `INK_PARAMS`.
