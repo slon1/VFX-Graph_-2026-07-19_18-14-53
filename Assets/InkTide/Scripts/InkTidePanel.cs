@@ -18,6 +18,7 @@ public sealed class InkTidePanel : MonoBehaviour
     [SerializeField] private SimulationWorld world;
     [SerializeField] private InkInput input;
     [SerializeField] private LoopRetentionMeter meter;
+    [SerializeField] private bool showCurrentToggle;
 
     private bool collapsed;
     private Rect panelRect = new Rect(8f, 8f, 280f, 520f);
@@ -30,6 +31,7 @@ public sealed class InkTidePanel : MonoBehaviour
     private float cruise = DefaultCruise;
     private float turn = DefaultTurn;
     private int pointMode = 1;
+    private bool showCurrent;
     private readonly List<float> loopShares = new List<float>(5);
     private bool probing;
     private int probeIndex;
@@ -69,6 +71,7 @@ public sealed class InkTidePanel : MonoBehaviour
         }
 
         ReadFromEffect();
+        ApplyCurrentVisibility();
     }
 
     private void OnEnable()
@@ -79,6 +82,15 @@ public sealed class InkTidePanel : MonoBehaviour
         }
 
         ReadFromEffect();
+        ApplyCurrentVisibility();
+    }
+
+    private void ApplyCurrentVisibility()
+    {
+        if (world != null && showCurrentToggle)
+        {
+            world.SetDebugFieldVisible("current", showCurrent);
+        }
     }
 
     private void OnDisable()
@@ -178,9 +190,20 @@ public sealed class InkTidePanel : MonoBehaviour
 
         GUILayout.EndHorizontal();
 
+        if (showCurrentToggle)
+        {
+            bool next = GUILayout.Toggle(showCurrent, "показать current");
+            if (next != showCurrent)
+            {
+                showCurrent = next;
+                ApplyCurrentVisibility();
+            }
+        }
+
         if (GUILayout.Button("Restart") && world != null)
         {
             world.Rebuild();
+            ApplyCurrentVisibility();
         }
 
         if (GUILayout.Button("Defaults"))

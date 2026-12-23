@@ -1,0 +1,22 @@
+{
+    "series":  "A",
+    "stopped":  false,
+    "reason":  "",
+    "cam":  "",
+    "cap":  "",
+    "hashrep":  "",
+    "forcerep":  "",
+    "maxn":  "48",
+    "resultDir":  "J:\\work\\VFX Graph_\\DOC\\MEASURE\\80ec2a5-331e3985\\20261223-2013",
+    "points":  [
+                   {
+                       "n":  1,
+                       "mode":  "A",
+                       "walk":  "",
+                       "tag":  "G1bp1A1",
+                       "status":  "ok",
+                       "file":  "01-A-720.txt",
+                       "reason":  ""
+                   }
+               ]
+}

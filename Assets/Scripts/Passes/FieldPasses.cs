@@ -1120,3 +1120,68 @@ public sealed class AgentErodeFieldPass : FieldKernelPass
     }
 }
 
+/// <summary>
+/// Feeds a decaying current field into fluid velocity (ADR-071).
+/// WritePingPong Role A on velocity; current is Read Role B and is not rewritten.
+/// Dispatches every step, including frames with an empty stroke queue.
+/// </summary>
+[Serializable]
+public sealed class CurrentToVelocityPass : FieldKernelPass
+{
+    private static readonly int TargetSpeedId = Shader.PropertyToID("TargetSpeed");
+    private static readonly int ResponseId = Shader.PropertyToID("Response");
+
+    [SerializeField] private string currentField = "current";
+    [SerializeField] private string velocityField = "velocity";
+    [SerializeField, Min(0f)] private float targetSpeed = 6f;
+    [SerializeField, Min(0f)] private float response = 4f;
+
+    [NonSerialized] private FieldRequest[] fieldReadsCache;
+    [NonSerialized] private FieldRequest[] fieldWritesCache;
+
+    public string CurrentField
+    {
+        get => currentField;
+        set => currentField = value;
+    }
+
+    public string VelocityField
+    {
+        get => velocityField;
+        set => velocityField = value;
+    }
+
+    public float TargetSpeed
+    {
+        get => targetSpeed;
+        set => targetSpeed = value;
+    }
+
+    public float Response
+    {
+        get => response;
+        set => response = value;
+    }
+
+    public override string DisplayName => "Current To Velocity";
+    public override PassCategory Category => PassCategory.Transport;
+    protected override string KernelName => "CurrentToVelocity";
+
+    public override IReadOnlyList<FieldRequest> FieldReads =>
+        FieldRequestSets.Single(
+            ref fieldReadsCache, currentField,
+            FieldAccess.Read, FieldSemantic.Velocity, 2, FieldSlotRole.B);
+
+    public override IReadOnlyList<FieldRequest> FieldWrites =>
+        FieldRequestSets.Single(
+            ref fieldWritesCache, velocityField,
+            FieldAccess.WritePingPong, FieldSemantic.Velocity, 2, FieldSlotRole.A);
+
+    protected override void SetParams(SimContext context, float deltaTime)
+    {
+        SetFloat(context, SimShaderIds.DeltaTime, deltaTime);
+        SetFloat(context, TargetSpeedId, targetSpeed);
+        SetFloat(context, ResponseId, response);
+    }
+}
+

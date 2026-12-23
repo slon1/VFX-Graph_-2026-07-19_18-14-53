@@ -18,6 +18,7 @@ public sealed class SimulationWorld : MonoBehaviour
     [SerializeField] private bool renderParticles = true;
     [SerializeField] private bool logMixStats;
     [SerializeField] private bool useRuntimeCopy;
+    [SerializeField] private bool overlayDebugFieldQuads;
 
     public const int MaxStrokesPerFrame = 64;
     public const int StrokeQueueCapacity = 1024;
@@ -34,6 +35,15 @@ public sealed class SimulationWorld : MonoBehaviour
         get => logMixStats;
         set => logMixStats = value;
     }
+
+    public bool OverlayDebugFieldQuads
+    {
+        get => overlayDebugFieldQuads;
+        set => overlayDebugFieldQuads = value;
+    }
+
+    private readonly Dictionary<string, bool> debugFieldVisibility =
+        new Dictionary<string, bool>(StringComparer.Ordinal);
 
     private int trailStepIndex;
     private int trailGeneration;
@@ -235,6 +245,41 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         return particles.TryGet(id, out buffer);
+    }
+
+    public void SetDebugFieldVisible(string fieldName, bool visible)
+    {
+        if (string.IsNullOrEmpty(fieldName))
+        {
+            return;
+        }
+
+        debugFieldVisibility[fieldName] = visible;
+        fieldDebugQuadsBinder?.SetFieldVisible(fieldName, visible);
+    }
+
+    public bool TryGetDebugQuad(string fieldName, out Transform quad)
+    {
+        quad = null;
+        return fieldDebugQuadsBinder != null && fieldDebugQuadsBinder.TryGetQuad(fieldName, out quad);
+    }
+
+    private void ApplyDebugFieldVisibility()
+    {
+        if (fieldDebugQuadsBinder == null)
+        {
+            return;
+        }
+
+        if (overlayDebugFieldQuads && !debugFieldVisibility.ContainsKey("current"))
+        {
+            debugFieldVisibility["current"] = false;
+        }
+
+        foreach (KeyValuePair<string, bool> pair in debugFieldVisibility)
+        {
+            fieldDebugQuadsBinder.SetFieldVisible(pair.Key, pair.Value);
+        }
     }
 
     private void Update()
@@ -866,8 +911,9 @@ public sealed class SimulationWorld : MonoBehaviour
         IReadOnlyList<DebugFieldQuadSlot> debugQuads = Effect.DebugFieldQuads;
         if (debugQuads != null && debugQuads.Count > 0)
         {
-            fieldDebugQuadsBinder = new FieldDebugQuadsBinder(debugQuads, transform);
+            fieldDebugQuadsBinder = new FieldDebugQuadsBinder(debugQuads, transform, overlayDebugFieldQuads);
             fieldDebugQuadsBinder.Initialize(context);
+            ApplyDebugFieldVisibility();
             binders.Add(fieldDebugQuadsBinder);
         }
     }

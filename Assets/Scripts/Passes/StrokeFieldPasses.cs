@@ -65,3 +65,49 @@ public sealed class StrokeInjectFieldPass : FieldKernelPass
         SetFloat(context, PullId, pull);
     }
 }
+
+/// <summary>
+/// Stamps scalar dye from the same stroke queue as <see cref="StrokeInjectFieldPass"/> (ADR-071).
+/// WritePingPong. Zero segments skip dispatch and leave ping-pong unswapped.
+/// </summary>
+[Serializable]
+public sealed class StrokeInjectDyePass : FieldKernelPass
+{
+    private static readonly int StrokesId = Shader.PropertyToID("Strokes");
+    private static readonly int StrokeCountId = Shader.PropertyToID("StrokeCount");
+
+    [SerializeField] private string fieldName = "dye";
+
+    [NonSerialized] private FieldRequest[] fieldWritesCache;
+    [NonSerialized] private SimContext boundContext;
+
+    public string FieldName
+    {
+        get => fieldName;
+        set => fieldName = value;
+    }
+
+    public override string DisplayName => "Stroke Inject Dye";
+    public override PassCategory Category => PassCategory.Emit;
+    protected override string KernelName => "StrokeInjectDye";
+
+    protected override bool ShouldDispatch =>
+        boundContext != null && boundContext.StrokeCount > 0 && boundContext.StrokeBuffer != null;
+
+    public override IReadOnlyList<FieldRequest> FieldWrites =>
+        FieldRequestSets.Single(
+            ref fieldWritesCache, fieldName,
+            FieldAccess.WritePingPong, FieldSemantic.Scalar, 1);
+
+    public override void Initialize(SimContext context)
+    {
+        base.Initialize(context);
+        boundContext = context;
+    }
+
+    protected override void SetParams(SimContext context, float deltaTime)
+    {
+        BindBuffer(context, StrokesId, context.StrokeBuffer);
+        SetInt(context, StrokeCountId, context.StrokeCount);
+    }
+}

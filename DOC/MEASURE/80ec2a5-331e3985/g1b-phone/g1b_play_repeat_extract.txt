@@ -1,0 +1,21 @@
+﻿Повтор Play 20:00, InkTide_G1b_Play.
+INK_LOOP n=1 captured=1085 kept=1050 share=0.968 r=14.05 dt=3.109
+INK_LOOP n=2 captured=4 kept=3 share=na r=9.307 dt=3.109
+Restart: 20:01:27, 20:01:29, 20:04:28
+Кадры: before, first_stroke, edge, restart, loop_draw, loop_release, loop_3s, loop_fade, current_off, after
+12-23 20:00:13.600 D/Unity   (15649): CommandLine:  -m3d_scene InkTide_G1b_Play
+12-23 20:00:13.860 E/Unity   (15649): java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~S7xVocQIkId93CHs5dZDag==/com.slonInc.vfx-Nl1LKkBsgf-yaHfQlkfBNg==/base.apk"],nativeLibraryDirectories=[/data/app/~~S7xVocQIkId93CHs5dZDag==/com.slonInc.vfx-Nl1LKkBsgf-yaHfQlkfBNg==/lib/arm64, /data/app/~~S7xVocQIkId93CHs5dZDag==/com.slonInc.vfx-Nl1LKkBsgf-yaHfQlkfBNg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+12-23 20:00:16.667 I/Unity   (15649): SimulationWorld: effect 'Boids_hash100k' ready (100000 points, 1 fields, source 'Swarm', 8 passes).
+12-23 20:00:16.690 I/Unity   (15649): SimulationWorld: effect 'InkTide_G1b_Play' ready (5000 points, 5 fields, source 'Swarm', 25 passes).
+12-23 20:01:27.585 I/Unity   (15649): SimulationWorld: effect 'InkTide_G1b_Play' ready (5000 points, 5 fields, source 'Swarm', 25 passes).
+12-23 20:01:29.990 I/Unity   (15649): SimulationWorld: effect 'InkTide_G1b_Play' ready (5000 points, 5 fields, source 'Swarm', 25 passes).
+12-23 20:03:46.665 I/Unity   (15649): INK_LOOP n=1 captured=1085 kept=1050 share=0.968 r=14.05 dt=3.109
+12-23 20:04:05.285 I/Unity   (15649): INK_LOOP n=2 captured=4 kept=3 share=na r=9.307 dt=3.109
+12-23 20:04:28.655 I/Unity   (15649): SimulationWorld: effect 'InkTide_G1b_Play' ready (5000 points, 5 fields, source 'Swarm', 25 passes).
+
+Дополнение после 20:04:
+INK_LOOP n=3 captured=570 kept=523 share=0.918 r=11.475 dt=3.109
+INK_LOOP n=4 captured=87 kept=73 share=na r=10.369 dt=3.109
+INK_LOOP n=5 captured=1842 kept=1491 share=0.809 r=20.143 dt=3.109
+INK_LOOP skip n=7 reason=busy
+INK_LOOP n=6 captured=14 kept=6 share=na r=7.197 dt=3.109

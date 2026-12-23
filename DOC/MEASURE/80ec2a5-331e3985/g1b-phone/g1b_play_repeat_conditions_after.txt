@@ -1,0 +1,78 @@
+﻿time=2026-12-23 20:09:22
+low_power=0
+battery:
+Current Battery Service state:
+  AC powered: false
+  USB powered: true
+  Wireless powered: false
+  Max charging current: 0
+  Max charging voltage: 0
+  Charge counter: 3273000
+  status: 5
+  health: 2
+  present: true
+  level: 100
+  scale: 100
+  voltage: 4225
+  temperature: 314
+  technology: Li-ion
+  batteryMiscEvent: 196608
+  batteryCurrentEvent: 0
+  mSecPlugTypeSummary: 2
+  LED Charging: true
+  LED Low Battery: true
+  current now: 281
+  charge counter: 3273000
+  Adaptive Fast Charging Settings: true
+  Super Fast Charging Settings: false
+USE_FAKE_BATTERY: false
+FEATURE_WIRELESS_FAST_CHARGER_CONTROL: true
+  mWasUsedWirelessFastChargerPreviously: true
+  mWirelessFastChargingSettingsEnable: true
+LLB CAL: 20200319
+LLB MAN: 
+LLB CURRENT: YEAR2026M12D11
+LLB DIFF: 350
+  mSavedBatteryBeginningDate: 0
+SEC_FEATURE_BATTERY_FULL_CAPACITY: true
+  mFullCapacityEnable: false
+FEATURE_HICCUP_CONTROL: true
+FEATURE_SUPPORTED_DAILY_BOARD: false
+SEC_FEATURE_BATTERY_LIFE_EXTENDER: false
+SEC_FEATURE_USE_WIRELESS_POWER_SHARING: true
+health: vendor.samsung.hardware.health@2.0::ISehHealth@Proxy
+BatteryInfoBackUp
+  mSavedBatteryAsoc: 73
+  mSavedBatteryMaxTemp: 501
+  mSavedBatteryMaxCurrent: 3151
+  mSavedBatteryUsage: 132941
+  FEATURE_SAVE_BATTERY_CYCLE: true
+  SEC_FEATURE_PREVENT_SWELLING: false
+thermal:
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 1
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 10
+	killed: false
+	broadcasts count: -1
+Thermal Status: 0
+Cached temperatures:
+	Temperature{mValue=38.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=35.3, mType=5, mName=PA, mStatus=0}
+	Temperature{mValue=31.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=31.4, mType=4, mName=USB, mStatus=0}
+	Temperature{mValue=30.6, mType=3, mName=SKIN, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL 2.0 connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=38.2, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=31.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=35.3, mType=5, mName=PA, mStatus=0}
+	Temperature{mValue=30.6, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=31.4, mType=4, mName=USB, mStatus=0}
+Current cooling devices from HAL:
+Temperature static thresholds from HAL:

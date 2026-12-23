@@ -2,6 +2,7 @@
 // Formula: ADR-070 §3.2. Layout of StrokeSegment matches SimContext.cs.
 
 #pragma kernel StrokeInjectField
+#pragma kernel StrokeInjectDye KERNEL_STROKEINJECTDYE
 
 #include "Assets/Shaders/GPU/Includes/FieldSampling.hlsl"
 
@@ -15,19 +16,20 @@ struct StrokeSegment
     float weight;
 };
 
-Texture2D<float2> FieldRead;
-RWTexture2D<float2> FieldWrite;
-
 StructuredBuffer<StrokeSegment> Strokes;
 uint StrokeCount;
-float Gain;
-float Pull;
 
 float2 WorldToPlane(float3 worldPos)
 {
     float3 local = worldPos - FieldOrigin;
     return float2(dot(local, FieldAxisU), dot(local, FieldAxisV));
 }
+
+#if !defined(KERNEL_STROKEINJECTDYE)
+Texture2D<float2> FieldRead;
+RWTexture2D<float2> FieldWrite;
+float Gain;
+float Pull;
 
 [numthreads(FIELD_THREADS, FIELD_THREADS, 1)]
 void StrokeInjectField(uint3 id : SV_DispatchThreadID)
@@ -86,3 +88,62 @@ void StrokeInjectField(uint3 id : SV_DispatchThreadID)
 
     FieldWrite[id.xy] = v;
 }
+#endif
+
+#ifdef KERNEL_STROKEINJECTDYE
+Texture2D<float> FieldRead;
+RWTexture2D<float> FieldWrite;
+
+float DistToSegment(float2 p, float2 a, float2 b)
+{
+    float2 ab = b - a;
+    float L2 = dot(ab, ab);
+    float t = L2 > 1e-8 ? saturate(dot(p - a, ab) / L2) : 0.0;
+    return length(p - (a + ab * t));
+}
+
+[numthreads(FIELD_THREADS, FIELD_THREADS, 1)]
+void StrokeInjectDye(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)FieldResolution.x || id.y >= (uint)FieldResolution.y)
+    {
+        return;
+    }
+
+    float2 uv = (float2(id.xy) + 0.5) * FieldTexelSize;
+    float3 worldPos = FieldOrigin
+        + FieldAxisU * ((uv.x - 0.5) * FieldSize.x)
+        + FieldAxisV * ((uv.y - 0.5) * FieldSize.y);
+    float2 p = WorldToPlane(worldPos);
+    float dye = FieldRead.Load(int3(id.xy, 0));
+
+    for (uint i = 0; i < StrokeCount; i++)
+    {
+        StrokeSegment stroke = Strokes[i];
+        float R = stroke.radius;
+        if (R <= 0.0)
+        {
+            continue;
+        }
+
+        float2 a = WorldToPlane(stroke.a);
+        float2 b = WorldToPlane(stroke.b);
+        if (length(b - a) < 1e-5)
+        {
+            continue;
+        }
+
+        float d = DistToSegment(p, a, b);
+        if (d >= R)
+        {
+            continue;
+        }
+
+        float q = clamp(d / R, 0.0, 1.0);
+        float contrib = clamp(stroke.weight, 0.0, 1.0) * (1.0 - q * q * (3.0 - 2.0 * q));
+        dye = max(dye, contrib);
+    }
+
+    FieldWrite[id.xy] = dye;
+}
+#endif

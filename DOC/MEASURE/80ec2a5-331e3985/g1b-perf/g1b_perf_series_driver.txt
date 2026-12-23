@@ -1,0 +1,19 @@
+﻿20:10:31 series start
+20:10:31 point 1 scene=InkTide_G1_Perf tag=G1p1
+20:12:24 point 1 exit=0
+20:12:24 cooldown 60
+20:13:24 point 2 scene=InkTide_G1b_Perf tag=G1bp1
+20:15:52 resume remaining points after driver screenshot error
+20:15:52 cooldown 60
+20:16:52 point 3 scene=InkTide_G1_Perf tag=G1p2
+20:18:47 point 3 exit=0
+20:18:47 cooldown 60
+20:19:47 point 4 scene=InkTide_G1b_Perf tag=G1bp2
+20:21:42 point 4 exit=0
+20:21:42 cooldown 60
+20:22:42 point 5 scene=InkTide_G1_Perf tag=G1p3
+20:24:34 point 5 exit=0
+20:24:34 cooldown 60
+20:25:34 point 6 scene=InkTide_G1b_Perf tag=G1bp3
+20:27:23 point 6 exit=0
+20:27:23 series done

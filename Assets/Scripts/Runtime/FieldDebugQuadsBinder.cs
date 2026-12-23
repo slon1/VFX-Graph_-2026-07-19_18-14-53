@@ -18,12 +18,14 @@ public sealed class FieldDebugQuadsBinder : IRenderBinder
 
     private readonly IReadOnlyList<DebugFieldQuadSlot> slots;
     private readonly Transform host;
+    private readonly bool overlay;
     private readonly List<QuadEntry> quads = new List<QuadEntry>();
     private GameObject root;
     private Mesh quadMesh;
 
     private struct QuadEntry
     {
+        public string FieldName;
         public SimField Field;
         public Material Material;
         public Texture2D LutTexture;
@@ -31,9 +33,15 @@ public sealed class FieldDebugQuadsBinder : IRenderBinder
     }
 
     public FieldDebugQuadsBinder(IReadOnlyList<DebugFieldQuadSlot> slots, Transform host)
+        : this(slots, host, overlay: false)
+    {
+    }
+
+    public FieldDebugQuadsBinder(IReadOnlyList<DebugFieldQuadSlot> slots, Transform host, bool overlay)
     {
         this.slots = slots ?? System.Array.Empty<DebugFieldQuadSlot>();
         this.host = host;
+        this.overlay = overlay;
     }
 
     public void Initialize(SimContext context)
@@ -109,7 +117,7 @@ public sealed class FieldDebugQuadsBinder : IRenderBinder
         }
 
         float cellWidth = plane.Size.x * (1f + GapFactor);
-        float originShift = (active.Count - 1) * 0.5f * cellWidth;
+        float originShift = overlay ? 0f : (active.Count - 1) * 0.5f * cellWidth;
 
         for (int i = 0; i < active.Count; i++)
         {
@@ -140,15 +148,21 @@ public sealed class FieldDebugQuadsBinder : IRenderBinder
             MeshRenderer renderer = quadObject.AddComponent<MeshRenderer>();
             renderer.sharedMaterial = material;
 
-            Vector3 center = descriptor.Origin + axisU * (i * cellWidth - originShift);
+            Vector3 center = overlay
+                ? descriptor.Origin + n * (0.02f * i)
+                : descriptor.Origin + axisU * (i * cellWidth - originShift);
             quadObject.transform.position = center;
             quadObject.transform.rotation = Quaternion.LookRotation(n, axisV);
             quadObject.transform.localScale = new Vector3(descriptor.Size.x, descriptor.Size.y, 1f);
 
-            CreateLabel(quadObject.transform, slot.fieldName, descriptor.Size);
+            if (!overlay)
+            {
+                CreateLabel(quadObject.transform, slot.fieldName, descriptor.Size);
+            }
 
             quads.Add(new QuadEntry
             {
+                FieldName = slot.fieldName,
                 Field = field,
                 Material = material,
                 LutTexture = lutTexture,
@@ -169,6 +183,36 @@ public sealed class FieldDebugQuadsBinder : IRenderBinder
 
             entry.Material.SetTexture(MainTexId, entry.Field.Current);
         }
+    }
+
+    public void SetFieldVisible(string fieldName, bool visible)
+    {
+        for (int i = 0; i < quads.Count; i++)
+        {
+            QuadEntry entry = quads[i];
+            if (entry.QuadObject != null &&
+                string.Equals(entry.FieldName, fieldName, System.StringComparison.Ordinal))
+            {
+                entry.QuadObject.SetActive(visible);
+            }
+        }
+    }
+
+    public bool TryGetQuad(string fieldName, out Transform quad)
+    {
+        quad = null;
+        for (int i = 0; i < quads.Count; i++)
+        {
+            QuadEntry entry = quads[i];
+            if (entry.QuadObject != null &&
+                string.Equals(entry.FieldName, fieldName, System.StringComparison.Ordinal))
+            {
+                quad = entry.QuadObject.transform;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public void Dispose()
