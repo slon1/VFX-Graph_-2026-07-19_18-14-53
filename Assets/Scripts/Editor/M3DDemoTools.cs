@@ -4999,4 +4999,252 @@ public static class M3DDemoTools
         CreateScaledScene(scenePath, assetPath, 65f, "M3D Boids Hash S20k Sep s0d-sep-ws3-w1p2 " + suffix);
         return scenePath;
     }
+
+    private static readonly Vector3 InkTideG05ArenaExtents = new Vector3(64f, 0f, 32f);
+    private const float InkTideG05ArenaCameraSize = 22.5f;
+    private const string InkTideG05SwarmAsset = EffectsFolder + "/InkTide_G05_Swarm.asset";
+    private const string InkTideG05SwarmTrailAsset = EffectsFolder + "/InkTide_G05_Swarm_Trail.asset";
+    private const string InkTideG05SwarmStrokeAsset = EffectsFolder + "/InkTide_G05_Swarm_Stroke.asset";
+    private const string InkTideG05SwarmScene = "Assets/Scenes/InkTide_G05_Swarm.unity";
+    private const string InkTideG05SwarmTrailScene = "Assets/Scenes/InkTide_G05_Swarm_Trail.unity";
+    private const string InkTideG05SwarmStrokeScene = "Assets/Scenes/InkTide_G05_Swarm_Stroke.unity";
+    private const string InkTideG05Fluid128J40Asset = EffectsFolder + "/InkTide_G05_Fluid_128_J40.asset";
+    private const string InkTideG05Fluid256Q0Asset = EffectsFolder + "/InkTide_G05_Fluid_256_Q0.asset";
+    private const string InkTideG05Fluid256J15Asset = EffectsFolder + "/InkTide_G05_Fluid_256_J15.asset";
+    private const string InkTideG05Fluid256J40Asset = EffectsFolder + "/InkTide_G05_Fluid_256_J40.asset";
+    private const string InkTideG05Fluid128J40Scene = "Assets/Scenes/InkTide_G05_Fluid_128_J40.unity";
+    private const string InkTideG05Fluid256Q0Scene = "Assets/Scenes/InkTide_G05_Fluid_256_Q0.unity";
+    private const string InkTideG05Fluid256J15Scene = "Assets/Scenes/InkTide_G05_Fluid_256_J15.unity";
+    private const string InkTideG05Fluid256J40Scene = "Assets/Scenes/InkTide_G05_Fluid_256_J40.unity";
+
+    [MenuItem("Tools/M3D/Create Ink Tide G05 Swarm Effects")]
+    public static void CreateInkTideG05SwarmEffects()
+    {
+        string previous = EditorSceneManager.GetActiveScene().path;
+        CreateInkTideG05SwarmAsset();
+        CreateInkTideG05TrailVariant(
+            InkTideG05SwarmTrailAsset,
+            EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_r2_trail_s05.asset");
+        CreateInkTideG05TrailVariant(
+            InkTideG05SwarmStrokeAsset,
+            EffectsFolder + "/Boids_hash_S20k_sep_s0d-sep-ws3-w1p2_r3_stroke_s05.asset");
+        CreateScaledScene(InkTideG05SwarmScene, InkTideG05SwarmAsset, InkTideG05ArenaCameraSize, "M3D InkTide G05 Swarm");
+        CreateScaledScene(InkTideG05SwarmTrailScene, InkTideG05SwarmTrailAsset, InkTideG05ArenaCameraSize, "M3D InkTide G05 Swarm Trail");
+        CreateScaledScene(InkTideG05SwarmStrokeScene, InkTideG05SwarmStrokeAsset, InkTideG05ArenaCameraSize, "M3D InkTide G05 Swarm Stroke");
+        EnableInBuild(InkTideG05SwarmScene, InkTideG05SwarmTrailScene, InkTideG05SwarmStrokeScene);
+        AssetDatabase.SaveAssets();
+        if (!string.IsNullOrEmpty(previous))
+        {
+            EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+        }
+
+        Debug.Log("M3D: created Ink Tide G05 swarm effects.");
+    }
+
+    [MenuItem("Tools/M3D/Create Ink Tide G05 Fluid Effects")]
+    public static void CreateInkTideG05FluidEffects()
+    {
+        string previous = EditorSceneManager.GetActiveScene().path;
+        CreateInkTideG05FluidAsset(InkTideG05Fluid128J40Asset, new Vector2Int(128, 128), new Vector2(32f, 32f), 40, true);
+        CreateInkTideG05FluidAsset(InkTideG05Fluid256Q0Asset, new Vector2Int(256, 128), new Vector2(128f, 64f), 15, false);
+        CreateInkTideG05FluidAsset(InkTideG05Fluid256J15Asset, new Vector2Int(256, 128), new Vector2(128f, 64f), 15, true);
+        CreateInkTideG05FluidAsset(InkTideG05Fluid256J40Asset, new Vector2Int(256, 128), new Vector2(128f, 64f), 40, true);
+        CreateInkTideG05FluidScene(InkTideG05Fluid128J40Scene, InkTideG05Fluid128J40Asset, 16f, 2f, "M3D InkTide G05 Fluid 128 J40");
+        CreateInkTideG05FluidScene(InkTideG05Fluid256Q0Scene, InkTideG05Fluid256Q0Asset, 22.5f, 4f, "M3D InkTide G05 Fluid 256 Q0");
+        CreateInkTideG05FluidScene(InkTideG05Fluid256J15Scene, InkTideG05Fluid256J15Asset, 22.5f, 4f, "M3D InkTide G05 Fluid 256 J15");
+        CreateInkTideG05FluidScene(InkTideG05Fluid256J40Scene, InkTideG05Fluid256J40Asset, 22.5f, 4f, "M3D InkTide G05 Fluid 256 J40");
+        EnableInBuild(
+            InkTideG05Fluid128J40Scene,
+            InkTideG05Fluid256Q0Scene,
+            InkTideG05Fluid256J15Scene,
+            InkTideG05Fluid256J40Scene);
+        AssetDatabase.SaveAssets();
+        if (!string.IsNullOrEmpty(previous))
+        {
+            EditorSceneManager.OpenScene(previous, OpenSceneMode.Single);
+        }
+
+        Debug.Log("M3D: created Ink Tide G05 fluid effects.");
+    }
+
+    private static void CreateInkTideG05SwarmAsset()
+    {
+        CopyEffectAsset(ParticleBlendSource, InkTideG05SwarmAsset);
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(InkTideG05SwarmAsset);
+        SetInkTideG05ArenaExtents(asset);
+        SwarmSource swarm = (SwarmSource)asset.ResolveSource();
+        swarm.Spawns = new System.Collections.Generic.List<SwarmSource.Spawn>
+        {
+            MakeInkTideG05Spawn(-40f, -15f, 1f),
+            MakeInkTideG05Spawn(-40f, 15f, 1f),
+            MakeInkTideG05Spawn(40f, -15f, -1f),
+            MakeInkTideG05Spawn(40f, 15f, -1f),
+        };
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+    }
+
+    private static SwarmSource.Spawn MakeInkTideG05Spawn(float x, float z, float dirX)
+    {
+        return new SwarmSource.Spawn
+        {
+            TeamIndex = 0,
+            Count = 2500,
+            Center = new Vector2(x, z),
+            Radius = 11.5f,
+            InitialDirection = new Vector2(dirX, 0f),
+        };
+    }
+
+    private static void SetInkTideG05ArenaExtents(EffectAsset asset)
+    {
+        System.Collections.Generic.IReadOnlyList<SimPass> passes = asset.Passes;
+        for (int i = 0; i < passes.Count; i++)
+        {
+            SimPass pass = passes[i];
+            if (pass is BuildSpatialHashPass hash)
+            {
+                hash.Extents = InkTideG05ArenaExtents;
+            }
+            else if (pass is FieldNeighborCollectPass collect)
+            {
+                collect.Extents = InkTideG05ArenaExtents;
+            }
+            else if (pass is FieldNeighborForcePass force)
+            {
+                force.Extents = InkTideG05ArenaExtents;
+            }
+            else if (pass is FieldDensityPressurePass pressure)
+            {
+                pressure.Extents = InkTideG05ArenaExtents;
+            }
+            else if (pass is BoxBoundsPass box)
+            {
+                box.Extents = InkTideG05ArenaExtents;
+            }
+        }
+    }
+
+    private static void CreateInkTideG05TrailVariant(string destPath, string trailSourcePath)
+    {
+        CopyEffectAsset(InkTideG05SwarmAsset, destPath);
+        EffectAsset dest = AssetDatabase.LoadAssetAtPath<EffectAsset>(destPath);
+        EffectAsset source = AssetDatabase.LoadAssetAtPath<EffectAsset>(trailSourcePath);
+        dest.SetParticleBlend(
+            source.ParticleBlendMode,
+            source.ParticleSoftness,
+            source.ParticleMinPixelSize,
+            source.MixGain,
+            source.MixResolution);
+        dest.SetTrail(
+            source.TrailEnabled,
+            source.TrailLifetime,
+            source.TrailIntensity,
+            source.TrailSizeScale,
+            source.TrailTexelSize,
+            source.TrailSampleStride,
+            source.TrailPlaneY,
+            source.TrailMode,
+            source.StrokeWidth,
+            source.StrokeEdge,
+            source.StrokeMaxLength);
+        EditorUtility.SetDirty(dest);
+        AssetDatabase.SaveAssetIfDirty(dest);
+    }
+
+    private static void CreateInkTideG05FluidAsset(
+        string path,
+        Vector2Int resolution,
+        Vector2 size,
+        int jacobiIterations,
+        bool passesEnabled)
+    {
+        CopyEffectAsset(Fluid2DPath, path);
+        EffectAsset asset = AssetDatabase.LoadAssetAtPath<EffectAsset>(path);
+        SerializedObject so = new SerializedObject(asset);
+        SerializedProperty fieldsProp = so.FindProperty("fields");
+        for (int i = 0; i < fieldsProp.arraySize; i++)
+        {
+            SerializedProperty field = fieldsProp.GetArrayElementAtIndex(i);
+            field.FindPropertyRelative("resolution").vector2IntValue = resolution;
+            field.FindPropertyRelative("size").vector2Value = size;
+        }
+
+        SerializedProperty quads = so.FindProperty("debugFieldQuads");
+        int dyeIndex = -1;
+        for (int i = 0; i < quads.arraySize; i++)
+        {
+            if (quads.GetArrayElementAtIndex(i).FindPropertyRelative("fieldName").stringValue == "dye")
+            {
+                dyeIndex = i;
+                break;
+            }
+        }
+
+        if (dyeIndex < 0)
+        {
+            throw new System.InvalidOperationException("M3D: Fluid2D dye debug quad missing.");
+        }
+
+        if (dyeIndex != 0)
+        {
+            quads.MoveArrayElement(dyeIndex, 0);
+        }
+
+        quads.arraySize = 1;
+        so.ApplyModifiedPropertiesWithoutUndo();
+
+        System.Collections.Generic.IReadOnlyList<SimPass> passes = asset.Passes;
+        for (int i = 0; i < passes.Count; i++)
+        {
+            passes[i].Enabled = passesEnabled;
+            if (passes[i] is JacobiPhiPass jacobi)
+            {
+                jacobi.Iterations = jacobiIterations;
+            }
+        }
+
+        EditorUtility.SetDirty(asset);
+        AssetDatabase.SaveAssetIfDirty(asset);
+    }
+
+    private static void CreateInkTideG05FluidScene(
+        string scenePath,
+        string assetPath,
+        float cameraSize,
+        float touchRadius,
+        string hostName)
+    {
+        CreateScaledScene(scenePath, assetPath, cameraSize, hostName);
+        EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
+        SimulationWorld world = Object.FindAnyObjectByType<SimulationWorld>();
+        Camera camera = Camera.main;
+        InputRouter router = world.GetComponent<InputRouter>();
+        if (router == null)
+        {
+            router = world.gameObject.AddComponent<InputRouter>();
+        }
+
+        ScriptedTouchStroke stroke = world.GetComponent<ScriptedTouchStroke>();
+        if (stroke == null)
+        {
+            stroke = world.gameObject.AddComponent<ScriptedTouchStroke>();
+        }
+
+        stroke.StartUV = new Vector2(0.5f, 0.25f);
+        stroke.EndUV = new Vector2(0.5f, 0.75f);
+        stroke.Duration = 0.5f;
+        stroke.enabled = true;
+
+        SerializedObject routerSo = new SerializedObject(router);
+        routerSo.FindProperty("targetCamera").objectReferenceValue = camera;
+        routerSo.FindProperty("planeMode").enumValueIndex = (int)InteractionPlaneMode.GroundXZ;
+        routerSo.FindProperty("touchRadius").floatValue = touchRadius;
+        routerSo.ApplyModifiedPropertiesWithoutUndo();
+
+        SerializedObject worldSo = new SerializedObject(world);
+        worldSo.FindProperty("inputRouter").objectReferenceValue = router;
+        worldSo.ApplyModifiedPropertiesWithoutUndo();
+        EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), scenePath);
+    }
 }
