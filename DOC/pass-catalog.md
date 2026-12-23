@@ -66,6 +66,7 @@
 | `PhysarumPasses.compute` | **PhysarumSteer** |
 | `SpatialHashPasses.compute` | **Build Spatial Hash** |
 | `FluidPasses.compute` | Divergence, Jacobi, **Zero Mean Scalar**, **Subtract Phi Gradient**, **Solid Wall Velocity**, **Vorticity Confinement** |
+| `StrokeFieldPasses.compute` | **Stroke Inject Field** |
 
 `ClearFieldPass` и `ClearFieldAccumPass` — **без** своих `.compute` (Clear RT / ClearUintBuffer из P2G).
 
@@ -326,6 +327,16 @@
 | **Параметры** | `maxFieldSpeed` (20) |
 | **dt** | Нет (от touch delta) |
 | **Хорошо для** | HybridTouchField |
+
+### StrokeInjectField
+| | |
+|--|--|
+| **Назначение** | Отрезки штриха замещают значение в поле течения: капсула с тягой к оси, длина результата не больше 1 (ADR-070 §3.2) |
+| **Библиотека / kernel** | `StrokeFieldPasses` / `StrokeInjectField` |
+| **Fields** | WritePingPong Velocity ×2 (default `current`) |
+| **Параметры** | `fieldName` (`current`), `gain` (3), `pull` (0.8) |
+| **dt** | Нет |
+| **Хорошо для** | Штрих игрока; при `StrokeCount` = 0 диспатча нет и swap не делается |
 
 ### DecayField (velocity RG)
 | | |

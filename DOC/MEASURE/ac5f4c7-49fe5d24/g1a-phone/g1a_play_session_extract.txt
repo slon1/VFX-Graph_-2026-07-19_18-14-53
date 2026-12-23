@@ -1,0 +1,112 @@
+Сессия 18:15, InkTide_G1_Play. APK lastUpdateTime=2026-12-23 18:10:26, dirtyhash=49fe5d24.
+Лог: g1a_play_session_logcat.txt
+Снимки: g1a_play_retry2.png (старт), g1a_play_done.png, g1a_play_done2.png (конец).
+Экран 1520x720, ROTATION_270. Мир: 5000 точек, 15 пассов.
+
+INK_LOOP до проб:
+INK_LOOP n=1 captured=3324 kept=3028 share=0.911 r=18.112 dt=3.109
+INK_LOOP n=2 captured=3670 kept=2758 share=0.751 r=18.67 dt=3.109
+INK_LOOP n=3 captured=375 kept=368 share=0.981 r=12.203 dt=3.109
+
+INK_GESTURE проба 1:
+INK_GESTURE i=0 want=stroke got=stroke ok=1 dur=0.351 move=517.839 frac=0.341
+INK_GESTURE i=1 want=stroke got=stroke ok=1 dur=0.425 move=638.61 frac=0.42
+INK_GESTURE i=2 want=stroke got=stroke ok=1 dur=0.325 move=547.909 frac=0.36
+INK_GESTURE i=3 want=tap got=tap ok=1 dur=0.1 move=2.544 frac=0.002
+INK_GESTURE i=4 want=tap got=tap ok=1 dur=0.083 move=1.794 frac=0.001
+INK_GESTURE i=5 want=tap got=tap ok=1 dur=0.091 move=6.102 frac=0.004
+INK_GESTURE i=6 want=stroke got=stroke ok=1 dur=0.442 move=813.778 frac=0.535
+INK_GESTURE i=7 want=stroke got=stroke ok=1 dur=0.336 move=617.409 frac=0.406
+INK_GESTURE i=8 want=tap got=tap ok=1 dur=0.05 move=1.113 frac=0.001
+INK_GESTURE i=9 want=tap got=tap ok=1 dur=0.092 move=3.137 frac=0.002
+INK_GESTURE i=10 want=tap got=tap ok=1 dur=0.083 move=3.096 frac=0.002
+INK_GESTURE i=11 want=tap got=tap ok=1 dur=0.092 move=3.364 frac=0.002
+INK_GESTURE i=12 want=stroke got=tap ok=0 dur=0.067 move=2.045 frac=0.001
+INK_GESTURE i=13 want=stroke got=stroke ok=1 dur=0.21 move=428.891 frac=0.282
+INK_GESTURE i=14 want=stroke got=stroke ok=1 dur=0.418 move=448.851 frac=0.295
+INK_GESTURE i=15 want=tap got=tap ok=1 dur=0.101 move=2.949 frac=0.002
+INK_GESTURE i=16 want=stroke got=stroke ok=1 dur=0.56 move=496.387 frac=0.327
+INK_GESTURE i=17 want=stroke got=stroke ok=1 dur=0.276 move=550.696 frac=0.362
+INK_GESTURE i=18 want=tap got=tap ok=1 dur=0.142 move=12.252 frac=0.008
+INK_GESTURE i=19 want=tap got=tap ok=1 dur=0.076 move=6.374 frac=0.004
+INK_GESTURE_DONE ok=19/20
+
+INK_GESTURE проба 2:
+INK_GESTURE i=0 want=tap got=tap ok=1 dur=0.092 move=8.297 frac=0.005
+INK_GESTURE i=1 want=stroke got=stroke ok=1 dur=0.368 move=733.075 frac=0.482
+INK_GESTURE i=2 want=tap got=tap ok=1 dur=0.092 move=2.464 frac=0.002
+INK_GESTURE i=3 want=tap got=tap ok=1 dur=0.108 move=14.356 frac=0.009
+INK_GESTURE i=4 want=tap got=tap ok=1 dur=0.084 move=3.543 frac=0.002
+INK_GESTURE i=5 want=stroke got=stroke ok=1 dur=0.41 move=817.634 frac=0.538
+INK_GESTURE i=6 want=tap got=tap ok=1 dur=0.099 move=1.59 frac=0.001
+INK_GESTURE i=7 want=stroke got=stroke ok=1 dur=0.342 move=578.426 frac=0.381
+INK_GESTURE i=8 want=tap got=tap ok=1 dur=0.084 move=4.116 frac=0.003
+INK_GESTURE i=9 want=stroke got=stroke ok=1 dur=0.325 move=598.876 frac=0.394
+INK_GESTURE i=10 want=tap got=tap ok=1 dur=0.068 move=4.601 frac=0.003
+INK_GESTURE i=11 want=stroke got=stroke ok=1 dur=0.409 move=741.99 frac=0.488
+INK_GESTURE i=12 want=tap got=tap ok=1 dur=0.075 move=1.534 frac=0.001
+INK_GESTURE i=13 want=tap got=tap ok=1 dur=0.083 move=2.742 frac=0.002
+INK_GESTURE i=14 want=tap got=tap ok=1 dur=0.083 move=2.873 frac=0.002
+INK_GESTURE i=15 want=stroke got=stroke ok=1 dur=0.334 move=817.291 frac=0.538
+INK_GESTURE i=16 want=stroke got=stroke ok=1 dur=0.276 move=514.708 frac=0.339
+INK_GESTURE i=17 want=stroke got=stroke ok=1 dur=0.309 move=537.378 frac=0.354
+INK_GESTURE i=18 want=stroke got=stroke ok=1 dur=0.293 move=479.117 frac=0.315
+INK_GESTURE i=19 want=stroke got=stroke ok=1 dur=0.353 move=785.964 frac=0.517
+INK_GESTURE_DONE ok=20/20
+
+INK_PARAMS W=6 lambda=0.5 Pull=0.8 R=3 drift=0 A=0.6 cruise=6 turn=4 points=1
+
+INK_GESTURE проба 3:
+INK_GESTURE i=0 want=tap got=tap ok=1 dur=0.075 move=2.708 frac=0.002
+INK_GESTURE i=1 want=tap got=tap ok=1 dur=0.075 move=0.954 frac=0.001
+INK_GESTURE i=2 want=stroke got=stroke ok=1 dur=0.293 move=541.637 frac=0.356
+INK_GESTURE i=3 want=tap got=tap ok=1 dur=0.092 move=7.88 frac=0.005
+INK_GESTURE i=4 want=stroke got=stroke ok=1 dur=0.319 move=645.716 frac=0.425
+INK_GESTURE i=5 want=tap got=tap ok=1 dur=0.101 move=1.873 frac=0.001
+INK_GESTURE i=6 want=tap got=tap ok=1 dur=0.108 move=2.975 frac=0.002
+INK_GESTURE i=7 want=stroke got=stroke ok=1 dur=0.267 move=453.203 frac=0.298
+INK_GESTURE i=8 want=tap got=tap ok=1 dur=0.091 move=3.137 frac=0.002
+INK_GESTURE i=9 want=stroke got=stroke ok=1 dur=0.233 move=390.633 frac=0.257
+INK_GESTURE i=10 want=tap got=tap ok=1 dur=0.083 move=1.317 frac=0.001
+INK_GESTURE i=11 want=stroke got=stroke ok=1 dur=0.252 move=487.603 frac=0.321
+INK_GESTURE i=12 want=stroke got=tap ok=0 dur=0.091 move=0.511 frac=0
+INK_GESTURE i=13 want=tap got=tap ok=1 dur=0.067 move=1.929 frac=0.001
+INK_GESTURE i=14 want=stroke got=stroke ok=1 dur=0.259 move=535.121 frac=0.352
+INK_GESTURE i=15 want=stroke got=stroke ok=1 dur=0.242 move=536.174 frac=0.353
+INK_GESTURE i=16 want=stroke got=stroke ok=1 dur=0.276 move=483.187 frac=0.318
+INK_GESTURE i=17 want=stroke got=stroke ok=1 dur=0.085 move=202.184 frac=0.133
+INK_GESTURE i=18 want=tap got=tap ok=1 dur=0.092 move=10.058 frac=0.007
+INK_GESTURE i=19 want=tap got=tap ok=1 dur=0.092 move=20.827 frac=0.014
+INK_GESTURE_DONE ok=19/20
+
+INK_GESTURE проба 4:
+INK_GESTURE i=0 want=stroke got=stroke ok=1 dur=0.384 move=666.56 frac=0.439
+INK_GESTURE i=1 want=tap got=tap ok=1 dur=0.083 move=6.593 frac=0.004
+INK_GESTURE i=2 want=stroke got=stroke ok=1 dur=0.285 move=597.611 frac=0.393
+INK_GESTURE i=3 want=stroke got=stroke ok=1 dur=0.326 move=594.847 frac=0.391
+INK_GESTURE i=4 want=stroke got=stroke ok=1 dur=0.359 move=615.15 frac=0.405
+INK_GESTURE i=5 want=stroke got=stroke ok=1 dur=0.276 move=535.408 frac=0.352
+INK_GESTURE i=6 want=stroke got=stroke ok=1 dur=0.235 move=485.173 frac=0.319
+INK_GESTURE i=7 want=tap got=tap ok=1 dur=0.075 move=2.837 frac=0.002
+INK_GESTURE i=8 want=stroke got=stroke ok=1 dur=0.326 move=494.328 frac=0.325
+INK_GESTURE i=9 want=tap got=tap ok=1 dur=0.092 move=2.335 frac=0.002
+INK_GESTURE i=10 want=tap got=tap ok=1 dur=0.058 move=1.888 frac=0.001
+INK_GESTURE i=11 want=stroke got=stroke ok=1 dur=0.334 move=518.06 frac=0.341
+INK_GESTURE i=12 want=stroke got=stroke ok=1 dur=0.292 move=390.96 frac=0.257
+INK_GESTURE i=13 want=tap got=tap ok=1 dur=0.109 move=9.834 frac=0.006
+INK_GESTURE i=14 want=tap got=tap ok=1 dur=0.092 move=5.899 frac=0.004
+INK_GESTURE i=15 want=tap got=tap ok=1 dur=0.076 move=2.989 frac=0.002
+INK_GESTURE i=16 want=tap got=tap ok=1 dur=0.068 move=11.879 frac=0.008
+INK_GESTURE i=17 want=stroke got=stroke ok=1 dur=0.377 move=549.869 frac=0.362
+INK_GESTURE i=18 want=tap got=tap ok=1 dur=0.084 move=3.137 frac=0.002
+INK_GESTURE i=19 want=tap got=tap ok=1 dur=0.1 move=4.837 frac=0.003
+INK_GESTURE_DONE ok=20/20
+
+INK_LOOP после проб:
+INK_LOOP n=4 captured=59 kept=53 share=na r=12.89 dt=3.108
+INK_LOOP n=5 captured=615 kept=139 share=0.226 r=16.338 dt=3.108
+INK_LOOP skip n=7 reason=busy
+INK_LOOP n=6 captured=743 kept=577 share=0.777 r=25.44 dt=3.108
+INK_LOOP n=7 captured=168 kept=164 share=0.976 r=13.835 dt=3.108
+
+Строк got=none нет.

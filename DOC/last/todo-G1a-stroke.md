@@ -1,5 +1,6 @@
 # ТЗ: G1a, течение из штриха, жест и удержание роя
 
+**Статус:** закрыто владельцем 2026-12-23. Результаты: [ADR-070](../ADR/ADR-070-G1a-Stroke-Current-And-Gesture.md) §7, [отчёт](G1a-report.md).
 **Исполнитель:** Grok. **Приёмка:** Claude и владелец.
 **Основа:** [ADR-070](../ADR/ADR-070-G1a-Stroke-Current-And-Gesture.md) (весь; формулы и параметры оттуда), [план](../Чернильный%20прилив%20план%20майлстоуна%20и%20разведка.md), [разведка](recon-ink-tide.md). Образцы кода: `FieldPasses.cs`, `SeedScalarDiskPass` (пропуск диспатча), `BehaviorProbe.Run` (прогон цепочки в EditMode), `CreateSeparationLargeAsset` и `CreateScaledScene` в `M3DDemoTools.cs`.
 

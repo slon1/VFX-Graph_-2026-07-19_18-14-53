@@ -1,0 +1,88 @@
+// Stroke inject into a 2-channel current field (WritePingPong).
+// Formula: ADR-070 §3.2. Layout of StrokeSegment matches SimContext.cs.
+
+#pragma kernel StrokeInjectField
+
+#include "Assets/Shaders/GPU/Includes/FieldSampling.hlsl"
+
+#define FIELD_THREADS 8
+
+struct StrokeSegment
+{
+    float3 a;
+    float radius;
+    float3 b;
+    float weight;
+};
+
+Texture2D<float2> FieldRead;
+RWTexture2D<float2> FieldWrite;
+
+StructuredBuffer<StrokeSegment> Strokes;
+uint StrokeCount;
+float Gain;
+float Pull;
+
+float2 WorldToPlane(float3 worldPos)
+{
+    float3 local = worldPos - FieldOrigin;
+    return float2(dot(local, FieldAxisU), dot(local, FieldAxisV));
+}
+
+[numthreads(FIELD_THREADS, FIELD_THREADS, 1)]
+void StrokeInjectField(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= (uint)FieldResolution.x || id.y >= (uint)FieldResolution.y)
+    {
+        return;
+    }
+
+    float2 uv = (float2(id.xy) + 0.5) * FieldTexelSize;
+    float3 worldPos = FieldOrigin
+        + FieldAxisU * ((uv.x - 0.5) * FieldSize.x)
+        + FieldAxisV * ((uv.y - 0.5) * FieldSize.y);
+    float2 p = WorldToPlane(worldPos);
+    float2 v = FieldRead.Load(int3(id.xy, 0));
+
+    for (uint i = 0; i < StrokeCount; i++)
+    {
+        StrokeSegment stroke = Strokes[i];
+        float2 a = WorldToPlane(stroke.a);
+        float2 b = WorldToPlane(stroke.b);
+        float2 ab = b - a;
+        float L = length(ab);
+        if (L < 1e-5)
+        {
+            continue;
+        }
+
+        float R = stroke.radius;
+        if (R <= 1e-6)
+        {
+            continue;
+        }
+
+        float2 t = ab / L;
+        float s = dot(p - a, t);
+        float2 n = (p - a) - t * s;
+        float nLen = length(n);
+        if (nLen >= R)
+        {
+            continue;
+        }
+
+        float n2 = nLen * nLen;
+        float R2 = R * R;
+        float H = sqrt(max(R2 - n2, 0.0));
+        float lo = clamp(-s, -H, H);
+        float hi = clamp(L - s, -H, H);
+        float I = (1.0 - n2 / R2) * (hi - lo) - (hi * hi * hi - lo * lo * lo) / (3.0 * R2);
+        float E = exp(-Gain * I / R);
+        float2 dir = t - Pull * n / R;
+        float dirLen = length(dir);
+        float2 target = dirLen > 1e-6 ? (dir / dirLen) * stroke.weight : 0;
+        v = v * E + target * (1.0 - E);
+    }
+
+    FieldWrite[id.xy] = v;
+}

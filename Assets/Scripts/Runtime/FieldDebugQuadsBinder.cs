@@ -20,6 +20,7 @@ public sealed class FieldDebugQuadsBinder : IRenderBinder
     private readonly Transform host;
     private readonly List<QuadEntry> quads = new List<QuadEntry>();
     private GameObject root;
+    private Mesh quadMesh;
 
     private struct QuadEntry
     {
@@ -127,30 +128,22 @@ public sealed class FieldDebugQuadsBinder : IRenderBinder
             material.SetFloat(HdrIntensityId, hdr);
             material.SetFloat(VisualModeId, (float)slot.mode);
 
-            GameObject quadObject = GameObject.CreatePrimitive(PrimitiveType.Quad);
-            quadObject.name = $"FieldQuad_{slot.fieldName}";
+            if (quadMesh == null)
+            {
+                quadMesh = CreateQuadMesh();
+            }
+
+            GameObject quadObject = new GameObject($"FieldQuad_{slot.fieldName}");
             quadObject.transform.SetParent(root.transform, false);
+            MeshFilter filter = quadObject.AddComponent<MeshFilter>();
+            filter.sharedMesh = quadMesh;
+            MeshRenderer renderer = quadObject.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
 
             Vector3 center = descriptor.Origin + axisU * (i * cellWidth - originShift);
             quadObject.transform.position = center;
             quadObject.transform.rotation = Quaternion.LookRotation(n, axisV);
             quadObject.transform.localScale = new Vector3(descriptor.Size.x, descriptor.Size.y, 1f);
-
-            MeshRenderer renderer = quadObject.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = material;
-
-            Collider collider = quadObject.GetComponent<Collider>();
-            if (collider != null)
-            {
-                if (Application.isPlaying)
-                {
-                    Object.Destroy(collider);
-                }
-                else
-                {
-                    Object.DestroyImmediate(collider);
-                }
-            }
 
             CreateLabel(quadObject.transform, slot.fieldName, descriptor.Size);
 
@@ -189,6 +182,31 @@ public sealed class FieldDebugQuadsBinder : IRenderBinder
         quads.Clear();
         DestroyOwned(root);
         root = null;
+        DestroyOwned(quadMesh);
+        quadMesh = null;
+    }
+
+    private static Mesh CreateQuadMesh()
+    {
+        Mesh mesh = new Mesh { name = "M3D_FieldDebug_Quad" };
+        mesh.vertices = new[]
+        {
+            new Vector3(-0.5f, -0.5f, 0f),
+            new Vector3(0.5f, -0.5f, 0f),
+            new Vector3(-0.5f, 0.5f, 0f),
+            new Vector3(0.5f, 0.5f, 0f),
+        };
+        mesh.uv = new[]
+        {
+            new Vector2(0f, 0f),
+            new Vector2(1f, 0f),
+            new Vector2(0f, 1f),
+            new Vector2(1f, 1f),
+        };
+        mesh.triangles = new[] { 0, 2, 1, 2, 3, 1 };
+        mesh.RecalculateNormals();
+        mesh.RecalculateBounds();
+        return mesh;
     }
 
     private static void DestroyOwned(Object obj)

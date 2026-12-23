@@ -353,5 +353,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/InkTide_G05_Fluid_256_J40.unity
     guid: fa1cfb14d4d82da45a5e859a2478efd5
+  - enabled: 1
+    path: Assets/InkTide/Scenes/InkTide_G1_Play.unity
+    guid: af0025db3cbdba14b8143b94c5bc4a4b
+  - enabled: 1
+    path: Assets/InkTide/Scenes/InkTide_G1_Perf.unity
+    guid: 6c90f4244218b724aa9f9b27dc8d9f7d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -225,6 +225,12 @@ public sealed class SampleVelocityFieldPass : ParticleKernelPass
         set => strength = value;
     }
 
+    public string VelocityFieldName
+    {
+        get => velocityFieldName;
+        set => velocityFieldName = value;
+    }
+
     public override string DisplayName => "Sample Velocity Field";
     public override PassCategory Category => PassCategory.Transport;
     protected override string KernelName => "SampleVelocityField";

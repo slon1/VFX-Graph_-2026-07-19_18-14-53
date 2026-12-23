@@ -1,7 +1,7 @@
 # Архитектура фреймворка GPU-симуляций (M3D Framework)
 
-**Дата:** 2026-07-26, обновлено 2026-12-22
-**Статус:** M2a … M2c.1 реализованы; `DataSourceKind.None` для field-only. Шлейф частиц R1–R4 сдан на `feature/r4-trail-settings` ([ADR-069](ADR/ADR-069-R4-Trail-Settings-And-Switch.md), см. [`status.md`](status.md), roadmap [`last/roadmap_m2a.md`](last/roadmap_m2a.md))
+**Дата:** 2026-07-26, обновлено 2026-12-23
+**Статус:** M2a … M2c.1 реализованы; `DataSourceKind.None` для field-only. Шлейф частиц R1–R4 сдан на `feature/r4-trail-settings` ([ADR-069](ADR/ADR-069-R4-Trail-Settings-And-Switch.md)). G1a «Чернильный прилив» закрыт на `feature/ink-tide`: поле `current` и впечатывание штриха ([ADR-070](ADR/ADR-070-G1a-Stroke-Current-And-Gesture.md), см. [`status.md`](status.md), roadmap [`last/roadmap_m2a.md`](last/roadmap_m2a.md))
 **Онбординг:** [`getting-started.md`](getting-started.md)
 **Стек:** Unity 6 · URP · Compute Shaders · VFX Graph (renderer) · UniTask
 **Платформа:** Android (Vulkan) / iOS (Metal), тач-управление, GPU-first
@@ -100,7 +100,7 @@ public abstract class SimPass : ScriptableObject
 Декларации reads/writes дают: валидацию пайплайна, автосоздание ресурсов,
 автоматический ping-pong для полей.
 
-`SimContext` — datasets, fields, `TouchBuffer`, dt, время, счётчики.
+`SimContext` — datasets, fields, `TouchBuffer`, очередь отрезков `StrokeBuffer` / `StrokeCount`, dt, время, счётчики.
 
 ---
 
@@ -245,3 +245,7 @@ fields — только из деклараций (намеренная асим
 Режим `Mix` копит частицы во взвешенное накопление и разрешает его ([ADR-066](ADR/ADR-066-R1-Particle-Mix-Blending.md)). Поверх него постоянная мировая текстура `T` хранит шлейф: раз за шаг симуляции она умножается на `exp(−dt/τ)` и пополняется частицами ([ADR-067](ADR/ADR-067-R2-Particle-Trails.md)). Режим `Stroke` кладёт капсулу вдоль пути частицы и склеивает историю максимумом ([ADR-068](ADR/ADR-068-R3-Particle-Strokes.md)). По умолчанию остаётся `Soft`.
 
 Параметры шлейфа можно вынести в `ParticleTrailSettings`. `EffectAsset.ResolveTrail()` берёт этот ассет, если ссылка задана, иначе прежние поля эффекта. `SimulationWorld.SetTrailOverride` подменяет параметры на время работы и в ассеты не пишет. `ParticleTrailController` переключает пресеты `Trail_Soft` и `Trail_Stroke` и в редакторе показывает панель ([ADR-069](ADR/ADR-069-R4-Trail-Settings-And-Switch.md)). Смена режима или текселя пересоздаёт и очищает `T`.
+
+## Течение из штриха
+
+Поле `current` хранит направление и силу 0…1, отдельно от будущего поля `velocity` жидкости. `StrokeInjectFieldPass` читает очередь отрезков мира и замещает значение в капсуле штриха ([ADR-070](ADR/ADR-070-G1a-Stroke-Current-And-Gesture.md)). Без отрезков пасс не диспатчится. `SimulationWorld.EnqueueStroke` копит отрезки; за кадр уходит до 64, остаток ждёт следующего кадра. `useRuntimeCopy` даёт миру рабочую копию `EffectAsset`: правки параметров в Play исходный ассет не меняют. Игровой слой `Assets/InkTide` распознаёт тап и штрих; ядро на `InkTide` не ссылается.

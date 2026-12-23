@@ -17,6 +17,20 @@ public struct TouchForce
     public const int Stride = 8 * sizeof(float);
 }
 
+/// <summary>
+/// One stroke segment in world space. Layout must match StrokeSegment in StrokeFieldPasses.compute.
+/// </summary>
+[StructLayout(LayoutKind.Sequential)]
+public struct StrokeSegment
+{
+    public Vector3 A;
+    public float Radius;
+    public Vector3 B;
+    public float Weight;
+
+    public const int Stride = 8 * sizeof(float);
+}
+
 public readonly struct KernelHandle
 {
     public readonly ComputeShader Shader;
@@ -43,6 +57,8 @@ public sealed class SimContext
     public FieldSet Fields { get; }
     public GraphicsBuffer TouchBuffer { get; internal set; }
     public int TouchCount { get; internal set; }
+    public GraphicsBuffer StrokeBuffer { get; internal set; }
+    public int StrokeCount { get; internal set; }
     public CommandBuffer Cmd { get; internal set; }
 
     /// <summary>Accumulated simulation time (scaled by EffectAsset.SimulationSpeed).</summary>

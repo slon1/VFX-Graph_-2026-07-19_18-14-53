@@ -1,0 +1,15 @@
+INK_GESTURE: нет строк
+INK_GESTURE_DONE: нет строк
+INK_PARAMS: нет строк
+
+INK_LOOP n=1 captured=1586 kept=1157 share=0.73 r=21.735 dt=3.109
+INK_LOOP n=2 captured=856 kept=301 share=0.352 r=18.253 dt=3.109
+INK_LOOP n=3 captured=235 kept=178 share=0.757 r=16.854 dt=3.109
+INK_LOOP n=4: строки нет
+INK_LOOP n=5 captured=145 kept=136 share=0.938 r=14.158 dt=3.109
+INK_LOOP n=6 captured=379 kept=150 share=0.396 r=19.257 dt=3.109
+INK_LOOP n=7 captured=384 kept=244 share=0.635 r=8.572 dt=3.108
+INK_LOOP n=8 captured=969 kept=917 share=0.946 r=18.877 dt=3.109
+INK_LOOP n=9 captured=1133 kept=1119 share=0.988 r=14.611 dt=3.108
+INK_LOOP n=10 captured=1087 kept=888 share=0.817 r=21.203 dt=3.109
+INK_LOOP n=11 captured=683 kept=464 share=0.679 r=15.835 dt=3.109

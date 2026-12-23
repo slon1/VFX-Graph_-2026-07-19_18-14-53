@@ -17,6 +17,10 @@ public sealed class SimulationWorld : MonoBehaviour
     [SerializeField] private InputRouter inputRouter;
     [SerializeField] private bool renderParticles = true;
     [SerializeField] private bool logMixStats;
+    [SerializeField] private bool useRuntimeCopy;
+
+    public const int MaxStrokesPerFrame = 64;
+    public const int StrokeQueueCapacity = 1024;
 
     /// <summary>Probe switch (ADR-034 P1): false skips PrimitiveParticleBinder.Execute. No Rebuild needed.</summary>
     public bool RenderParticles
@@ -63,15 +67,17 @@ public sealed class SimulationWorld : MonoBehaviour
             return trailOverride;
         }
 
-        return effect != null ? effect.ResolveTrail() : default;
+        EffectAsset active = Effect;
+        return active != null ? active.ResolveTrail() : default;
     }
 
     public void AdvanceTrailStep(float deltaTime)
     {
         TrailParams trailParams = CurrentTrail();
-        bool trail = effect != null
+        EffectAsset active = Effect;
+        bool trail = active != null
             && trailParams.Enabled
-            && effect.ParticleBlendMode == ParticleBlendMode.Mix;
+            && active.ParticleBlendMode == ParticleBlendMode.Mix;
         if (!trail)
         {
             pendingTrailDt = 0f;
@@ -123,13 +129,40 @@ public sealed class SimulationWorld : MonoBehaviour
         return applied;
     }
 
-    public EffectAsset Effect => effect;
+    public EffectAsset Effect
+    {
+        get
+        {
+            if (!useRuntimeCopy)
+            {
+                return effect;
+            }
+
+            EnsureRuntimeCopy();
+            return runtimeCopy;
+        }
+    }
+
+    public bool UseRuntimeCopy
+    {
+        get => useRuntimeCopy;
+        set => useRuntimeCopy = value;
+    }
+
+    public int PendingStrokeCount => strokeQueueCount;
 
     private ParticleSet particles;
     private FieldSet fields;
     private SimContext context;
     private CommandBuffer commandBuffer;
     private GraphicsBuffer touchBuffer;
+    private GraphicsBuffer strokeBuffer;
+    private readonly StrokeSegment[] strokeQueue = new StrokeSegment[StrokeQueueCapacity];
+    private readonly StrokeSegment[] strokeUpload = new StrokeSegment[MaxStrokesPerFrame];
+    private int strokeQueueCount;
+    private bool strokeOverflowWarned;
+    private EffectAsset runtimeCopy;
+    private EffectAsset runtimeCopySource;
     private GraphicsBuffer teamBuffer;
     private GraphicsBuffer swarmPointBuffer;
     private readonly TeamParams[] teamScratch = new TeamParams[TeamProfile.MaxTeams];
@@ -159,14 +192,49 @@ public sealed class SimulationWorld : MonoBehaviour
     private void OnDestroy()
     {
         Teardown();
+        DestroyRuntimeCopy();
     }
 
     /// <summary>Rebuilds the whole world without restarting Play Mode.</summary>
     public void Rebuild()
     {
         NextTrailGeneration();
+        ClearStrokes();
         Teardown();
         Build();
+    }
+
+    public void EnqueueStroke(in StrokeSegment segment)
+    {
+        if (strokeQueueCount >= StrokeQueueCapacity)
+        {
+            if (!strokeOverflowWarned)
+            {
+                strokeOverflowWarned = true;
+                Debug.LogWarning("SimulationWorld: stroke queue is full; extra segments are dropped.", this);
+            }
+
+            return;
+        }
+
+        strokeQueue[strokeQueueCount] = segment;
+        strokeQueueCount++;
+    }
+
+    public void ClearStrokes()
+    {
+        strokeQueueCount = 0;
+    }
+
+    public bool TryGetParticleBuffer(AttributeId id, out GraphicsBuffer buffer)
+    {
+        buffer = null;
+        if (!built || particles == null)
+        {
+            return false;
+        }
+
+        return particles.TryGet(id, out buffer);
     }
 
     private void Update()
@@ -177,7 +245,8 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         ParticleMixStats.LoggingEnabled = logMixStats;
-        float deltaTime = Time.deltaTime * effect.SimulationSpeed;
+        EffectAsset active = Effect;
+        float deltaTime = Time.deltaTime * active.SimulationSpeed;
         AdvanceTrailStep(deltaTime);
         simulationTime += deltaTime;
         context.Time = simulationTime;
@@ -193,24 +262,25 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         context.TouchCount = touchCount;
+        UploadStrokes();
         source.Tick(particles);
 
         if (teamBuffer != null)
         {
-            TeamParams.Upload(teamBuffer, effect.Teams, teamScratch);
-            context.TeamMaxRadius = MaxTeamRadius(effect.Teams);
+            TeamParams.Upload(teamBuffer, active.Teams, teamScratch);
+            context.TeamMaxRadius = MaxTeamRadius(active.Teams);
         }
 
         if (swarmPointBuffer != null)
         {
-            SwarmPointParams.Upload(swarmPointBuffer, effect.SwarmPoints, swarmPointScratch);
-            context.SwarmPointCount = LiveSwarmPointCount(effect.SwarmPoints);
+            SwarmPointParams.Upload(swarmPointBuffer, active.SwarmPoints, swarmPointScratch);
+            context.SwarmPointCount = LiveSwarmPointCount(active.SwarmPoints);
         }
 
         if (neighborForceEnabled && context.SpatialHash != null)
         {
             Vector2 cell = context.SpatialHash.Layout.CellSize;
-            string warning = teamRadiusPlayCheck.Check(effect.Teams, Mathf.Min(cell.x, cell.y));
+            string warning = teamRadiusPlayCheck.Check(active.Teams, Mathf.Min(cell.x, cell.y));
             if (warning != null)
             {
                 Debug.LogWarning(warning, this);
@@ -218,7 +288,7 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         commandBuffer.Clear();
-        IReadOnlyList<SimPass> passes = effect.Passes;
+        IReadOnlyList<SimPass> passes = active.Passes;
         for (int i = 0; i < passes.Count; i++)
         {
             SimPass pass = passes[i];
@@ -263,7 +333,8 @@ public sealed class SimulationWorld : MonoBehaviour
 
     internal void PushTrailFrame()
     {
-        if (effect == null)
+        EffectAsset active = Effect;
+        if (active == null)
         {
             return;
         }
@@ -274,7 +345,7 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         TrailParams trailParams = CurrentTrail();
-        TrailBounds.TryGet(effect, out Vector3 center, out Vector3 extents);
+        TrailBounds.TryGet(active, out Vector3 center, out Vector3 extents);
         for (int i = 0; i < binders.Count; i++)
         {
             if (binders[i] is PrimitiveParticleBinder binder)
@@ -327,7 +398,7 @@ public sealed class SimulationWorld : MonoBehaviour
             visualEffect = GetComponent<VisualEffect>();
         }
 
-        if (effect == null || passLibrary == null || passLibrary.Length == 0)
+        if (Effect == null || passLibrary == null || passLibrary.Length == 0)
         {
             Debug.LogError(
                 "SimulationWorld: EffectAsset and pass library compute shaders must be assigned.",
@@ -336,7 +407,7 @@ public sealed class SimulationWorld : MonoBehaviour
             return;
         }
 
-        source = effect.ResolveSource();
+        source = Effect.ResolveSource();
         particles = new ParticleSet();
         source.Setup(particles);
 
@@ -345,7 +416,7 @@ public sealed class SimulationWorld : MonoBehaviour
 
         try
         {
-            fields.Allocate(effect.Fields, commandBuffer);
+            fields.Allocate(Effect.Fields, commandBuffer);
             Graphics.ExecuteCommandBuffer(commandBuffer);
             commandBuffer.Clear();
         }
@@ -366,15 +437,15 @@ public sealed class SimulationWorld : MonoBehaviour
 
         try
         {
-            RepeatCountValidator.Validate(effect.Passes);
-            SquareTexelValidator.Validate(effect.Passes, fields);
-            IReadOnlyList<string> hashWarnings = SpatialHashValidator.Validate(effect.Passes, effect);
+            RepeatCountValidator.Validate(Effect.Passes);
+            SquareTexelValidator.Validate(Effect.Passes, fields);
+            IReadOnlyList<string> hashWarnings = SpatialHashValidator.Validate(Effect.Passes, Effect);
             for (int i = 0; i < hashWarnings.Count; i++)
             {
                 Debug.LogWarning(hashWarnings[i], this);
             }
 
-            IReadOnlyList<string> pointWarnings = SwarmPointValidator.Validate(effect.Passes, effect);
+            IReadOnlyList<string> pointWarnings = SwarmPointValidator.Validate(Effect.Passes, Effect);
             for (int i = 0; i < pointWarnings.Count; i++)
             {
                 Debug.LogWarning(pointWarnings[i], this);
@@ -402,29 +473,36 @@ public sealed class SimulationWorld : MonoBehaviour
             GraphicsBuffer.Target.Structured, InputRouter.MaxTouches, TouchForce.Stride);
         touchBuffer.SetData(new TouchForce[InputRouter.MaxTouches]);
 
+        strokeBuffer = new GraphicsBuffer(
+            GraphicsBuffer.Target.Structured, MaxStrokesPerFrame, StrokeSegment.Stride);
+        strokeBuffer.SetData(new StrokeSegment[MaxStrokesPerFrame]);
+        strokeOverflowWarned = false;
+
         context = new SimContext(particles, fields, passLibrary, touchBuffer);
+        context.StrokeBuffer = strokeBuffer;
+        context.StrokeCount = 0;
         context.Cmd = commandBuffer;
-        if (effect.Teams.Count > 0)
+        if (Effect.Teams.Count > 0)
         {
             teamBuffer = new GraphicsBuffer(
                 GraphicsBuffer.Target.Structured, TeamProfile.MaxTeams, TeamParams.Stride);
-            TeamParams.Upload(teamBuffer, effect.Teams, teamScratch);
+            TeamParams.Upload(teamBuffer, Effect.Teams, teamScratch);
             context.Teams = teamBuffer;
-            context.TeamMaxRadius = MaxTeamRadius(effect.Teams);
+            context.TeamMaxRadius = MaxTeamRadius(Effect.Teams);
         }
 
-        if (effect.SwarmPoints.Count > 0)
+        if (Effect.SwarmPoints.Count > 0)
         {
             swarmPointBuffer = new GraphicsBuffer(
                 GraphicsBuffer.Target.Structured,
                 SwarmPointParams.Float4Count,
                 sizeof(float) * 4);
-            SwarmPointParams.Upload(swarmPointBuffer, effect.SwarmPoints, swarmPointScratch);
+            SwarmPointParams.Upload(swarmPointBuffer, Effect.SwarmPoints, swarmPointScratch);
             context.SwarmPoints = swarmPointBuffer;
-            context.SwarmPointCount = LiveSwarmPointCount(effect.SwarmPoints);
+            context.SwarmPointCount = LiveSwarmPointCount(Effect.SwarmPoints);
         }
 
-        IReadOnlyList<SimPass> passes = effect.Passes;
+        IReadOnlyList<SimPass> passes = Effect.Passes;
         neighborForceEnabled = false;
         for (int i = 0; i < passes.Count; i++)
         {
@@ -455,7 +533,7 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         SetupBinders();
-        System.Collections.Generic.IReadOnlyList<string> renderErrors = effect.ValidateParticleFields();
+        System.Collections.Generic.IReadOnlyList<string> renderErrors = Effect.ValidateParticleFields();
         for (int i = 0; i < renderErrors.Count; i++)
         {
             Debug.LogWarning("SimulationWorld: " + renderErrors[i], this);
@@ -464,14 +542,14 @@ public sealed class SimulationWorld : MonoBehaviour
         simulationTime = 0f;
         built = true;
         Debug.Log(
-            $"SimulationWorld: effect '{effect.name}' ready ({particles.Count} points, " +
-            $"{effect.Fields.Count} fields, source '{source.Name}', {passes.Count} passes).",
+            $"SimulationWorld: effect '{Effect.name}' ready ({particles.Count} points, " +
+            $"{Effect.Fields.Count} fields, source '{source.Name}', {passes.Count} passes).",
             this);
     }
 
     private bool ValidateFieldRequests()
     {
-        IReadOnlyList<SimPass> passes = effect.Passes;
+        IReadOnlyList<SimPass> passes = Effect.Passes;
         for (int p = 0; p < passes.Count; p++)
         {
             SimPass pass = passes[p];
@@ -517,7 +595,7 @@ public sealed class SimulationWorld : MonoBehaviour
     private bool ValidateAndAllocateFieldAccum()
     {
         FieldAccumPassValidator.Result validation = FieldAccumPassValidator.Validate(
-            effect.Passes,
+            Effect.Passes,
             name => fields.TryGet(name, out SimField field) ? field.Descriptor : null);
 
         for (int i = 0; i < validation.Warnings.Count; i++)
@@ -535,7 +613,7 @@ public sealed class SimulationWorld : MonoBehaviour
             return false;
         }
 
-        IReadOnlyList<SimPass> passes = effect.Passes;
+        IReadOnlyList<SimPass> passes = Effect.Passes;
         for (int p = 0; p < passes.Count; p++)
         {
             SimPass pass = passes[p];
@@ -763,18 +841,18 @@ public sealed class SimulationWorld : MonoBehaviour
         if (particles.Count > 0)
         {
             PrimitiveParticleBinder primitiveBinder = new PrimitiveParticleBinder(
-                effect.ParticleSize,
-                effect.ParticleColor,
-                effect.ParticleGradient,
-                effect.ParticleValueScale,
-                effect.Teams,
-                effect.ParticleColorSource,
-                effect.ParticleColorAxis,
-                effect.ParticleBlendMode,
-                effect.ParticleSoftness,
-                effect.ParticleMinPixelSize,
-                effect.MixGain,
-                effect.MixResolution);
+                Effect.ParticleSize,
+                Effect.ParticleColor,
+                Effect.ParticleGradient,
+                Effect.ParticleValueScale,
+                Effect.Teams,
+                Effect.ParticleColorSource,
+                Effect.ParticleColorAxis,
+                Effect.ParticleBlendMode,
+                Effect.ParticleSoftness,
+                Effect.ParticleMinPixelSize,
+                Effect.MixGain,
+                Effect.MixResolution);
             primitiveBinder.Initialize(context);
             binders.Add(primitiveBinder);
             StopVfxPlayback();
@@ -785,7 +863,7 @@ public sealed class SimulationWorld : MonoBehaviour
             StopVfxPlayback();
         }
 
-        IReadOnlyList<DebugFieldQuadSlot> debugQuads = effect.DebugFieldQuads;
+        IReadOnlyList<DebugFieldQuadSlot> debugQuads = Effect.DebugFieldQuads;
         if (debugQuads != null && debugQuads.Count > 0)
         {
             fieldDebugQuadsBinder = new FieldDebugQuadsBinder(debugQuads, transform);
@@ -817,7 +895,7 @@ public sealed class SimulationWorld : MonoBehaviour
             return;
         }
 
-        IReadOnlyList<SimPass> passes = effect.Passes;
+        IReadOnlyList<SimPass> passes = Effect.Passes;
         for (int i = 0; i < passes.Count; i++)
         {
             SimPass pass = passes[i];
@@ -880,9 +958,9 @@ public sealed class SimulationWorld : MonoBehaviour
         fieldDebugQuadsBinder?.Dispose();
         fieldDebugQuadsBinder = null;
 
-        if (effect != null)
+        if (Effect != null)
         {
-            IReadOnlyList<SimPass> passes = effect.Passes;
+            IReadOnlyList<SimPass> passes = Effect.Passes;
             for (int i = 0; i < passes.Count; i++)
             {
                 if (passes[i] is IDisposable disposable)
@@ -898,6 +976,8 @@ public sealed class SimulationWorld : MonoBehaviour
         particles = null;
         touchBuffer?.Dispose();
         touchBuffer = null;
+        strokeBuffer?.Dispose();
+        strokeBuffer = null;
         teamBuffer?.Dispose();
         teamBuffer = null;
         swarmPointBuffer?.Dispose();
@@ -909,6 +989,72 @@ public sealed class SimulationWorld : MonoBehaviour
         samplers.Clear();
         context = null;
         source = null;
+    }
+
+    private void UploadStrokes()
+    {
+        int take = strokeQueueCount < MaxStrokesPerFrame ? strokeQueueCount : MaxStrokesPerFrame;
+        if (take > 0 && strokeBuffer != null)
+        {
+            for (int i = 0; i < take; i++)
+            {
+                strokeUpload[i] = strokeQueue[i];
+            }
+
+            strokeBuffer.SetData(strokeUpload, 0, 0, take);
+            int remain = strokeQueueCount - take;
+            if (remain > 0)
+            {
+                System.Array.Copy(strokeQueue, take, strokeQueue, 0, remain);
+            }
+
+            strokeQueueCount = remain;
+        }
+
+        if (context != null)
+        {
+            context.StrokeCount = take;
+        }
+    }
+
+    private void EnsureRuntimeCopy()
+    {
+        if (effect == null)
+        {
+            DestroyRuntimeCopy();
+            return;
+        }
+
+        if (runtimeCopy != null && runtimeCopySource == effect)
+        {
+            return;
+        }
+
+        DestroyRuntimeCopy();
+        runtimeCopy = Instantiate(effect);
+        runtimeCopy.name = effect.name;
+        runtimeCopySource = effect;
+    }
+
+    private void DestroyRuntimeCopy()
+    {
+        if (runtimeCopy == null)
+        {
+            runtimeCopySource = null;
+            return;
+        }
+
+        if (Application.isPlaying)
+        {
+            Destroy(runtimeCopy);
+        }
+        else
+        {
+            DestroyImmediate(runtimeCopy);
+        }
+
+        runtimeCopy = null;
+        runtimeCopySource = null;
     }
 
     private static int LiveSwarmPointCount(IReadOnlyList<SwarmPoint> points)

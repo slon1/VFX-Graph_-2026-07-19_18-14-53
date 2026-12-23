@@ -1,0 +1,60 @@
+Сессия 05:08, InkTide_G1_Play. Лог: g1a_play_owner2_logcat.txt
+
+INK_GESTURE проба 1:
+INK_GESTURE i=0 want=stroke got=stroke ok=1
+INK_GESTURE i=1 want=stroke got=stroke ok=1
+INK_GESTURE i=2 want=tap got=tap ok=1
+INK_GESTURE i=3 want=stroke got=stroke ok=1
+INK_GESTURE i=4 want=tap got=tap ok=1
+INK_GESTURE i=5 want=tap got=tap ok=1
+INK_GESTURE i=6 want=stroke got=tap ok=0
+INK_GESTURE i=7 want=tap got=stroke ok=0
+INK_GESTURE i=8 want=stroke got=stroke ok=1
+INK_GESTURE i=9 want=stroke got=stroke ok=1
+INK_GESTURE i=10 want=tap got=tap ok=1
+INK_GESTURE i=11 want=stroke got=stroke ok=1
+INK_GESTURE i=12 want=stroke got=stroke ok=1
+INK_GESTURE i=13 want=stroke got=stroke ok=1
+INK_GESTURE i=14 want=tap got=tap ok=1
+INK_GESTURE i=15 want=tap got=tap ok=1
+INK_GESTURE i=16 want=tap got=tap ok=1
+INK_GESTURE i=17 want=stroke got=stroke ok=1
+INK_GESTURE i=18 want=tap got=tap ok=1
+INK_GESTURE i=19 want=tap got=tap ok=1
+INK_GESTURE_DONE ok=18/20
+
+INK_GESTURE проба 2:
+INK_GESTURE i=0 want=tap got=tap ok=1
+INK_GESTURE i=1 want=tap got=tap ok=1
+INK_GESTURE i=2 want=stroke got=stroke ok=1
+INK_GESTURE i=3 want=stroke got=stroke ok=1
+INK_GESTURE i=4 want=stroke got=stroke ok=1
+INK_GESTURE i=5 want=tap got=tap ok=1
+INK_GESTURE i=6 want=tap got=tap ok=1
+INK_GESTURE i=7 want=stroke got=stroke ok=1
+INK_GESTURE i=8 want=tap got=tap ok=1
+INK_GESTURE i=9 want=stroke got=stroke ok=1
+INK_GESTURE i=10 want=tap got=tap ok=1
+INK_GESTURE i=11 want=tap got=tap ok=1
+INK_GESTURE i=12 want=stroke got=stroke ok=1
+INK_GESTURE i=13 want=stroke got=stroke ok=1
+INK_GESTURE i=14 want=tap got=tap ok=1
+INK_GESTURE i=15 want=stroke got=stroke ok=1
+INK_GESTURE i=16 want=stroke got=stroke ok=1
+INK_GESTURE i=17 want=stroke got=stroke ok=1
+INK_GESTURE i=18 want=tap got=tap ok=1
+INK_GESTURE i=19 want=tap got=tap ok=1
+INK_GESTURE_DONE ok=20/20
+
+INK_LOOP n=1 captured=2167 kept=1548 share=0.714 r=16.157 dt=3.109
+INK_LOOP n=2 captured=1745 kept=1269 share=0.727 r=19.38 dt=3.109
+INK_LOOP n=3 captured=1892 kept=1165 share=0.616 r=24.668 dt=3.109
+INK_LOOP n=4 captured=50 kept=48 share=na r=10.238 dt=3.109
+INK_LOOP n=5 captured=533 kept=522 share=0.979 r=11.84 dt=3.109
+INK_LOOP n=6 captured=2710 kept=2618 share=0.966 r=23.522 dt=3.109
+INK_LOOP n=7 captured=1147 kept=897 share=0.782 r=19.553 dt=3.109
+
+INK_PARAMS: нет строк в этой сессии
+
+Сессия 05:12, только INK_PARAMS. Лог: g1a_play_params_logcat.txt
+INK_PARAMS W=6 lambda=0.5 Pull=0.8 R=3 drift=0 A=0.6 cruise=6 turn=4 points=1
