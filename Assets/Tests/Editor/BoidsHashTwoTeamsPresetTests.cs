@@ -56,8 +56,8 @@ public class BoidsHashTwoTeamsPresetTests
         Assert.AreEqual(2, asset.Teams.Count);
         AssertTeam(asset.Teams[0], "RedBlue", 0.5f, 3f, 2f);
         AssertTeam(asset.Teams[1], "YellowGreen", 0.75f, 6f, 1f);
-        AssertTwoKeys(asset.Teams[0].Color, "RedBlue", new Color(1f, 0f, 0f, 1f), new Color(0f, 0.15f, 1f, 1f));
-        AssertTwoKeys(asset.Teams[1].Color, "YellowGreen", new Color(0.98f, 1f, 0f, 1f), new Color(0.02f, 1f, 0f, 1f));
+        AssertTwoKeys(asset.Teams[0].Color, "RedBlue", new Color(0f, 1f, 1f, 1f), new Color(0f, 0f, 1f, 1f));
+        AssertTwoKeys(asset.Teams[1].Color, "YellowGreen", new Color(1f, 0.8666667f, 0.02745098f, 1f), new Color(1f, 0.03529412f, 0f, 1f));
 
         IReadOnlyList<SimPass> passes = asset.Passes;
         Assert.AreEqual(8, passes.Count);

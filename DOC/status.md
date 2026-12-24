@@ -199,11 +199,11 @@ Samsung SM-G973F, Mali-G76, Vulkan, ландшафт, `Render Scale` 0,8, отл
 
 ## ADR-041 — палитра по командам (EditMode + Play)
 
-Принято 2026-10-08. `PrimitiveParticleBinder` при непустом списке команд и атрибуте `teamId` печёт LUT `256 × teamCount` из `TeamProfile.Color`. `Boids_hash` задаёт команде тот же огонь, что и `particleGradient`. EditMode 295/295 дважды. Снимки на 15 с: [`play-6a-before.png`](last/play-6a-before.png), [`play-6a-after.png`](last/play-6a-after.png), вид огня совпал. Замер S10 (30 000, nn48, 3040×1440 и 2280×1080; база 16,74 и 16,80 мс) остаётся за владельцем.
+Принято 2026-10-08. `PrimitiveParticleBinder` при непустом списке команд и атрибуте `teamId` печёт LUT `256 × teamCount` из `TeamProfile.Color`. `Boids_hash` задаёт команде циан → синий, как у команды 0 `Boids_hash_2teams`. EditMode 295/295 дважды. Снимки на 15 с: [`play-6a-before.png`](last/play-6a-before.png), [`play-6a-after.png`](last/play-6a-after.png), вид огня совпал. Замер S10 (30 000, nn48, 3040×1440 и 2280×1080; база 16,74 и 16,80 мс) остаётся за владельцем.
 
 ## ADR-042 — две стаи (EditMode + Play)
 
-Принято 2026-10-08. Меню `Tools/M3D/Create Boids Hash 2 Teams Effect` создаёт `Boids_hash_2teams` и сцену `Boids_Hash_2Teams`: Fire и Ice по 1500, диски на ±22, курсы навстречу, множитель чужих 4. `Boids_hash` не менялся. EditMode 298/298. На 15 с две стаи соприкасаются в центре и остаются двух цветов. Повтор ×8 не запускался. Журнал: [`play-6b-two-teams.md`](last/play-6b-two-teams.md).
+Принято 2026-10-08. Меню `Tools/M3D/Create Boids Hash 2 Teams Effect` создаёт `Boids_hash_2teams` и сцену `Boids_Hash_2Teams`: RedBlue (циан → синий) и YellowGreen (жёлтый → оранжево-красный) по 1500, диски на ±22, курсы навстречу, множитель чужих 4. `Boids_hash` не менялся. EditMode 298/298. На 15 с две стаи соприкасаются в центре и остаются двух цветов. Повтор ×8 не запускался. Журнал: [`play-6b-two-teams.md`](last/play-6b-two-teams.md).
 
 ## ADR-035 — пустая привязка LUT
 

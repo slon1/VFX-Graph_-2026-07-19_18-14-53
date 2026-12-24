@@ -88,7 +88,7 @@ return half4(_Color.rgb, _Color.a);
 
 ## 6. Создатель `Boids_hash`
 
-В `M3DDemoTools.CreateBoidsHashAsset` в `TeamProfile` добавить `Color = DebugFieldQuadSlot.DefaultFireGradient()` (тот же градиент, что у `particleGradient`). Больше ничего в создателе не менять (числа 3000, 48, поле и пассы остаются). После правки запустить меню `Tools/M3D/Create Boids Hash Effect`: `git diff Assets/Effects/Boids_hash.asset` показывает только цвет команды и то, что неизбежно перезаписывается.
+В `M3DDemoTools.CreateBoidsHashAsset` в `TeamProfile` задать цвет команды циан → синий `(0, 1, 1)` → `(0, 0, 1)`. Больше ничего в создателе не менять (числа 3000, 48, поле и пассы остаются). После правки запустить меню `Tools/M3D/Create Boids Hash Effect`: `git diff Assets/Effects/Boids_hash.asset` показывает только цвет команды и то, что неизбежно перезаписывается.
 
 ## 7. Тесты
 
@@ -112,7 +112,7 @@ return half4(_Color.rgb, _Color.a);
 
 1. Весь EditMode зелёный (база 281/281 после 5c плюс новые тесты), дважды подряд.
 2. Счётчики объектов (`M3D_ParticleBillboard`, `_LUT`, `_DummyLut`, `_TeamLUT`, `M3D_FieldDebug_LUT`) после полного прогона не выросли.
-3. **Визуальная проверка через MCP.** Scene `Boids_Hash.unity`: `editor_play`, снимок на 15-й секунде до правки (сделать до начала работы, сохранить в `DOC/last/play-6a-before.png`) и после (`play-6a-after.png`). Цвет стаи (огонь по курсу) должен совпадать по виду. Владелец подтверждает.
+3. **Визуальная проверка через MCP.** Scene `Boids_Hash.unity`: `editor_play`, снимок на 15-й секунде до правки (сделать до начала работы, сохранить в `DOC/last/play-6a-before.png`) и после (`play-6a-after.png`). Цвет стаи (циан → синий по курсу) должен совпадать по виду. Владелец подтверждает.
 4. Консоль без ошибок и предупреждений шейдера.
 
 Что в гейт не входит: пресет двух команд (P6b), замеры S10 (§5 ADR-041, делает владелец после «принято»).

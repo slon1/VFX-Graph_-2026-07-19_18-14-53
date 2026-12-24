@@ -2051,7 +2051,7 @@ public static class M3DDemoTools
                 CohesionWeight = 0.6f,
                 Cruise = 6f,
                 Turn = 4f,
-                Color = DebugFieldQuadSlot.DefaultFireGradient(),
+                Color = Team0Gradient(),
             },
         });
 
@@ -2251,7 +2251,7 @@ public static class M3DDemoTools
                 MaxSpeed = 8f,
                 MaxForce = 12f,
                 ForceGain = 5f,
-                Color = DebugFieldQuadSlot.DefaultFireGradient(),
+                Color = Team0Gradient(),
             },
         });
         if (withPoints)
@@ -2425,12 +2425,22 @@ public static class M3DDemoTools
 
     private static Gradient RedBlueGradient()
     {
-        return TwoKeyGradient(new Color(1f, 0f, 0f), new Color(0f, 0.15f, 1f));
+        return Team0Gradient();
     }
 
     private static Gradient YellowGreenGradient()
     {
-        return TwoKeyGradient(new Color(0.98f, 1f, 0f), new Color(0.02f, 1f, 0f));
+        return Team1Gradient();
+    }
+
+    private static Gradient Team0Gradient()
+    {
+        return TwoKeyGradient(new Color(0f, 1f, 1f), new Color(0f, 0f, 1f));
+    }
+
+    private static Gradient Team1Gradient()
+    {
+        return TwoKeyGradient(new Color(1f, 0.8666667f, 0.02745098f), new Color(1f, 0.03529412f, 0f));
     }
 
     private static Gradient TwoKeyGradient(Color low, Color high)
@@ -4301,7 +4311,7 @@ public static class M3DDemoTools
             new TeamProfile
             {
                 Name = "Curl",
-                Color = DebugFieldQuadSlot.DefaultFireGradient(),
+                Color = Team0Gradient(),
             },
         });
 
