@@ -15,6 +15,7 @@ public sealed class IntegratePass : ParticleKernelPass
     protected override void SetParams(SimContext context, float deltaTime)
     {
         SetFloat(context, SimShaderIds.DeltaTime, deltaTime);
+        DeadSlotSkip.Push(context, Kernel.Shader, Kernel.Index);
     }
 }
 
@@ -27,6 +28,11 @@ public sealed class ClearVelocityPass : ParticleKernelPass
     protected override string KernelName => "ClearVelocity";
     public override IReadOnlyList<AttributeId> Reads => AttrSets.None;
     public override IReadOnlyList<AttributeId> Writes => AttrSets.Velocity;
+
+    protected override void SetParams(SimContext context, float deltaTime)
+    {
+        DeadSlotSkip.Push(context, Kernel.Shader, Kernel.Index);
+    }
 }
 
 /// <summary>
@@ -252,6 +258,7 @@ public sealed class BoxBoundsPass : ParticleKernelPass
         SetVector(context, BoundsExtentsId, extents);
         SetFloat(context, BoundsBounceId, bounce);
         SetInt(context, BoundsModeId, (int)behaviour);
+        DeadSlotSkip.Push(context, Kernel.Shader, Kernel.Index);
     }
 }
 
@@ -290,6 +297,11 @@ public sealed class HeadingToValuePass : ParticleKernelPass
     protected override string KernelName => "HeadingToValue";
     public override IReadOnlyList<AttributeId> Reads => AttrSets.Heading;
     public override IReadOnlyList<AttributeId> Writes => AttrSets.Value;
+
+    protected override void SetParams(SimContext context, float deltaTime)
+    {
+        DeadSlotSkip.Push(context, Kernel.Shader, Kernel.Index);
+    }
 }
 
 /// <summary>

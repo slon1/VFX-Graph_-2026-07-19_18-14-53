@@ -1,0 +1,217 @@
+// Pool spawn, death mark and zone circles (ADR-072).
+
+#pragma kernel PoolSpawn
+#pragma kernel PoolMarkDead
+#pragma kernel ZoneClearCounts
+#pragma kernel ZoneApply
+
+#define THREADS 64
+#define MAX_ZONES 8
+
+struct ZoneCommand
+{
+    float2 Center;
+    float Radius;
+    uint TeamMask;
+    uint Action;
+    uint SlotId;
+    uint FirstStep;
+    uint Order;
+};
+
+struct ZoneCounter
+{
+    uint Total;
+    uint Flash;
+    uint Count;
+    uint SlotId;
+};
+
+RWStructuredBuffer<float3> position;
+RWStructuredBuffer<float3> restPosition;
+RWStructuredBuffer<float3> heading;
+RWStructuredBuffer<float3> velocity;
+RWStructuredBuffer<uint> teamId;
+RWStructuredBuffer<uint> SpawnClaimed;
+StructuredBuffer<ZoneCommand> Zones;
+RWStructuredBuffer<ZoneCounter> ZoneCounters;
+
+uint ParticleCount;
+int SpawnCount;
+int SpawnSeed;
+float4 SpawnDisk0;
+float4 SpawnDisk1;
+float4 SpawnDisk2;
+float4 SpawnDisk3;
+int ZoneCount;
+int MarkDeadCount;
+int MarkKeepPerGroup;
+int MarkGroupSize;
+
+uint HashU(uint x)
+{
+    x ^= x >> 16;
+    x *= 0x7feb352du;
+    x ^= x >> 15;
+    x *= 0x846ca68bu;
+    x ^= x >> 16;
+    return x;
+}
+
+float4 DiskAt(uint index)
+{
+    if (index == 0u) return SpawnDisk0;
+    if (index == 1u) return SpawnDisk1;
+    if (index == 2u) return SpawnDisk2;
+    return SpawnDisk3;
+}
+
+float2 DiskPoint(float4 disk, uint slot, uint seed)
+{
+    uint h = HashU(slot * 747796405u + (uint)seed * 2891336453u);
+    float u = (h & 0xffffu) / 65535.0;
+    float v = ((h >> 16) & 0xffffu) / 65535.0;
+    float r = max(disk.z, 0.0) * sqrt(u);
+    float a = v * 6.28318530718;
+    return disk.xy + r * float2(cos(a), sin(a));
+}
+
+[numthreads(THREADS, 1, 1)]
+void PoolSpawn(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= ParticleCount)
+    {
+        return;
+    }
+
+    if (teamId[id.x] != 7u)
+    {
+        return;
+    }
+
+    uint slot;
+    InterlockedAdd(SpawnClaimed[0], 1u, slot);
+    if (slot >= (uint)max(SpawnCount, 0))
+    {
+        return;
+    }
+
+    float4 disk = DiskAt(slot % 4u);
+    float2 p = DiskPoint(disk, id.x, (uint)SpawnSeed);
+    float dir = disk.x < 0.0 ? 1.0 : -1.0;
+    float3 pos = float3(p.x, 0.0, p.y);
+    position[id.x] = pos;
+    restPosition[id.x] = pos;
+    heading[id.x] = float3(dir, 0.0, 0.0);
+    velocity[id.x] = 0;
+    teamId[id.x] = 0u;
+}
+
+[numthreads(THREADS, 1, 1)]
+void PoolMarkDead(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= ParticleCount)
+    {
+        return;
+    }
+
+    int groupSize = max(MarkGroupSize, 1);
+    int keep = max(MarkKeepPerGroup, 0);
+    int local = (int)id.x % groupSize;
+    if (local < keep)
+    {
+        return;
+    }
+
+    teamId[id.x] = 7u;
+    velocity[id.x] = 0;
+}
+
+[numthreads(THREADS, 1, 1)]
+void ZoneClearCounts(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= MAX_ZONES)
+    {
+        return;
+    }
+
+    ZoneCounter c = ZoneCounters[id.x];
+    c.Count = 0u;
+    ZoneCounters[id.x] = c;
+}
+
+bool InZone(float3 pos, ZoneCommand zone)
+{
+    float2 d = pos.xz - zone.Center;
+    return dot(d, d) <= zone.Radius * zone.Radius;
+}
+
+bool MaskHas(uint mask, uint team)
+{
+    if (team > 31u)
+    {
+        return false;
+    }
+
+    return (mask & (1u << team)) != 0u;
+}
+
+[numthreads(THREADS, 1, 1)]
+void ZoneApply(uint3 id : SV_DispatchThreadID)
+{
+    if (id.x >= ParticleCount)
+    {
+        return;
+    }
+
+    uint team = teamId[id.x];
+    if (team == 7u)
+    {
+        return;
+    }
+
+    float3 pos = position[id.x];
+    int zones = min(ZoneCount, MAX_ZONES);
+
+    for (int i = 0; i < zones; i++)
+    {
+        ZoneCommand zone = Zones[i];
+        if (zone.Action != 0u)
+        {
+            continue;
+        }
+
+        if (!MaskHas(zone.TeamMask, team) || !InZone(pos, zone))
+        {
+            continue;
+        }
+
+        uint slot = min(zone.SlotId, (uint)(MAX_ZONES - 1));
+        InterlockedAdd(ZoneCounters[slot].Count, 1u);
+    }
+
+    for (int k = 0; k < zones; k++)
+    {
+        ZoneCommand zone = Zones[k];
+        if (zone.Action != 1u)
+        {
+            continue;
+        }
+
+        if (!MaskHas(zone.TeamMask, team) || !InZone(pos, zone))
+        {
+            continue;
+        }
+
+        uint slot = min(zone.SlotId, (uint)(MAX_ZONES - 1));
+        InterlockedAdd(ZoneCounters[slot].Total, 1u);
+        if (zone.FirstStep != 0u)
+        {
+            InterlockedAdd(ZoneCounters[slot].Flash, 1u);
+        }
+
+        teamId[id.x] = 7u;
+        velocity[id.x] = 0;
+        return;
+    }
+}

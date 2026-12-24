@@ -39,6 +39,7 @@ public sealed class InkInput : MonoBehaviour
 
     public event System.Action<StrokeGestureKind> GestureResolved;
     public event System.Action<StrokeGestureKind, float, float, float> GestureFinished;
+    public event System.Action<int, Vector2> Tapped;
 
     private void Awake()
     {
@@ -184,6 +185,7 @@ public sealed class InkInput : MonoBehaviour
         tapMarkScreen = screen;
         tapMarkUntil = Time.unscaledTime + TapMarkSeconds;
         GestureResolved?.Invoke(StrokeGestureKind.Tap);
+        Tapped?.Invoke(id, screen);
     }
 
     private void OnStrokeBegan(int id, Vector2 screen)

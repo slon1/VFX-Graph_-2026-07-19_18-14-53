@@ -76,6 +76,7 @@ public sealed class EffectAsset : ScriptableObject
     [SerializeField] private float strokeEdge = 1f;
     [SerializeField] private float strokeMaxLength = 4f;
     [SerializeField] private ParticleTrailSettings trailSettings;
+    [SerializeField] private bool skipDeadTeam;
 
     // Legacy flags — migrated into debugFieldQuads via OnValidate, then cleared.
     [SerializeField, HideInInspector] private bool showVelocityFieldQuad;
@@ -149,6 +150,12 @@ public sealed class EffectAsset : ScriptableObject
     public float StrokeEdge => strokeEdge;
     public float StrokeMaxLength => strokeMaxLength;
     public ParticleTrailSettings TrailSettings => trailSettings;
+    public bool SkipDeadTeam => skipDeadTeam;
+
+    public void SetSkipDeadTeam(bool value)
+    {
+        skipDeadTeam = value;
+    }
 
     public TrailParams ResolveTrail()
     {

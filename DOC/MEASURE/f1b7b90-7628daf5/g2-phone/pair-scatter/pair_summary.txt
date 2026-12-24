@@ -1,0 +1,80 @@
+12-24 01:16:46.952 19213 19213 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 0 -inkG2Branch loop -inkG2PairSetup scatter
+12-24 01:16:49.946 19213 19236 I Unity   : INK_G2_PAIR setup pair=0 branch=loop setup=scatter seed=1 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:16:49.948 19213 19236 I Unity   : INK_G2_PAIR setup pair=0 branch=loop setup=scatter seed=1 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:16:49.996 19213 19236 I Unity   : INK_G2_PAIR scatterStart pair=0 seed=1 live=2500 dead=7500 capacity=10000
+12-24 01:16:53.189 19213 19236 I Unity   : INK_G2_PAIR tap pair=0 ok=1
+12-24 01:16:53.478 19213 19236 I Unity   : INK_G2_PAIR preflash pair=0 branch=loop liveInCircle=504
+12-24 01:16:55.108 19213 19236 I Unity   : INK_FIRE final slot=0 flash=503 total=886
+12-24 01:16:55.109 19213 19236 I Unity   : INK_G2_PAIR done pair=0 branch=loop setup=scatter seed=1 preflash=504 flash=503 total=886 kills=886 combo=Комбо ?503
+12-24 01:16:57.372 19343 19343 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 0 -inkG2Branch wait -inkG2PairSetup scatter
+12-24 01:17:00.285 19343 19367 I Unity   : INK_G2_PAIR setup pair=0 branch=wait setup=scatter seed=1 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:00.287 19343 19367 I Unity   : INK_G2_PAIR setup pair=0 branch=wait setup=scatter seed=1 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:00.342 19343 19367 I Unity   : INK_G2_PAIR scatterStart pair=0 seed=1 live=2500 dead=7500 capacity=10000
+12-24 01:17:03.516 19343 19367 I Unity   : INK_G2_PAIR tap pair=0 ok=1
+12-24 01:17:03.808 19343 19367 I Unity   : INK_G2_PAIR preflash pair=0 branch=wait liveInCircle=934
+12-24 01:17:05.453 19343 19367 I Unity   : INK_FIRE final slot=0 flash=925 total=1075
+12-24 01:17:05.454 19343 19367 I Unity   : INK_G2_PAIR done pair=0 branch=wait setup=scatter seed=1 preflash=934 flash=925 total=1075 kills=1075 combo=Комбо ?925
+12-24 01:17:07.715 19515 19515 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 1 -inkG2Branch loop -inkG2PairSetup scatter
+12-24 01:17:10.697 19515 19550 I Unity   : INK_G2_PAIR setup pair=1 branch=loop setup=scatter seed=2 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:10.698 19515 19550 I Unity   : INK_G2_PAIR setup pair=1 branch=loop setup=scatter seed=2 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:10.755 19515 19550 I Unity   : INK_G2_PAIR scatterStart pair=1 seed=2 live=2500 dead=7500 capacity=10000
+12-24 01:17:13.963 19515 19550 I Unity   : INK_G2_PAIR tap pair=1 ok=1
+12-24 01:17:14.253 19515 19550 I Unity   : INK_G2_PAIR preflash pair=1 branch=loop liveInCircle=531
+12-24 01:17:15.898 19515 19550 I Unity   : INK_FIRE final slot=0 flash=528 total=890
+12-24 01:17:15.899 19515 19550 I Unity   : INK_G2_PAIR done pair=1 branch=loop setup=scatter seed=2 preflash=531 flash=528 total=890 kills=890 combo=Комбо ?528
+12-24 01:17:20.077 19684 19684 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 1 -inkG2Branch wait -inkG2PairSetup scatter
+12-24 01:17:22.993 19684 19707 I Unity   : INK_G2_PAIR setup pair=1 branch=wait setup=scatter seed=2 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:22.995 19684 19707 I Unity   : INK_G2_PAIR setup pair=1 branch=wait setup=scatter seed=2 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:23.058 19684 19707 I Unity   : INK_G2_PAIR scatterStart pair=1 seed=2 live=2500 dead=7500 capacity=10000
+12-24 01:17:26.245 19684 19707 I Unity   : INK_G2_PAIR tap pair=1 ok=1
+12-24 01:17:26.526 19684 19707 I Unity   : INK_G2_PAIR preflash pair=1 branch=wait liveInCircle=892
+12-24 01:17:28.167 19684 19707 I Unity   : INK_FIRE final slot=0 flash=889 total=1096
+12-24 01:17:28.168 19684 19707 I Unity   : INK_G2_PAIR done pair=1 branch=wait setup=scatter seed=2 preflash=892 flash=889 total=1096 kills=1096 combo=Комбо ?889
+12-24 01:17:30.559 19823 19823 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 2 -inkG2Branch loop -inkG2PairSetup scatter
+12-24 01:17:33.505 19823 19849 I Unity   : INK_G2_PAIR setup pair=2 branch=loop setup=scatter seed=3 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:33.506 19823 19849 I Unity   : INK_G2_PAIR setup pair=2 branch=loop setup=scatter seed=3 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:33.574 19823 19849 I Unity   : INK_G2_PAIR scatterStart pair=2 seed=3 live=2500 dead=7500 capacity=10000
+12-24 01:17:36.726 19823 19849 I Unity   : INK_G2_PAIR tap pair=2 ok=1
+12-24 01:17:37.018 19823 19849 I Unity   : INK_G2_PAIR preflash pair=2 branch=loop liveInCircle=546
+12-24 01:17:38.647 19823 19849 I Unity   : INK_FIRE final slot=0 flash=542 total=891
+12-24 01:17:38.648 19823 19849 I Unity   : INK_G2_PAIR done pair=2 branch=loop setup=scatter seed=3 preflash=546 flash=542 total=891 kills=891 combo=Комбо ?542
+12-24 01:17:40.904 19969 19969 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 2 -inkG2Branch wait -inkG2PairSetup scatter
+12-24 01:17:43.845 19969 19992 I Unity   : INK_G2_PAIR setup pair=2 branch=wait setup=scatter seed=3 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:43.847 19969 19992 I Unity   : INK_G2_PAIR setup pair=2 branch=wait setup=scatter seed=3 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:43.899 19969 19992 I Unity   : INK_G2_PAIR scatterStart pair=2 seed=3 live=2500 dead=7500 capacity=10000
+12-24 01:17:47.054 19969 19992 I Unity   : INK_G2_PAIR tap pair=2 ok=1
+12-24 01:17:47.350 19969 19992 I Unity   : INK_G2_PAIR preflash pair=2 branch=wait liveInCircle=911
+12-24 01:17:48.993 19969 19992 I Unity   : INK_FIRE final slot=0 flash=921 total=1073
+12-24 01:17:48.994 19969 19992 I Unity   : INK_G2_PAIR done pair=2 branch=wait setup=scatter seed=3 preflash=911 flash=921 total=1073 kills=1073 combo=Комбо ?921
+12-24 01:17:51.227 20385 20385 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 3 -inkG2Branch loop -inkG2PairSetup scatter
+12-24 01:17:54.424 20385 20421 I Unity   : INK_G2_PAIR setup pair=3 branch=loop setup=scatter seed=4 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:54.426 20385 20421 I Unity   : INK_G2_PAIR setup pair=3 branch=loop setup=scatter seed=4 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:17:54.479 20385 20421 I Unity   : INK_G2_PAIR scatterStart pair=3 seed=4 live=2500 dead=7500 capacity=10000
+12-24 01:17:57.653 20385 20421 I Unity   : INK_G2_PAIR tap pair=3 ok=1
+12-24 01:17:57.930 20385 20421 I Unity   : INK_G2_PAIR preflash pair=3 branch=loop liveInCircle=522
+12-24 01:17:59.574 20385 20421 I Unity   : INK_FIRE final slot=0 flash=511 total=854
+12-24 01:17:59.576 20385 20421 I Unity   : INK_G2_PAIR done pair=3 branch=loop setup=scatter seed=4 preflash=522 flash=511 total=854 kills=854 combo=Комбо ?511
+12-24 01:18:03.704 20913 20913 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 3 -inkG2Branch wait -inkG2PairSetup scatter
+12-24 01:18:06.640 20913 20937 I Unity   : INK_G2_PAIR setup pair=3 branch=wait setup=scatter seed=4 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:18:06.642 20913 20937 I Unity   : INK_G2_PAIR setup pair=3 branch=wait setup=scatter seed=4 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:18:06.699 20913 20937 I Unity   : INK_G2_PAIR scatterStart pair=3 seed=4 live=2500 dead=7500 capacity=10000
+12-24 01:18:09.888 20913 20937 I Unity   : INK_G2_PAIR tap pair=3 ok=1
+12-24 01:18:10.182 20913 20937 I Unity   : INK_G2_PAIR preflash pair=3 branch=wait liveInCircle=915
+12-24 01:18:11.810 20913 20937 I Unity   : INK_FIRE final slot=0 flash=906 total=1126
+12-24 01:18:11.811 20913 20937 I Unity   : INK_G2_PAIR done pair=3 branch=wait setup=scatter seed=4 preflash=915 flash=906 total=1126 kills=1126 combo=Комбо ?906
+12-24 01:18:14.245 21046 21046 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 4 -inkG2Branch loop -inkG2PairSetup scatter
+12-24 01:18:17.203 21046 21069 I Unity   : INK_G2_PAIR setup pair=4 branch=loop setup=scatter seed=5 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:18:17.205 21046 21069 I Unity   : INK_G2_PAIR setup pair=4 branch=loop setup=scatter seed=5 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:18:17.260 21046 21069 I Unity   : INK_G2_PAIR scatterStart pair=4 seed=5 live=2500 dead=7500 capacity=10000
+12-24 01:18:20.451 21046 21069 I Unity   : INK_G2_PAIR tap pair=4 ok=1
+12-24 01:18:20.730 21046 21069 I Unity   : INK_G2_PAIR preflash pair=4 branch=loop liveInCircle=259
+12-24 01:18:22.373 21046 21069 I Unity   : INK_FIRE final slot=0 flash=260 total=636
+12-24 01:18:22.374 21046 21069 I Unity   : INK_G2_PAIR done pair=4 branch=loop setup=scatter seed=5 preflash=259 flash=260 total=636 kills=636 combo=Комбо ?260
+12-24 01:18:24.466 21199 21199 D Unity   : CommandLine:  -m3d_scene InkTide_G2_Perf -inkG2Pair 4 -inkG2Branch wait -inkG2PairSetup scatter
+12-24 01:18:27.400 21199 21223 I Unity   : INK_G2_PAIR setup pair=4 branch=wait setup=scatter seed=5 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:18:27.401 21199 21223 I Unity   : INK_G2_PAIR setup pair=4 branch=wait setup=scatter seed=5 live=2500 rect=-14,6,-12,12 heading=+X loopCenter=0,0 tap=8,0 tapAt=2,5 flashAt=2,8 dt=1/60
+12-24 01:18:27.457 21199 21223 I Unity   : INK_G2_PAIR scatterStart pair=4 seed=5 live=2500 dead=7500 capacity=10000
+12-24 01:18:30.630 21199 21223 I Unity   : INK_G2_PAIR tap pair=4 ok=1
+12-24 01:18:30.909 21199 21223 I Unity   : INK_G2_PAIR preflash pair=4 branch=wait liveInCircle=867
+12-24 01:18:32.551 21199 21223 I Unity   : INK_FIRE final slot=0 flash=866 total=1059
+12-24 01:18:32.552 21199 21223 I Unity   : INK_G2_PAIR done pair=4 branch=wait setup=scatter seed=5 preflash=867 flash=866 total=1059 kills=1059 combo=Комбо ?866

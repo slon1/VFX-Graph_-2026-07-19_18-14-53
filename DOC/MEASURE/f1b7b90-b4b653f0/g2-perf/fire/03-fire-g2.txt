@@ -1,0 +1,152 @@
+12-23 23:50:38.946 26230 26254 I Unity   : INK_G2_FIRE warmup=8,0 center=0,0
+12-23 23:50:48.658 26230 26254 I Unity   : INK_G2_FIRE tap cycle=0 ok=1
+12-23 23:50:50.462 26230 26254 I Unity   : INK_G2_FIRE refill cycle=0 liveBefore=9958 deadBefore=42 queued=1
+12-23 23:50:50.530 26230 26254 I Unity   : INK_FIRE final slot=0 flash=8 total=42
+12-23 23:50:50.531 26230 26254 I Unity   : INK_REFILL live=9958 need=42 queued=1
+12-23 23:50:50.626 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=0 liveBefore=9958 liveAfter=10000 spawned=42 dead=0
+12-23 23:50:50.672 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=1 live=10000 dead=0 zones=0 kills=42 marked=0
+12-23 23:50:51.666 26230 26254 I Unity   : INK_G2_FIRE tap cycle=1 ok=1
+12-23 23:50:53.473 26230 26254 I Unity   : INK_G2_FIRE refill cycle=1 liveBefore=9975 deadBefore=25 queued=1
+12-23 23:50:53.540 26230 26254 I Unity   : INK_FIRE final slot=0 flash=11 total=25
+12-23 23:50:53.540 26230 26254 I Unity   : INK_REFILL live=9975 need=25 queued=1
+12-23 23:50:53.640 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=1 liveBefore=9975 liveAfter=10000 spawned=25 dead=0
+12-23 23:50:53.673 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=2 live=10000 dead=0 zones=0 kills=67 marked=0
+12-23 23:50:54.659 26230 26254 I Unity   : INK_G2_FIRE tap cycle=2 ok=1
+12-23 23:50:56.464 26230 26254 I Unity   : INK_G2_FIRE refill cycle=2 liveBefore=9949 deadBefore=51 queued=1
+12-23 23:50:56.536 26230 26254 I Unity   : INK_FIRE final slot=0 flash=20 total=51
+12-23 23:50:56.536 26230 26254 I Unity   : INK_REFILL live=9949 need=51 queued=1
+12-23 23:50:56.614 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=2 liveBefore=9949 liveAfter=10000 spawned=51 dead=0
+12-23 23:50:56.665 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=3 live=10000 dead=0 zones=0 kills=118 marked=0
+12-23 23:50:57.669 26230 26254 I Unity   : INK_G2_FIRE tap cycle=3 ok=1
+12-23 23:50:59.474 26230 26254 I Unity   : INK_G2_FIRE refill cycle=3 liveBefore=9977 deadBefore=23 queued=1
+12-23 23:50:59.541 26230 26254 I Unity   : INK_FIRE final slot=0 flash=0 total=24
+12-23 23:50:59.542 26230 26254 I Unity   : INK_REFILL live=9976 need=24 queued=1
+12-23 23:50:59.624 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=3 liveBefore=9977 liveAfter=10000 spawned=23 dead=0
+12-23 23:50:59.659 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=4 live=10000 dead=0 zones=0 kills=142 marked=0
+12-23 23:51:00.661 26230 26254 I Unity   : INK_G2_FIRE tap cycle=4 ok=1
+12-23 23:51:02.466 26230 26254 I Unity   : INK_G2_FIRE refill cycle=4 liveBefore=9992 deadBefore=8 queued=1
+12-23 23:51:02.536 26230 26254 I Unity   : INK_FIRE final slot=0 flash=2 total=8
+12-23 23:51:02.537 26230 26254 I Unity   : INK_REFILL live=9992 need=8 queued=1
+12-23 23:51:02.634 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=4 liveBefore=9992 liveAfter=10000 spawned=8 dead=0
+12-23 23:51:02.668 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=5 live=10000 dead=0 zones=0 kills=150 marked=0
+12-23 23:51:03.671 26230 26254 I Unity   : INK_G2_FIRE tap cycle=5 ok=1
+12-23 23:51:05.476 26230 26254 I Unity   : INK_G2_FIRE refill cycle=5 liveBefore=9981 deadBefore=19 queued=1
+12-23 23:51:05.529 26230 26254 I Unity   : INK_FIRE final slot=0 flash=1 total=19
+12-23 23:51:05.530 26230 26254 I Unity   : INK_REFILL live=9981 need=19 queued=1
+12-23 23:51:05.609 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=5 liveBefore=9981 liveAfter=10000 spawned=19 dead=0
+12-23 23:51:05.660 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=6 live=10000 dead=0 zones=0 kills=169 marked=0
+12-23 23:51:06.663 26230 26254 I Unity   : INK_G2_FIRE tap cycle=6 ok=1
+12-23 23:51:08.469 26230 26254 I Unity   : INK_G2_FIRE refill cycle=6 liveBefore=9989 deadBefore=11 queued=1
+12-23 23:51:08.520 26230 26254 I Unity   : INK_FIRE final slot=0 flash=0 total=11
+12-23 23:51:08.520 26230 26254 I Unity   : INK_REFILL live=9989 need=11 queued=1
+12-23 23:51:08.619 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=6 liveBefore=9989 liveAfter=10000 spawned=11 dead=0
+12-23 23:51:08.671 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=7 live=10000 dead=0 zones=0 kills=180 marked=0
+12-23 23:51:09.673 26230 26254 I Unity   : INK_G2_FIRE tap cycle=7 ok=1
+12-23 23:51:11.480 26230 26254 I Unity   : INK_G2_FIRE refill cycle=7 liveBefore=9993 deadBefore=7 queued=1
+12-23 23:51:11.545 26230 26254 I Unity   : INK_FIRE final slot=0 flash=0 total=7
+12-23 23:51:11.546 26230 26254 I Unity   : INK_REFILL live=9993 need=7 queued=1
+12-23 23:51:11.662 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=7 liveBefore=9993 liveAfter=10000 spawned=7 dead=0
+12-23 23:51:11.663 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=8 live=10000 dead=0 zones=0 kills=187 marked=0
+12-23 23:51:12.665 26230 26254 I Unity   : INK_G2_FIRE tap cycle=8 ok=1
+12-23 23:51:14.472 26230 26254 I Unity   : INK_G2_FIRE refill cycle=8 liveBefore=9991 deadBefore=9 queued=1
+12-23 23:51:14.522 26230 26254 I Unity   : INK_FIRE final slot=0 flash=1 total=9
+12-23 23:51:14.523 26230 26254 I Unity   : INK_REFILL live=9991 need=9 queued=1
+12-23 23:51:14.621 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=8 liveBefore=9991 liveAfter=10000 spawned=9 dead=0
+12-23 23:51:14.671 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=9 live=10000 dead=0 zones=0 kills=196 marked=0
+12-23 23:51:15.658 26230 26254 I Unity   : INK_G2_FIRE tap cycle=9 ok=1
+12-23 23:51:17.463 26230 26254 I Unity   : INK_G2_FIRE refill cycle=9 liveBefore=9898 deadBefore=102 queued=1
+12-23 23:51:17.515 26230 26254 I Unity   : INK_FIRE final slot=0 flash=64 total=102
+12-23 23:51:17.515 26230 26254 I Unity   : INK_REFILL live=9898 need=102 queued=1
+12-23 23:51:17.614 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=9 liveBefore=9898 liveAfter=10000 spawned=102 dead=0
+12-23 23:51:17.665 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=10 live=10000 dead=0 zones=0 kills=298 marked=0
+12-23 23:51:18.668 26230 26254 I Unity   : INK_G2_FIRE tap cycle=10 ok=1
+12-23 23:51:20.474 26230 26254 I Unity   : INK_G2_FIRE refill cycle=10 liveBefore=9882 deadBefore=118 queued=1
+12-23 23:51:20.523 26230 26254 I Unity   : INK_FIRE final slot=0 flash=32 total=118
+12-23 23:51:20.524 26230 26254 I Unity   : INK_REFILL live=9882 need=118 queued=1
+12-23 23:51:20.590 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=10 liveBefore=9882 liveAfter=10000 spawned=118 dead=0
+12-23 23:51:20.659 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=11 live=10000 dead=0 zones=0 kills=416 marked=0
+12-23 23:51:21.659 26230 26254 I Unity   : INK_G2_FIRE tap cycle=11 ok=1
+12-23 23:51:23.467 26230 26254 I Unity   : INK_G2_FIRE refill cycle=11 liveBefore=9935 deadBefore=65 queued=1
+12-23 23:51:23.516 26230 26254 I Unity   : INK_FIRE final slot=0 flash=0 total=65
+12-23 23:51:23.517 26230 26254 I Unity   : INK_REFILL live=9935 need=65 queued=1
+12-23 23:51:23.599 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=11 liveBefore=9935 liveAfter=10000 spawned=65 dead=0
+12-23 23:51:23.667 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=12 live=10000 dead=0 zones=0 kills=481 marked=0
+12-23 23:51:24.671 26230 26254 I Unity   : INK_G2_FIRE tap cycle=12 ok=1
+12-23 23:51:26.475 26230 26254 I Unity   : INK_G2_FIRE refill cycle=12 liveBefore=9939 deadBefore=61 queued=1
+12-23 23:51:26.544 26230 26254 I Unity   : INK_FIRE final slot=0 flash=27 total=61
+12-23 23:51:26.545 26230 26254 I Unity   : INK_REFILL live=9939 need=61 queued=1
+12-23 23:51:26.659 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=13 live=9939 dead=61 zones=0 kills=542 marked=0
+12-23 23:51:27.661 26230 26254 I Unity   : INK_G2_FIRE tap cycle=13 ok=1
+12-23 23:51:29.467 26230 26254 I Unity   : INK_G2_FIRE refill cycle=13 liveBefore=9752 deadBefore=248 queued=1
+12-23 23:51:29.535 26230 26254 I Unity   : INK_FIRE final slot=0 flash=99 total=250
+12-23 23:51:29.535 26230 26254 I Unity   : INK_REFILL live=9750 need=250 queued=1
+12-23 23:51:29.634 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=13 liveBefore=9752 liveAfter=10000 spawned=248 dead=0
+12-23 23:51:29.668 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=14 live=10000 dead=0 zones=0 kills=792 marked=0
+12-23 23:51:30.672 26230 26254 I Unity   : INK_G2_FIRE tap cycle=14 ok=1
+12-23 23:51:32.477 26230 26254 I Unity   : INK_G2_FIRE refill cycle=14 liveBefore=9866 deadBefore=134 queued=1
+12-23 23:51:32.528 26230 26254 I Unity   : INK_FIRE final slot=0 flash=1 total=135
+12-23 23:51:32.528 26230 26254 I Unity   : INK_REFILL live=9865 need=135 queued=1
+12-23 23:51:32.610 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=14 liveBefore=9866 liveAfter=10000 spawned=134 dead=0
+12-23 23:51:32.662 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=15 live=10000 dead=0 zones=0 kills=927 marked=0
+12-23 23:51:33.664 26230 26254 I Unity   : INK_G2_FIRE tap cycle=15 ok=1
+12-23 23:51:35.469 26230 26254 I Unity   : INK_G2_FIRE refill cycle=15 liveBefore=9912 deadBefore=88 queued=1
+12-23 23:51:35.537 26230 26254 I Unity   : INK_FIRE final slot=0 flash=44 total=88
+12-23 23:51:35.538 26230 26254 I Unity   : INK_REFILL live=9912 need=88 queued=1
+12-23 23:51:35.620 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=15 liveBefore=9912 liveAfter=10000 spawned=88 dead=0
+12-23 23:51:35.671 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=16 live=10000 dead=0 zones=0 kills=1015 marked=0
+12-23 23:51:36.660 26230 26254 I Unity   : INK_G2_FIRE tap cycle=16 ok=1
+12-23 23:51:38.462 26230 26254 I Unity   : INK_G2_FIRE refill cycle=16 liveBefore=9887 deadBefore=113 queued=1
+12-23 23:51:38.513 26230 26254 I Unity   : INK_FIRE final slot=0 flash=30 total=113
+12-23 23:51:38.513 26230 26254 I Unity   : INK_REFILL live=9887 need=113 queued=1
+12-23 23:51:38.579 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=16 liveBefore=9887 liveAfter=10000 spawned=113 dead=0
+12-23 23:51:38.663 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=17 live=10000 dead=0 zones=0 kills=1128 marked=0
+12-23 23:51:39.666 26230 26254 I Unity   : INK_G2_FIRE tap cycle=17 ok=1
+12-23 23:51:41.472 26230 26254 I Unity   : INK_G2_FIRE refill cycle=17 liveBefore=9930 deadBefore=70 queued=1
+12-23 23:51:41.522 26230 26254 I Unity   : INK_FIRE final slot=0 flash=1 total=71
+12-23 23:51:41.522 26230 26254 I Unity   : INK_REFILL live=9929 need=71 queued=1
+12-23 23:51:41.622 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=17 liveBefore=9930 liveAfter=10000 spawned=70 dead=0
+12-23 23:51:41.672 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=18 live=10000 dead=0 zones=0 kills=1199 marked=0
+12-23 23:51:42.665 26230 26254 I Unity   : INK_G2_FIRE tap cycle=18 ok=1
+12-23 23:51:44.465 26230 26254 I Unity   : INK_G2_FIRE refill cycle=18 liveBefore=9961 deadBefore=39 queued=1
+12-23 23:51:44.531 26230 26254 I Unity   : INK_FIRE final slot=0 flash=13 total=39
+12-23 23:51:44.532 26230 26254 I Unity   : INK_REFILL live=9961 need=39 queued=1
+12-23 23:51:44.631 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=18 liveBefore=9961 liveAfter=10000 spawned=39 dead=0
+12-23 23:51:44.665 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=19 live=10000 dead=0 zones=0 kills=1238 marked=0
+12-23 23:51:45.668 26230 26254 I Unity   : INK_G2_FIRE tap cycle=19 ok=1
+12-23 23:51:47.474 26230 26254 I Unity   : INK_G2_FIRE refill cycle=19 liveBefore=9946 deadBefore=54 queued=1
+12-23 23:51:47.524 26230 26254 I Unity   : INK_FIRE final slot=0 flash=9 total=54
+12-23 23:51:47.525 26230 26254 I Unity   : INK_REFILL live=9946 need=54 queued=1
+12-23 23:51:47.607 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=19 liveBefore=9946 liveAfter=10000 spawned=54 dead=0
+12-23 23:51:47.659 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=20 live=10000 dead=0 zones=0 kills=1292 marked=0
+12-23 23:51:48.661 26230 26254 I Unity   : INK_G2_FIRE tap cycle=20 ok=1
+12-23 23:51:50.467 26230 26254 I Unity   : INK_G2_FIRE refill cycle=20 liveBefore=9980 deadBefore=20 queued=1
+12-23 23:51:50.517 26230 26254 I Unity   : INK_FIRE final slot=0 flash=0 total=20
+12-23 23:51:50.518 26230 26254 I Unity   : INK_REFILL live=9980 need=20 queued=1
+12-23 23:51:50.600 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=20 liveBefore=9980 liveAfter=10000 spawned=20 dead=0
+12-23 23:51:50.667 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=21 live=10000 dead=0 zones=0 kills=1312 marked=0
+12-23 23:51:51.670 26230 26254 I Unity   : INK_G2_FIRE tap cycle=21 ok=1
+12-23 23:51:53.476 26230 26254 I Unity   : INK_G2_FIRE refill cycle=21 liveBefore=9980 deadBefore=20 queued=1
+12-23 23:51:53.542 26230 26254 I Unity   : INK_FIRE final slot=0 flash=3 total=20
+12-23 23:51:53.543 26230 26254 I Unity   : INK_REFILL live=9980 need=20 queued=1
+12-23 23:51:53.643 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=21 liveBefore=9980 liveAfter=10000 spawned=20 dead=0
+12-23 23:51:53.660 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=22 live=10000 dead=0 zones=0 kills=1332 marked=0
+12-23 23:51:54.663 26230 26254 I Unity   : INK_G2_FIRE tap cycle=22 ok=1
+12-23 23:51:56.469 26230 26254 I Unity   : INK_G2_FIRE refill cycle=22 liveBefore=9976 deadBefore=24 queued=1
+12-23 23:51:56.519 26230 26254 I Unity   : INK_FIRE final slot=0 flash=1 total=24
+12-23 23:51:56.520 26230 26254 I Unity   : INK_REFILL live=9976 need=24 queued=1
+12-23 23:51:56.635 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=22 liveBefore=9976 liveAfter=10000 spawned=24 dead=0
+12-23 23:51:56.670 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=23 live=10000 dead=0 zones=0 kills=1356 marked=0
+12-23 23:51:57.672 26230 26254 I Unity   : INK_G2_FIRE tap cycle=23 ok=1
+12-23 23:51:59.477 26230 26254 I Unity   : INK_G2_FIRE refill cycle=23 liveBefore=9985 deadBefore=15 queued=1
+12-23 23:51:59.529 26230 26254 I Unity   : INK_FIRE final slot=0 flash=1 total=15
+12-23 23:51:59.529 26230 26254 I Unity   : INK_REFILL live=9985 need=15 queued=1
+12-23 23:51:59.612 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=23 liveBefore=9985 liveAfter=10000 spawned=15 dead=0
+12-23 23:51:59.661 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=24 live=10000 dead=0 zones=0 kills=1371 marked=0
+12-23 23:52:00.664 26230 26254 I Unity   : INK_G2_FIRE tap cycle=24 ok=1
+12-23 23:52:02.470 26230 26254 I Unity   : INK_G2_FIRE refill cycle=24 liveBefore=9989 deadBefore=11 queued=1
+12-23 23:52:02.537 26230 26254 I Unity   : INK_FIRE final slot=0 flash=2 total=11
+12-23 23:52:02.538 26230 26254 I Unity   : INK_REFILL live=9989 need=11 queued=1
+12-23 23:52:02.604 26230 26254 I Unity   : INK_G2_FIRE refillDone cycle=24 liveBefore=9989 liveAfter=10000 spawned=11 dead=0
+12-23 23:52:02.671 26230 26254 I Unity   : INK_G2_CYCLE mode=Fire cycle=25 live=10000 dead=0 zones=0 kills=1382 marked=0
+12-23 23:52:03.659 26230 26254 I Unity   : INK_G2_FIRE tap cycle=25 ok=1
+12-23 23:52:05.463 26230 26254 I Unity   : INK_G2_FIRE refill cycle=25 liveBefore=9991 deadBefore=9 queued=1

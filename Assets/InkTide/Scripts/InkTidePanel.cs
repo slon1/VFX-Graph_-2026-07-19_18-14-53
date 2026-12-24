@@ -19,6 +19,7 @@ public sealed class InkTidePanel : MonoBehaviour
     [SerializeField] private InkInput input;
     [SerializeField] private LoopRetentionMeter meter;
     [SerializeField] private bool showCurrentToggle;
+    [SerializeField] private InkFireController fire;
 
     private bool collapsed;
     private Rect panelRect = new Rect(8f, 8f, 280f, 520f);
@@ -40,6 +41,8 @@ public sealed class InkTidePanel : MonoBehaviour
     private int probeOk;
     private bool waitingGesture;
     private Vector2 panelScroll;
+
+    public bool Probing => probing;
 
     public bool ContainsScreenPoint(Vector2 screen)
     {
@@ -68,6 +71,11 @@ public sealed class InkTidePanel : MonoBehaviour
         if (meter == null)
         {
             meter = GetComponent<LoopRetentionMeter>();
+        }
+
+        if (fire == null)
+        {
+            fire = GetComponent<InkFireController>();
         }
 
         ReadFromEffect();
@@ -203,7 +211,21 @@ public sealed class InkTidePanel : MonoBehaviour
         if (GUILayout.Button("Restart") && world != null)
         {
             world.Rebuild();
+            fire?.NotifyRestart();
+            meter?.CancelAttempt("restart");
             ApplyCurrentVisibility();
+        }
+
+        if (fire != null)
+        {
+            bool canRefill = fire.ZonesIdle && (world == null || !world.SpawnPending);
+            GUI.enabled = canRefill;
+            if (GUILayout.Button("Новый рой"))
+            {
+                fire.TryRefill();
+            }
+
+            GUI.enabled = true;
         }
 
         if (GUILayout.Button("Defaults"))

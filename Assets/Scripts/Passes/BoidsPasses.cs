@@ -589,6 +589,7 @@ public sealed class TeamHeadingSteerPass : ParticleKernelPass
     {
         BindBuffer(context, TeamsId, context.Teams);
         SetFloat(context, SimShaderIds.DeltaTime, deltaTime);
+        DeadSlotSkip.Push(context, Kernel.Shader, Kernel.Index);
     }
 }
 
@@ -679,6 +680,8 @@ public sealed class SwarmPointForcePass : ParticleKernelPass
         {
             SetInt(context, HashWrapId, 0);
         }
+
+        DeadSlotSkip.Push(context, Kernel.Shader, Kernel.Index);
     }
 }
 

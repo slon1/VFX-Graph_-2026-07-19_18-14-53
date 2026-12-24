@@ -44,6 +44,7 @@ Shader "M3D/ParticleBillboard"
             float3 _DirAxis;
             float _Softness;
             float _MinPixelSize;
+            float _SkipDeadTeam;
 
             static const float2 QuadOffsets[6] =
             {
@@ -80,8 +81,17 @@ Shader "M3D/ParticleBillboard"
                     value = DirectionToValue(_Velocities[instanceID], _DirAxis);
                 else if (_UseLut > 0.5)
                     value = _Values[instanceID];
-                if (_UseTeams > 0.5)
+                if (_UseTeams > 0.5 || _SkipDeadTeam > 0.5)
                     team = _TeamIds[instanceID];
+                if (_SkipDeadTeam > 0.5 && team == 7u)
+                {
+                    Varyings hidden;
+                    hidden.positionCS = float4(2.0, 2.0, 2.0, 1.0);
+                    hidden.color = 0;
+                    hidden.uv = 0;
+                    hidden.energy = 0;
+                    return hidden;
+                }
 
                 Varyings output;
                 output.positionCS = TransformWorldToHClip(posWS);

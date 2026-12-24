@@ -45,6 +45,7 @@ Shader "M3D/TrailSplat"
             float _TrailSizeScale;
             float _TrailSplatWeight;
             float _TrailStride;
+            float _SkipDeadTeam;
 
             static const float2 QuadOffsets[6] =
             {
@@ -93,8 +94,16 @@ Shader "M3D/TrailSplat"
                     value = DirectionToValue(_Velocities[instanceID], _DirAxis);
                 else if (_UseLut > 0.5)
                     value = _Values[instanceID];
-                if (_UseTeams > 0.5)
+                if (_UseTeams > 0.5 || _SkipDeadTeam > 0.5)
                     team = _TeamIds[instanceID];
+                if (_SkipDeadTeam > 0.5 && team == 7u)
+                {
+                    output.positionCS = float4(2.0, 2.0, 0.0, 1.0);
+                    output.color = 0.0;
+                    output.uv = 0.0;
+                    output.energy = 0.0;
+                    return output;
+                }
 
                 output.positionCS = float4(clip + offset, 0.0, 1.0);
                 output.color = ParticlePaletteColor(

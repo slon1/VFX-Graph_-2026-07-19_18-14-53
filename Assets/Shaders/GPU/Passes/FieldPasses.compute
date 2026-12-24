@@ -92,13 +92,20 @@ void DecayField(uint3 id : SV_DispatchThreadID)
 // --- SampleVelocityField (hybrid: field Read + particle velocity write) ---
 StructuredBuffer<float3> position;
 RWStructuredBuffer<float3> velocity;
+StructuredBuffer<uint> teamId;
 uint ParticleCount;
 float SampleStrength;
+int SkipDeadTeam;
 
 [numthreads(PARTICLE_THREADS, 1, 1)]
 void SampleVelocityField(uint3 id : SV_DispatchThreadID)
 {
     if (id.x >= ParticleCount)
+    {
+        return;
+    }
+
+    if (SkipDeadTeam != 0 && teamId[id.x] == 7u)
     {
         return;
     }

@@ -29,6 +29,13 @@ public sealed class LoopRetentionMeter : MonoBehaviour
     private int capturedCount;
     private bool waitingRead;
     private bool capturePhase;
+    private Vector3[] pendingPositions;
+    private uint[] pendingTeams;
+    private int pendingReads;
+    private bool pendingCapture;
+    private int pendingSerial;
+    private Vector2 pendingReadCenter;
+    private float pendingReadRadius;
 
     public bool Busy => pendingIndex >= 0 || waitingRead;
 
@@ -104,6 +111,15 @@ public sealed class LoopRetentionMeter : MonoBehaviour
         {
             RequestRead(false);
         }
+    }
+
+    public void CancelAttempt(string reason)
+    {
+        attemptSerial++;
+        pendingIndex = -1;
+        waitingRead = false;
+        capturedCount = 0;
+        Debug.Log("INK_LOOP cancel reason=" + reason);
     }
 
     public void BeginStroke(int id, Vector3 worldPos)
@@ -190,27 +206,94 @@ public sealed class LoopRetentionMeter : MonoBehaviour
 
         waitingRead = true;
         capturePhase = capture;
-        int serial = attemptSerial;
-        Vector2 center = pendingCenter;
-        float radius = pendingRadius;
-        AsyncGPUReadback.Request(buffer, request => OnRead(request, capture, serial, center, radius));
+        pendingCapture = capture;
+        pendingSerial = attemptSerial;
+        pendingReadCenter = pendingCenter;
+        pendingReadRadius = pendingRadius;
+        pendingPositions = null;
+        pendingTeams = null;
+        bool needTeams = world.Effect != null && world.Effect.SkipDeadTeam
+            && world.TryGetParticleBuffer(BuiltinAttributes.TeamId, out GraphicsBuffer teams);
+        pendingReads = needTeams ? 2 : 1;
+        AsyncGPUReadback.Request(buffer, request => OnPositionRead(request));
+        if (needTeams && world.TryGetParticleBuffer(BuiltinAttributes.TeamId, out GraphicsBuffer teamBuffer))
+        {
+            AsyncGPUReadback.Request(teamBuffer, request => OnTeamRead(request));
+        }
     }
 
-    private void OnRead(AsyncGPUReadbackRequest request, bool capture, int serial, Vector2 center, float radius)
+    private void OnPositionRead(AsyncGPUReadbackRequest request)
     {
-        waitingRead = false;
-        if (serial != attemptSerial)
+        if (pendingSerial != attemptSerial)
         {
             return;
         }
 
         if (request.hasError)
         {
+            waitingRead = false;
             pendingIndex = -1;
             return;
         }
 
-        var positions = request.GetData<Vector3>();
+        var data = request.GetData<Vector3>();
+        pendingPositions = new Vector3[data.Length];
+        for (int i = 0; i < data.Length; i++)
+        {
+            pendingPositions[i] = data[i];
+        }
+
+        pendingReads--;
+        TryFinishRead();
+    }
+
+    private void OnTeamRead(AsyncGPUReadbackRequest request)
+    {
+        if (pendingSerial != attemptSerial)
+        {
+            return;
+        }
+
+        if (request.hasError)
+        {
+            waitingRead = false;
+            pendingIndex = -1;
+            return;
+        }
+
+        var data = request.GetData<uint>();
+        pendingTeams = new uint[data.Length];
+        for (int i = 0; i < data.Length; i++)
+        {
+            pendingTeams[i] = data[i];
+        }
+
+        pendingReads--;
+        TryFinishRead();
+    }
+
+    private void TryFinishRead()
+    {
+        if (pendingReads > 0 || pendingPositions == null)
+        {
+            return;
+        }
+
+        OnRead(pendingPositions, pendingTeams, pendingCapture, pendingSerial, pendingReadCenter, pendingReadRadius);
+    }
+
+    private static bool Alive(uint[] teams, int id)
+    {
+        return teams == null || id < 0 || id >= teams.Length || teams[id] <= 1u;
+    }
+
+    private void OnRead(Vector3[] positions, uint[] teams, bool capture, int serial, Vector2 center, float radius)
+    {
+        waitingRead = false;
+        if (serial != attemptSerial)
+        {
+            return;
+        }
         if (capture)
         {
             capturedCount = 0;
@@ -222,6 +305,11 @@ public sealed class LoopRetentionMeter : MonoBehaviour
             float r2 = radius * radius;
             for (int i = 0; i < positions.Length; i++)
             {
+                if (!Alive(teams, i))
+                {
+                    continue;
+                }
+
                 float dx = positions[i].x - center.x;
                 float dz = positions[i].z - center.y;
                 if (dx * dx + dz * dz <= r2)
@@ -242,7 +330,7 @@ public sealed class LoopRetentionMeter : MonoBehaviour
         for (int i = 0; i < capturedCount; i++)
         {
             int id = capturedIds[i];
-            if (id < 0 || id >= positions.Length)
+            if (id < 0 || id >= positions.Length || !Alive(teams, id))
             {
                 continue;
             }

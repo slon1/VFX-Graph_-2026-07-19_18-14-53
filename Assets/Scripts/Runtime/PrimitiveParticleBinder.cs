@@ -28,6 +28,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     private static readonly int DstBlendId = Shader.PropertyToID("_DstBlend");
     private static readonly int SoftnessId = Shader.PropertyToID("_Softness");
     private static readonly int MinPixelSizeId = Shader.PropertyToID("_MinPixelSize");
+    private static readonly int SkipDeadTeamId = Shader.PropertyToID("_SkipDeadTeam");
 
     private const string MixFeatureWarning = "Mix requires M3DParticleMixFeature";
     private const string TrailMixWarning = "trails require Mix";
@@ -83,6 +84,12 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
     private bool hasValueAttribute;
     private int teamCount;
     private int instanceCount;
+    private bool skipDeadTeam;
+
+    public void SetSkipDeadTeam(bool value)
+    {
+        skipDeadTeam = value;
+    }
 
 #if UNITY_EDITOR
     private Gradient fallbackGradient;
@@ -365,6 +372,12 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
             props.SetVector(DirAxisId, new Vector4(0f, 0f, 1f, 0f));
         }
 
+        props.SetFloat(SkipDeadTeamId, skipDeadTeam ? 1f : 0f);
+        if (skipDeadTeam && teamBuffer != null)
+        {
+            props.SetBuffer(TeamIdsId, teamBuffer);
+        }
+
         if (UsesTeamPalette)
         {
             props.SetBuffer(TeamIdsId, teamBuffer);
@@ -389,7 +402,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
             props.SetTexture(LutTexId, lutTexture);
             props.SetFloat(ScaleId, UsesDirectionColor ? 1f : valueScale);
             props.SetFloat(UseLutId, 1f);
-            props.SetBuffer(TeamIdsId, dummyTeamIds);
+            props.SetBuffer(TeamIdsId, skipDeadTeam && teamBuffer != null ? teamBuffer : dummyTeamIds);
             props.SetFloat(UseTeamsId, 0f);
             props.SetFloat(TeamCountId, 1f);
         }
@@ -398,7 +411,7 @@ public sealed class PrimitiveParticleBinder : IRenderBinder, IDisposable
             props.SetBuffer(ValuesId, dummyValues);
             props.SetTexture(LutTexId, dummyLut);
             props.SetFloat(UseLutId, 0f);
-            props.SetBuffer(TeamIdsId, dummyTeamIds);
+            props.SetBuffer(TeamIdsId, skipDeadTeam && teamBuffer != null ? teamBuffer : dummyTeamIds);
             props.SetFloat(UseTeamsId, 0f);
             props.SetFloat(TeamCountId, 1f);
         }

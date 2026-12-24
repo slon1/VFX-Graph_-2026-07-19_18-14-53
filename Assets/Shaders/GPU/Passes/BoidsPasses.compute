@@ -27,6 +27,7 @@ RWStructuredBuffer<float3> heading;
 RWStructuredBuffer<uint> teamId;
 uint ParticleCount;
 float DeltaTime;
+int SkipDeadTeam;
 
 StructuredBuffer<TeamParams> Teams;
 StructuredBuffer<float2> SortedPositions;
@@ -646,6 +647,11 @@ void TeamHeadingSteer(uint3 id : SV_DispatchThreadID)
         return;
     }
 
+    if (SkipDeadTeam != 0 && teamId[id.x] == 7u)
+    {
+        return;
+    }
+
     uint team = min(teamId[id.x], 7u);
     float turn = Teams[team].Motion.y;
     float cruise = Teams[team].Motion.x;
@@ -672,6 +678,7 @@ uint SwarmPointCount;
 void SwarmPointForce(uint3 id : SV_DispatchThreadID)
 {
     if (id.x >= ParticleCount) return;
+    if (SkipDeadTeam != 0 && teamId[id.x] == 7u) return;
     float2 x = position[id.x].xz;
     float2 f = 0;
     [loop] for (uint k = 0; k < SwarmPointCount; k++)

@@ -161,12 +161,28 @@ public sealed class SimulationWorld : MonoBehaviour
 
     public int PendingStrokeCount => strokeQueueCount;
 
+    public int WorldGeneration => worldGeneration;
+
+    public int LastSpawnAccepted { get; private set; }
+
+    public int ParticleCount => particles != null ? particles.Count : 0;
+
     private ParticleSet particles;
     private FieldSet fields;
     private SimContext context;
     private CommandBuffer commandBuffer;
     private GraphicsBuffer touchBuffer;
     private GraphicsBuffer strokeBuffer;
+    private GraphicsBuffer zoneBuffer;
+    private GraphicsBuffer zoneCounterBuffer;
+    private GraphicsBuffer spawnClaimed;
+    private readonly ZoneCommand[] zoneUpload = new ZoneCommand[DeadSlot.MaxZones];
+    private readonly ZoneCounter[] zoneCounterClear = new ZoneCounter[DeadSlot.MaxZones];
+    private int zoneCount;
+    private PoolSpawnRequest pendingSpawn;
+    private bool spawnPending;
+    private int worldGeneration;
+    private int zoneReadSerial;
     private readonly StrokeSegment[] strokeQueue = new StrokeSegment[StrokeQueueCapacity];
     private readonly StrokeSegment[] strokeUpload = new StrokeSegment[MaxStrokesPerFrame];
     private int strokeQueueCount;
@@ -208,8 +224,12 @@ public sealed class SimulationWorld : MonoBehaviour
     /// <summary>Rebuilds the whole world without restarting Play Mode.</summary>
     public void Rebuild()
     {
+        worldGeneration++;
+        zoneReadSerial++;
         NextTrailGeneration();
         ClearStrokes();
+        ClearZones();
+        spawnPending = false;
         Teardown();
         Build();
     }
@@ -236,6 +256,112 @@ public sealed class SimulationWorld : MonoBehaviour
         strokeQueueCount = 0;
     }
 
+    public void SetZones(ZoneCommand[] zones, int count)
+    {
+        zoneCount = 0;
+        if (zones == null || count <= 0)
+        {
+            return;
+        }
+
+        int take = count < DeadSlot.MaxZones ? count : DeadSlot.MaxZones;
+        for (int i = 0; i < take; i++)
+        {
+            zoneUpload[i] = zones[i];
+        }
+
+        zoneCount = take;
+    }
+
+    public void ClearZones()
+    {
+        zoneCount = 0;
+    }
+
+    public bool TryEnqueuePoolSpawn(in PoolSpawnRequest request)
+    {
+        if (request.Count <= 0 || spawnPending)
+        {
+            return false;
+        }
+
+        pendingSpawn = request;
+        spawnPending = true;
+        return true;
+    }
+
+    public bool SpawnPending => spawnPending;
+
+    public void ResetZoneSlot(int slot)
+    {
+        if (zoneCounterBuffer == null || slot < 0 || slot >= DeadSlot.MaxZones)
+        {
+            return;
+        }
+
+        zoneCounterClear[slot] = default;
+        zoneCounterBuffer.SetData(zoneCounterClear, slot, slot, 1);
+    }
+
+    public void RequestZoneCounters(Action<ZoneReadbackResult> callback)
+    {
+        RequestZoneCounters(callback, false);
+    }
+
+    public void RequestZoneCounters(Action<ZoneReadbackResult> callback, bool forceError)
+    {
+        if (callback == null)
+        {
+            return;
+        }
+
+        int generation = worldGeneration;
+        int serial = ++zoneReadSerial;
+        if (forceError || zoneCounterBuffer == null)
+        {
+            callback(new ZoneReadbackResult
+            {
+                Success = false,
+                Generation = generation,
+                Counters = null,
+            });
+            return;
+        }
+
+        AsyncGPUReadback.Request(zoneCounterBuffer, request =>
+        {
+            if (serial != zoneReadSerial || generation != worldGeneration)
+            {
+                return;
+            }
+
+            if (request.hasError)
+            {
+                callback(new ZoneReadbackResult
+                {
+                    Success = false,
+                    Generation = generation,
+                    Counters = null,
+                });
+                return;
+            }
+
+            var data = request.GetData<ZoneCounter>();
+            var copy = new ZoneCounter[data.Length];
+            for (int i = 0; i < data.Length; i++)
+            {
+                copy[i] = data[i];
+            }
+
+            callback(new ZoneReadbackResult
+            {
+                Success = true,
+                Generation = generation,
+                Counters = copy,
+            });
+        });
+    }
+
     public bool TryGetParticleBuffer(AttributeId id, out GraphicsBuffer buffer)
     {
         buffer = null;
@@ -245,6 +371,19 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         return particles.TryGet(id, out buffer);
+    }
+
+    /// <summary>Diagnostic death mark. Same write as Kill: teamId 7 and zero velocity.</summary>
+    public void DispatchMarkDead(int keepPerGroup, int groupSize)
+    {
+        if (!built || context == null || commandBuffer == null)
+        {
+            return;
+        }
+
+        commandBuffer.Clear();
+        PoolMarkDead.Dispatch(context, keepPerGroup, groupSize);
+        Graphics.ExecuteCommandBuffer(commandBuffer);
     }
 
     public void SetDebugFieldVisible(string fieldName, bool visible)
@@ -307,7 +446,11 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         context.TouchCount = touchCount;
+        context.SkipDeadTeam = active.SkipDeadTeam;
+        context.WorldGeneration = worldGeneration;
         UploadStrokes();
+        UploadZones();
+        UploadSpawn();
         source.Tick(particles);
 
         if (teamBuffer != null)
@@ -523,9 +666,25 @@ public sealed class SimulationWorld : MonoBehaviour
         strokeBuffer.SetData(new StrokeSegment[MaxStrokesPerFrame]);
         strokeOverflowWarned = false;
 
+        zoneBuffer = new GraphicsBuffer(
+            GraphicsBuffer.Target.Structured, DeadSlot.MaxZones, ZoneCommand.Stride);
+        zoneBuffer.SetData(new ZoneCommand[DeadSlot.MaxZones]);
+        zoneCounterBuffer = new GraphicsBuffer(
+            GraphicsBuffer.Target.Structured, DeadSlot.MaxZones, ZoneCounter.Stride);
+        zoneCounterBuffer.SetData(new ZoneCounter[DeadSlot.MaxZones]);
+        spawnClaimed = new GraphicsBuffer(GraphicsBuffer.Target.Structured, 1, sizeof(uint));
+        spawnClaimed.SetData(new uint[] { 0u });
+
         context = new SimContext(particles, fields, passLibrary, touchBuffer);
         context.StrokeBuffer = strokeBuffer;
         context.StrokeCount = 0;
+        context.ZoneBuffer = zoneBuffer;
+        context.ZoneCounterBuffer = zoneCounterBuffer;
+        context.ZoneCount = 0;
+        context.SpawnClaimed = spawnClaimed;
+        context.SpawnCount = 0;
+        context.SkipDeadTeam = Effect.SkipDeadTeam;
+        context.WorldGeneration = worldGeneration;
         context.Cmd = commandBuffer;
         if (Effect.Teams.Count > 0)
         {
@@ -898,6 +1057,7 @@ public sealed class SimulationWorld : MonoBehaviour
                 Effect.ParticleMinPixelSize,
                 Effect.MixGain,
                 Effect.MixResolution);
+            primitiveBinder.SetSkipDeadTeam(Effect.SkipDeadTeam);
             primitiveBinder.Initialize(context);
             binders.Add(primitiveBinder);
             StopVfxPlayback();
@@ -1024,6 +1184,12 @@ public sealed class SimulationWorld : MonoBehaviour
         touchBuffer = null;
         strokeBuffer?.Dispose();
         strokeBuffer = null;
+        zoneBuffer?.Dispose();
+        zoneBuffer = null;
+        zoneCounterBuffer?.Dispose();
+        zoneCounterBuffer = null;
+        spawnClaimed?.Dispose();
+        spawnClaimed = null;
         teamBuffer?.Dispose();
         teamBuffer = null;
         swarmPointBuffer?.Dispose();
@@ -1061,6 +1227,47 @@ public sealed class SimulationWorld : MonoBehaviour
         {
             context.StrokeCount = take;
         }
+    }
+
+    private void UploadZones()
+    {
+        if (context == null)
+        {
+            return;
+        }
+
+        if (zoneCount > 0 && zoneBuffer != null)
+        {
+            zoneBuffer.SetData(zoneUpload, 0, 0, zoneCount);
+        }
+
+        context.ZoneCount = zoneCount;
+        context.ZoneBuffer = zoneBuffer;
+        context.ZoneCounterBuffer = zoneCounterBuffer;
+    }
+
+    private void UploadSpawn()
+    {
+        if (context == null)
+        {
+            return;
+        }
+
+        if (!spawnPending)
+        {
+            context.SpawnCount = 0;
+            LastSpawnAccepted = 0;
+            return;
+        }
+
+        context.SpawnCount = pendingSpawn.Count;
+        context.SpawnSeed = pendingSpawn.Seed;
+        context.SpawnDisk0 = pendingSpawn.Disk0;
+        context.SpawnDisk1 = pendingSpawn.Disk1;
+        context.SpawnDisk2 = pendingSpawn.Disk2;
+        context.SpawnDisk3 = pendingSpawn.Disk3;
+        LastSpawnAccepted = pendingSpawn.Count;
+        spawnPending = false;
     }
 
     private void EnsureRuntimeCopy()

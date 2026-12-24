@@ -81,6 +81,24 @@ public sealed class SimContext
     /// <summary>Live swarm points, at most <see cref="SwarmPoint.MaxPoints"/>.</summary>
     public int SwarmPointCount { get; internal set; }
 
+    /// <summary>When true, teamId 7 is a dead pool slot (ADR-072). Off by default.</summary>
+    public bool SkipDeadTeam { get; internal set; }
+
+    /// <summary>Increments on Rebuild so late GPU callbacks can be dropped.</summary>
+    public int WorldGeneration { get; internal set; }
+
+    public GraphicsBuffer ZoneBuffer { get; internal set; }
+    public int ZoneCount { get; internal set; }
+    public GraphicsBuffer ZoneCounterBuffer { get; internal set; }
+
+    public GraphicsBuffer SpawnClaimed { get; internal set; }
+    public int SpawnCount { get; internal set; }
+    public int SpawnSeed { get; internal set; }
+    public Vector4 SpawnDisk0 { get; internal set; }
+    public Vector4 SpawnDisk1 { get; internal set; }
+    public Vector4 SpawnDisk2 { get; internal set; }
+    public Vector4 SpawnDisk3 { get; internal set; }
+
     /// <summary>
     /// Largest separation, alignment or cohesion radius across teams.
     /// Zero means the sorted-walk guard does not check (ADR-047 §2.5).

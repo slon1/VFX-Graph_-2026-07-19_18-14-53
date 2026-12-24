@@ -1,0 +1,492 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c53c179a8210264ea3a817857fc19ed, type: 3}
+  m_Name: InkTide_G2_Perf
+  m_EditorClassIdentifier: Assembly-CSharp::EffectAsset
+  sourceKind: 4
+  cubeSource:
+    resolution: 100
+    cubeSize: 2
+  meshSource:
+    mesh: {fileID: 0}
+    centerPivot: 1
+    normalizeScale: 1
+    targetSize: 2
+  bitmapSource:
+    texture: {fileID: 0}
+    targetWidth: 2
+    heightScale: 1
+  swarmSource:
+    spawns:
+    - teamIndex: 0
+      count: 2500
+      center: {x: -40, y: -15}
+      radius: 11.5
+      initialDirection: {x: 1, y: 0}
+    - teamIndex: 0
+      count: 2500
+      center: {x: -40, y: 15}
+      radius: 11.5
+      initialDirection: {x: 1, y: 0}
+    - teamIndex: 0
+      count: 2500
+      center: {x: 40, y: -15}
+      radius: 11.5
+      initialDirection: {x: -1, y: 0}
+    - teamIndex: 0
+      count: 2500
+      center: {x: 40, y: 15}
+      radius: 11.5
+      initialDirection: {x: -1, y: 0}
+    seed: 1
+    jitterDegrees: 0
+  simulationSpeed: 1
+  fields:
+  - id:
+      name: current
+      semantic: 0
+    format: 46
+    resolution: {x: 256, y: 128}
+    clearValue: {r: 0, g: 0, b: 0, a: 0}
+    origin: {x: 0, y: 0, z: 0}
+    axisU: {x: 1, y: 0, z: 0}
+    axisV: {x: 0, y: 0, z: 1}
+    size: {x: 128, y: 64}
+  - id:
+      name: velocity
+      semantic: 0
+    format: 46
+    resolution: {x: 256, y: 128}
+    clearValue: {r: 0, g: 0, b: 0, a: 0}
+    origin: {x: 0, y: 0, z: 0}
+    axisU: {x: 1, y: 0, z: 0}
+    axisV: {x: 0, y: 0, z: 1}
+    size: {x: 128, y: 64}
+  - id:
+      name: fluidD
+      semantic: 2
+    format: 49
+    resolution: {x: 256, y: 128}
+    clearValue: {r: 0, g: 0, b: 0, a: 0}
+    origin: {x: 0, y: 0, z: 0}
+    axisU: {x: 1, y: 0, z: 0}
+    axisV: {x: 0, y: 0, z: 1}
+    size: {x: 128, y: 64}
+  - id:
+      name: fluidPhi
+      semantic: 2
+    format: 49
+    resolution: {x: 256, y: 128}
+    clearValue: {r: 0, g: 0, b: 0, a: 0}
+    origin: {x: 0, y: 0, z: 0}
+    axisU: {x: 1, y: 0, z: 0}
+    axisV: {x: 0, y: 0, z: 1}
+    size: {x: 128, y: 64}
+  - id:
+      name: dye
+      semantic: 2
+    format: 45
+    resolution: {x: 256, y: 128}
+    clearValue: {r: 0, g: 0, b: 0, a: 0}
+    origin: {x: 0, y: 0, z: 0}
+    axisU: {x: 1, y: 0, z: 0}
+    axisV: {x: 0, y: 0, z: 1}
+    size: {x: 128, y: 64}
+  passes:
+  - rid: 3471069684509442685
+  - rid: 3471069684509442686
+  - rid: 3471069684509442687
+  - rid: 3471069684509442688
+  - rid: 3471069684509442689
+  - rid: 3471069684509442690
+  - rid: 3471069684509442691
+  - rid: 3471069684509442692
+  - rid: 3471069684509442693
+  - rid: 3471069684509442694
+  - rid: 3471069684509442695
+  - rid: 3471069684509442696
+  - rid: 3471069684509442697
+  - rid: 3471069684509442698
+  - rid: 3471069684509442699
+  - rid: 3471069684509442700
+  - rid: 3471069684509442701
+  - rid: 3471069684509442702
+  - rid: 3471069684509442703
+  - rid: 3471069684509442704
+  - rid: 3471069684509442705
+  - rid: 3471069684509442706
+  - rid: 3471069684509442707
+  - rid: 3471069684509442708
+  - rid: 3471069684509442709
+  - rid: 3471069684509442710
+  - rid: 3471069684509442711
+  debugFieldQuads:
+  - fieldName: dye
+    mode: 1
+    colorScale: 1
+    lut:
+      serializedVersion: 2
+      key0: {r: 0, g: 0, b: 0, a: 1}
+      key1: {r: 0.45, g: 0.02, b: 0, a: 1}
+      key2: {r: 1, g: 0.35, b: 0, a: 0}
+      key3: {r: 1, g: 0.95, b: 0.55, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 19661
+      ctime2: 39321
+      ctime3: 65535
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: -1
+      m_NumColorKeys: 4
+      m_NumAlphaKeys: 2
+    hdrIntensity: 1
+  teams:
+  - name: RedBlue
+    separationRadius: 3
+    alignmentRadius: 3
+    cohesionRadius: 3
+    interGroupSeparationMultiplier: 4
+    separationWeight: 3
+    alignmentWeight: 0.8
+    cohesionWeight: 0.6
+    cruise: 6
+    turn: 4
+    minSpeed: 4
+    maxSpeed: 8
+    maxForce: 12
+    forceGain: 5
+    color:
+      serializedVersion: 2
+      key0: {r: 0, g: 1, b: 1, a: 1}
+      key1: {r: 0, g: 0, b: 1, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+  - name: YellowGreen
+    separationRadius: 3
+    alignmentRadius: 3
+    cohesionRadius: 3
+    interGroupSeparationMultiplier: 4
+    separationWeight: 3
+    alignmentWeight: 0.8
+    cohesionWeight: 0.6
+    cruise: 6
+    turn: 4
+    minSpeed: 4
+    maxSpeed: 8
+    maxForce: 12
+    forceGain: 5
+    color:
+      serializedVersion: 2
+      key0: {r: 1, g: 0.8666667, b: 0.02745098, a: 1}
+      key1: {r: 1, g: 0.03529412, b: 0, a: 1}
+      key2: {r: 0, g: 0, b: 0, a: 0}
+      key3: {r: 0, g: 0, b: 0, a: 0}
+      key4: {r: 0, g: 0, b: 0, a: 0}
+      key5: {r: 0, g: 0, b: 0, a: 0}
+      key6: {r: 0, g: 0, b: 0, a: 0}
+      key7: {r: 0, g: 0, b: 0, a: 0}
+      ctime0: 0
+      ctime1: 65535
+      ctime2: 0
+      ctime3: 0
+      ctime4: 0
+      ctime5: 0
+      ctime6: 0
+      ctime7: 0
+      atime0: 0
+      atime1: 65535
+      atime2: 0
+      atime3: 0
+      atime4: 0
+      atime5: 0
+      atime6: 0
+      atime7: 0
+      m_Mode: 0
+      m_ColorSpace: 0
+      m_NumColorKeys: 2
+      m_NumAlphaKeys: 2
+  swarmPoints:
+  - positionXZ: {x: 0, y: 0}
+    weight: 0.6
+    radius: 10
+    edge: 0.25
+  particleRenderMode: 0
+  particleSize: 0.5
+  particleColor: {r: 1, g: 1, b: 1, a: 1}
+  particleGradient:
+    serializedVersion: 2
+    key0: {r: 0, g: 0, b: 0, a: 1}
+    key1: {r: 0.45, g: 0.02, b: 0, a: 1}
+    key2: {r: 1, g: 0.35, b: 0, a: 0}
+    key3: {r: 1, g: 0.95, b: 0.55, a: 0}
+    key4: {r: 0, g: 0, b: 0, a: 0}
+    key5: {r: 0, g: 0, b: 0, a: 0}
+    key6: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0, g: 0, b: 0, a: 0}
+    ctime0: 0
+    ctime1: 19661
+    ctime2: 39321
+    ctime3: 65535
+    ctime4: 0
+    ctime5: 0
+    ctime6: 0
+    ctime7: 0
+    atime0: 0
+    atime1: 65535
+    atime2: 0
+    atime3: 0
+    atime4: 0
+    atime5: 0
+    atime6: 0
+    atime7: 0
+    m_Mode: 0
+    m_ColorSpace: -1
+    m_NumColorKeys: 4
+    m_NumAlphaKeys: 2
+  particleValueScale: 1
+  particleColorSource: 1
+  particleColorAxis: {x: 0, y: 0, z: 1}
+  particleBlendMode: 0
+  particleSoftness: 0
+  particleMinPixelSize: 0
+  mixGain: 2
+  mixResolution: 0
+  trailEnabled: 0
+  trailLifetime: 1.5
+  trailIntensity: 0.6
+  trailSizeScale: 1
+  trailTexelSize: 0.25
+  trailSampleStride: 1
+  trailPlaneY: 0
+  trailMode: 0
+  strokeWidth: 0.25
+  strokeEdge: 1
+  strokeMaxLength: 4
+  trailSettings: {fileID: 0}
+  skipDeadTeam: 1
+  showVelocityFieldQuad: 0
+  showDensityFieldQuad: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 3471069684509442685
+      type: {class: PoolSpawnPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+    - rid: 3471069684509442686
+      type: {class: DecayFieldPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        fieldName: current
+        decayRate: 0.5
+    - rid: 3471069684509442687
+      type: {class: StrokeInjectFieldPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        fieldName: current
+        gain: 3
+        pull: 0.8
+    - rid: 3471069684509442688
+      type: {class: BuildSpatialHashPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        center: {x: 0, y: 0, z: 0}
+        extents: {x: 64, y: 0, z: 32}
+        minCellSize: 1
+        wrap: 1
+        refreshInterval: 12
+        useConditionalWrap: 0
+        diagnosticUnused: 0
+    - rid: 3471069684509442689
+      type: {class: FieldNeighborCollectPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        mode: 1
+        center: {x: 0, y: 0, z: 0}
+        extents: {x: 64, y: 0, z: 32}
+        texelSize: 1
+        refreshInterval: 3
+        sortedOrder: 1
+    - rid: 3471069684509442690
+      type: {class: FieldNeighborConvolvePass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+    - rid: 3471069684509442691
+      type: {class: ClearVelocityPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+    - rid: 3471069684509442692
+      type: {class: FieldNeighborForcePass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        center: {x: 0, y: 0, z: 0}
+        extents: {x: 64, y: 0, z: 32}
+        texelSize: 1
+        repeatReadPattern: 0
+        repeatSpan: 1
+        sortedOrder: 0
+    - rid: 3471069684509442693
+      type: {class: FieldDensityPressurePass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        center: {x: 0, y: 0, z: 0}
+        extents: {x: 64, y: 0, z: 32}
+        pressureTexel: 0.16
+        weight: 1.2
+        g0: 5
+        jitter: 1
+        jitterSeed: 1
+        sortedOrder: 0
+        scatterSorted: 1
+        gridUpdateInterval: 1
+        forceInterleave: 1
+    - rid: 3471069684509442694
+      type: {class: SampleVelocityFieldPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        velocityFieldName: current
+        strength: 6
+    - rid: 3471069684509442695
+      type: {class: SwarmPointForcePass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+    - rid: 3471069684509442696
+      type: {class: TeamHeadingSteerPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+    - rid: 3471069684509442697
+      type: {class: SampleVelocityFieldPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        velocityFieldName: current
+        strength: 0
+    - rid: 3471069684509442698
+      type: {class: IntegratePass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+    - rid: 3471069684509442699
+      type: {class: BoxBoundsPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        center: {x: 0, y: 0, z: 0}
+        extents: {x: 64, y: 0, z: 32}
+        behaviour: 1
+        bounce: 0.6
+    - rid: 3471069684509442700
+      type: {class: HeadingToValuePass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+    - rid: 3471069684509442701
+      type: {class: ZoneApplyPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+    - rid: 3471069684509442702
+      type: {class: CurrentToVelocityPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        currentField: current
+        velocityField: velocity
+        targetSpeed: 6
+        response: 4
+    - rid: 3471069684509442703
+      type: {class: DivergenceFieldPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        velocityField: velocity
+        divergenceField: fluidD
+    - rid: 3471069684509442704
+      type: {class: ZeroMeanScalarPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        scalarField: fluidD
+    - rid: 3471069684509442705
+      type: {class: JacobiPhiPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        phiField: fluidPhi
+        divergenceField: fluidD
+        iterations: 40
+    - rid: 3471069684509442706
+      type: {class: SubtractPhiGradientPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        velocityField: velocity
+        phiField: fluidPhi
+    - rid: 3471069684509442707
+      type: {class: SolidWallVelocityPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        velocityField: velocity
+    - rid: 3471069684509442708
+      type: {class: AdvectVelocityFieldPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        fieldName: velocity
+        dissipationRate: 0
+    - rid: 3471069684509442709
+      type: {class: SolidWallVelocityPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        velocityField: velocity
+    - rid: 3471069684509442710
+      type: {class: StrokeInjectDyePass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        fieldName: dye
+    - rid: 3471069684509442711
+      type: {class: AdvectScalarPass, ns: , asm: Assembly-CSharp}
+      data:
+        enabled: 1
+        scalarField: dye
+        velocityField: velocity
+        dissipationRate: 0.5
+        reverse: 0
+        wrapUv: 0

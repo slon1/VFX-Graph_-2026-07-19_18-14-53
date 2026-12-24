@@ -1,0 +1,8 @@
+﻿time=2026-12-23 23:25:53
+apk=Build/mk_gameG2.apk
+sha256=F1A42331611D28934D0A44F2CFEBD3CCD018F69B6F934332EE80A2E17B780A61
+apkTime=2026-12-23 23:22:38
+apkBytes=73920061
+stamp=build=f1b7b90 dirty=1 dirtyhash=b4b653f0
+lastUpdateTime=2026-12-23 23:25:23
+low_power=0

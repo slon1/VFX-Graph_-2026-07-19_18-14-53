@@ -1,0 +1,61 @@
+﻿
+12-23 23:26:43.763 19237 19261 I Unity   : INK_G2_PAIR setup pair=0 branch=loop seed=1 center=-40,-15 tapAt=1
+12-23 23:26:43.763 19237 19261 I Unity   : INK_G2_LAUNCH pair=0 branch=loop
+12-23 23:26:43.764 19237 19261 I Unity   : INK_G2_LAUNCH pair=0 branch=loop
+12-23 23:26:45.456 19237 19261 I Unity   : INK_G2_PAIR tap pair=0 ok=1
+12-23 23:26:47.313 19237 19261 I Unity   : INK_FIRE final slot=0 flash=390 total=393
+12-23 23:26:47.314 19237 19261 I Unity   : INK_G2_PAIR done pair=0 branch=loop flash=390 total=393 kills=393 combo=Комбо ×390
+12-23 23:26:54.149 19373 19397 I Unity   : INK_G2_PAIR setup pair=0 branch=wait seed=1 center=-40,-15 tapAt=1
+12-23 23:26:54.149 19373 19397 I Unity   : INK_G2_LAUNCH pair=0 branch=wait
+12-23 23:26:54.150 19373 19397 I Unity   : INK_G2_LAUNCH pair=0 branch=wait
+12-23 23:26:55.789 19373 19397 I Unity   : INK_G2_PAIR tap pair=0 ok=1
+12-23 23:26:57.646 19373 19397 I Unity   : INK_FIRE final slot=0 flash=494 total=504
+12-23 23:26:57.647 19373 19397 I Unity   : INK_G2_PAIR done pair=0 branch=wait flash=494 total=504 kills=504 combo=Комбо ×494
+12-23 23:27:04.126 19554 19580 I Unity   : INK_G2_PAIR setup pair=1 branch=loop seed=1 center=-40,-15 tapAt=1
+12-23 23:27:04.126 19554 19580 I Unity   : INK_G2_LAUNCH pair=1 branch=loop
+12-23 23:27:04.127 19554 19580 I Unity   : INK_G2_LAUNCH pair=1 branch=loop
+12-23 23:27:05.805 19554 19580 I Unity   : INK_G2_PAIR tap pair=1 ok=1
+12-23 23:27:07.661 19554 19580 I Unity   : INK_FIRE final slot=0 flash=398 total=401
+12-23 23:27:07.662 19554 19580 I Unity   : INK_G2_PAIR done pair=1 branch=loop flash=398 total=401 kills=401 combo=Комбо ×398
+12-23 23:27:14.342 19706 19729 I Unity   : INK_G2_PAIR setup pair=1 branch=wait seed=1 center=-40,-15 tapAt=1
+12-23 23:27:14.342 19706 19729 I Unity   : INK_G2_LAUNCH pair=1 branch=wait
+12-23 23:27:14.343 19706 19729 I Unity   : INK_G2_LAUNCH pair=1 branch=wait
+12-23 23:27:16.020 19706 19729 I Unity   : INK_G2_PAIR tap pair=1 ok=1
+12-23 23:27:17.893 19706 19729 I Unity   : INK_FIRE final slot=0 flash=492 total=502
+12-23 23:27:17.894 19706 19729 I Unity   : INK_G2_PAIR done pair=1 branch=wait flash=492 total=502 kills=502 combo=Комбо ×492
+12-23 23:27:23.780 19851 19874 I Unity   : INK_G2_PAIR setup pair=2 branch=loop seed=1 center=-40,-15 tapAt=1
+12-23 23:27:23.780 19851 19874 I Unity   : INK_G2_LAUNCH pair=2 branch=loop
+12-23 23:27:23.781 19851 19874 I Unity   : INK_G2_LAUNCH pair=2 branch=loop
+12-23 23:27:25.449 19851 19874 I Unity   : INK_G2_PAIR tap pair=2 ok=1
+12-23 23:27:27.306 19851 19874 I Unity   : INK_FIRE final slot=0 flash=392 total=395
+12-23 23:27:27.307 19851 19874 I Unity   : INK_G2_PAIR done pair=2 branch=loop flash=392 total=395 kills=395 combo=Комбо ×392
+12-23 23:27:38.875 19987 20010 I Unity   : INK_G2_PAIR setup pair=2 branch=wait seed=1 center=-40,-15 tapAt=1
+12-23 23:27:38.875 19987 20010 I Unity   : INK_G2_LAUNCH pair=2 branch=wait
+12-23 23:27:38.876 19987 20010 I Unity   : INK_G2_LAUNCH pair=2 branch=wait
+12-23 23:27:40.563 19987 20010 I Unity   : INK_G2_PAIR tap pair=2 ok=1
+12-23 23:27:42.419 19987 20010 I Unity   : INK_FIRE final slot=0 flash=502 total=512
+12-23 23:27:42.420 19987 20010 I Unity   : INK_G2_PAIR done pair=2 branch=wait flash=502 total=512 kills=512 combo=Комбо ×502
+12-23 23:27:47.973 20118 20141 I Unity   : INK_G2_PAIR setup pair=3 branch=loop seed=1 center=-40,-15 tapAt=1
+12-23 23:27:47.973 20118 20141 I Unity   : INK_G2_LAUNCH pair=3 branch=loop
+12-23 23:27:47.974 20118 20141 I Unity   : INK_G2_LAUNCH pair=3 branch=loop
+12-23 23:27:49.674 20118 20141 I Unity   : INK_G2_PAIR tap pair=3 ok=1
+12-23 23:27:51.546 20118 20141 I Unity   : INK_FIRE final slot=0 flash=388 total=391
+12-23 23:27:51.548 20118 20141 I Unity   : INK_G2_PAIR done pair=3 branch=loop flash=388 total=391 kills=391 combo=Комбо ×388
+12-23 23:27:57.127 20260 20283 I Unity   : INK_G2_PAIR setup pair=3 branch=wait seed=1 center=-40,-15 tapAt=1
+12-23 23:27:57.127 20260 20283 I Unity   : INK_G2_LAUNCH pair=3 branch=wait
+12-23 23:27:57.129 20260 20283 I Unity   : INK_G2_LAUNCH pair=3 branch=wait
+12-23 23:27:58.820 20260 20283 I Unity   : INK_G2_PAIR tap pair=3 ok=1
+12-23 23:28:00.675 20260 20283 I Unity   : INK_FIRE final slot=0 flash=492 total=505
+12-23 23:28:00.676 20260 20283 I Unity   : INK_G2_PAIR done pair=3 branch=wait flash=492 total=505 kills=505 combo=Комбо ×492
+12-23 23:28:06.235 20388 20411 I Unity   : INK_G2_PAIR setup pair=4 branch=loop seed=1 center=-40,-15 tapAt=1
+12-23 23:28:06.236 20388 20411 I Unity   : INK_G2_LAUNCH pair=4 branch=loop
+12-23 23:28:06.237 20388 20411 I Unity   : INK_G2_LAUNCH pair=4 branch=loop
+12-23 23:28:07.947 20388 20411 I Unity   : INK_G2_PAIR tap pair=4 ok=1
+12-23 23:28:09.803 20388 20411 I Unity   : INK_FIRE final slot=0 flash=385 total=387
+12-23 23:28:09.804 20388 20411 I Unity   : INK_G2_PAIR done pair=4 branch=loop flash=385 total=387 kills=387 combo=Комбо ×385
+12-23 23:28:15.318 20518 20542 I Unity   : INK_G2_PAIR setup pair=4 branch=wait seed=1 center=-40,-15 tapAt=1
+12-23 23:28:15.318 20518 20542 I Unity   : INK_G2_LAUNCH pair=4 branch=wait
+12-23 23:28:15.319 20518 20542 I Unity   : INK_G2_LAUNCH pair=4 branch=wait
+12-23 23:28:16.992 20518 20542 I Unity   : INK_G2_PAIR tap pair=4 ok=1
+12-23 23:28:18.865 20518 20542 I Unity   : INK_FIRE final slot=0 flash=496 total=503
+12-23 23:28:18.867 20518 20542 I Unity   : INK_G2_PAIR done pair=4 branch=wait flash=496 total=503 kills=503 combo=Комбо ×496

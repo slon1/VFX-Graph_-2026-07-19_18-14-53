@@ -255,6 +255,7 @@ public sealed class SampleVelocityFieldPass : ParticleKernelPass
         context.Cmd.SetComputeTextureParam(Kernel.Shader, Kernel.Index, velocityReadId, field.Current);
         FieldShaderParams.Push(context.Cmd, Kernel.Shader, fieldDescriptor);
         SetFloat(context, SampleStrengthId, strength);
+        DeadSlotSkip.Push(context, Kernel.Shader, Kernel.Index);
     }
 }
 

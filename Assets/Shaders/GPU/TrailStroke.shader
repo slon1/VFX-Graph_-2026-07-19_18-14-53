@@ -46,6 +46,7 @@ Shader "M3D/TrailStroke"
             float _StrokeWidth;
             float _StrokeEdge;
             float _StrokeMaxLength;
+            float _SkipDeadTeam;
 
             static const float2 QuadOffsets[6] =
             {
@@ -104,8 +105,17 @@ Shader "M3D/TrailStroke"
                     value = DirectionToValue(velocity, _DirAxis);
                 else if (_UseLut > 0.5)
                     value = _Values[instanceID];
-                if (_UseTeams > 0.5)
+                if (_UseTeams > 0.5 || _SkipDeadTeam > 0.5)
                     team = _TeamIds[instanceID];
+                if (_SkipDeadTeam > 0.5 && team == 7u)
+                {
+                    output.positionCS = float4(2.0, 2.0, 0.0, 1.0);
+                    output.color = 0.0;
+                    output.worldXZ = 0.0;
+                    output.head = 0.0;
+                    output.tail = 0.0;
+                    return output;
+                }
 
                 output.positionCS = float4(clip, 0.0, 1.0);
                 output.color = ParticlePaletteColor(

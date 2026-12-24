@@ -24,6 +24,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Boids_Hash.unity
     guid: dd4216e3337c3234a8e825c1ae2ced57
   - enabled: 1
+    path: Assets/InkTide/Scenes/InkTide_G2_Play.unity
+    guid: ee11c3b98f37f0a4c9add1d14e0bd35d
+  - enabled: 1
     path: Assets/Scenes/Boids_Hash_test.unity
     guid: 005ae9c025e13a248a8d826957c29433
   - enabled: 1
@@ -365,5 +368,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/InkTide/Scenes/InkTide_G1b_Perf.unity
     guid: f0a06f3176db19345aebb5f0961db04d
+  - enabled: 1
+    path: Assets/InkTide/Scenes/InkTide_G2_Perf.unity
+    guid: b496ab9ed7cf9b847bc3f2e02d0f763d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

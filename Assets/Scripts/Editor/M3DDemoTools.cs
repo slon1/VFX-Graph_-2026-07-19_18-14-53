@@ -74,6 +74,7 @@ public static class M3DDemoTools
         "Assets/Shaders/GPU/Passes/FieldNeighborPasses.compute",
         "Assets/Shaders/GPU/Passes/FieldDensityPressure.compute",
         "Assets/Shaders/GPU/Passes/StrokeFieldPasses.compute",
+        "Assets/Shaders/GPU/Passes/PoolZonePasses.compute",
     };
 
     [MenuItem("Tools/M3D/Create Demo Effects")]

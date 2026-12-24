@@ -1,0 +1,1169 @@
+  mWakefulness=Awake
+--------- beginning of main
+12-24 00:33:39.364  9019  9019 V Unity   : Context Type: GameActivity
+12-24 00:33:39.365  9019  9019 D Unity   : CommandLine:  -m3d_force 1 -m3d_render 1 -m3d_maxn 48 -m3d_warmup 60 -m3d_measure 25 -m3d_autorun -m3d_quit -m3d_tag A -m3d_scene InkTide_G2_Perf -inkG2Mode fire
+12-24 00:33:39.386  9019  9087 I Unity   : UnityApplication::CreateInstance
+12-24 00:33:39.386  9019  9087 I Unity   : GameActivity Package Version '4.4.0'
+12-24 00:33:39.387  9019  9087 I Unity   : Starting Game Loop
+12-24 00:33:39.409  9019  9019 I Unity   : resumeUnity
+12-24 00:33:39.414  9019  9087 I Unity   : Handle cmd APP_CMD_START(11)
+12-24 00:33:39.416  9019  9019 I Unity   : onResume
+12-24 00:33:39.416  9019  9087 I Unity   : Handle cmd APP_CMD_RESUME(12)
+12-24 00:33:39.440  9019  9087 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-24 00:33:39.451  9019  9087 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-24 00:33:39.453  9019  9087 I Unity   : Handle cmd APP_CMD_CONTENT_RECT_CHANGED(5)
+12-24 00:33:39.455  9019  9087 I Unity   : Handle cmd APP_CMD_INIT_WINDOW(1)
+12-24 00:33:39.467  9019  9087 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-24 00:33:39.467  9019  9087 D Unity   : [UnityMemory] Configuration Parameters - Can be set up in boot.config
+12-24 00:33:39.467  9019  9087 D Unity   :     "memorysetup-temp-allocator-size-cloud-worker=32768"
+12-24 00:33:39.467  9019  9087 D Unity   :     "memorysetup-temp-allocator-size-audio-worker=65536"
+12-24 00:33:39.467  9019  9087 D Unity   :     "memorysetup-allocator-temp-initial-block-size-main=262144"
+12-24 00:33:39.467  9019  9087 D Unity   :     "memorysetup-allocator-temp-initial-block-size-worker=262144"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-remapper-allocator-initial-capacity=32768"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-temp-allocator-size-preload-manager=262144"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-temp-allocator-size-gfx=262144"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-temp-allocator-size-background-worker=32768"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-temp-allocator-size-job-worker=262144"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-bucket-allocator-granularity=16"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-bucket-allocator-bucket-count=8"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-bucket-allocator-block-size=4194304"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-bucket-allocator-block-count=1"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-main-allocator-block-size=16777216"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-thread-allocator-block-size=16777216"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-main-allocator-mimalloc-enabled=0"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-gfx-main-allocator-block-size=16777216"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-gfx-thread-allocator-block-size=16777216"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-cache-allocator-block-size=4194304"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-typetree-allocator-block-size=2097152"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-profiler-bucket-allocator-granularity=16"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-profiler-bucket-allocator-bucket-count=8"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-profiler-bucket-allocator-block-size=4194304"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-profiler-bucket-allocator-block-count=1"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-profiler-allocator-block-size=16777216"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-profiler-editor-allocator-block-size=1048576"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-temp-allocator-size-main=4194304"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-job-temp-allocator-block-size=2097152"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-job-temp-allocator-block-size-background=1048576"
+12-24 00:33:39.468  9019  9087 D Unity   :     "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+12-24 00:33:39.484  9019  9087 D Unity   : Enabling Unity systrace
+12-24 00:33:39.484  9019  9087 D Unity   : Starting Unity systrace
+12-24 00:33:39.490  9019  9019 I Unity   : windowFocusChanged: true
+12-24 00:33:39.503  9019  9087 D Unity   : [VFS] Mount /data/app/~~RQcRDQD9u49cX13viqRxbw==/com.slonInc.vfx-o_PvlyPc9_uayk0yovYtKQ==/base.apk
+12-24 00:33:39.510  9019  9087 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~RQcRDQD9u49cX13viqRxbw==/com.slonInc.vfx-o_PvlyPc9_uayk0yovYtKQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~RQcRDQD9u49cX13viqRxbw==/com.slonInc.vfx-o_PvlyPc9_uayk0yovYtKQ==/lib/arm64, /data/app/~~RQcRDQD9u49cX13viqRxbw==/com.slonInc.vfx-o_PvlyPc9_uayk0yovYtKQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+12-24 00:33:39.520  9019  9087 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7419mb
+12-24 00:33:39.520  9019  9087 I Unity   : SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf0), 4 little (mask: 0xf)
+12-24 00:33:39.520  9019  9087 I Unity   : ApplicationInfo 'com.slonInc.vfx', Version '0.1.0', Min API Level '26', Target API Level '36'
+12-24 00:33:39.520  9019  9087 I Unity   : Built from '6000.5/staging' branch, Version '6000.5.9f1 (b57deb96f08d)', Build type 'Development', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+12-24 00:33:39.520  9019  9087 I Unity   : Device Model 'samsung SM-G973F', OS 'Android OS 12 (API 31)'
+12-24 00:33:39.522  9019  9087 D Unity   : Determine if il2cpp resources need to be extracted:
+12-24 00:33:39.522  9019  9087 D Unity   :     il2cpp resources are up to date, not extracting
+12-24 00:33:39.652  9019  9087 D Unity   : CodeReloadManager initialized
+12-24 00:33:39.652  9019  9087 D Unity   : InitializeScriptEngine OK (0x76fc713f40)
+12-24 00:33:39.652  9019  9087 D Unity   : [EGL] Attaching window :0x7899cabd00
+12-24 00:33:39.653  9019  9087 D Unity   : Found 2 interfaces on host :
+12-24 00:33:39.653  9019  9087 D Unity   :  0) 10.118.192.141
+12-24 00:33:39.653  9019  9087 D Unity   :  1) 192.168.0.235
+12-24 00:33:39.653  9019  9087 D Unity   : 
+12-24 00:33:39.656  9019  9087 D Unity   : Player connection [511046294704]  Target information:
+12-24 00:33:39.656  9019  9087 D Unity   : 
+12-24 00:33:39.656  9019  9087 D Unity   : Player connection [511046294704]  * "[IP] 10.118.192.141 [Port] 55000 [Flags] 2 [Guid] 2316182302 [EditorId] 1627617497 [Version] 1048832 [Id] AndroidPlayer(11,samsung_SM-G973F@192.168.0.235) [Debug] 0 [PackageName] AndroidPlayer [ProjectName] VFX Graph_" 
+12-24 00:33:39.656  9019  9087 D Unity   : 
+12-24 00:33:39.656  9019  9087 D Unity   : Player connection [511046294704]  * "[IP] 192.168.0.235 [Port] 55000 [Flags] 2 [Guid] 2316182302 [EditorId] 1627617497 [Version] 1048832 [Id] AndroidPlayer(11,samsung_SM-G973F@192.168.0.235) [Debug] 0 [PackageName] AndroidPlayer [ProjectName] VFX Graph_" 
+12-24 00:33:39.656  9019  9087 D Unity   : 
+12-24 00:33:39.656  9019  9087 D Unity   : Player connection [511046294704] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+12-24 00:33:39.656  9019  9087 D Unity   : 
+12-24 00:33:39.668  9019  9087 D Unity   : Input System module state changed to: Initialized.
+12-24 00:33:39.673  9019  9087 D Unity   : [Physics::Module] Initialized fallback backend.
+12-24 00:33:39.673  9019  9087 D Unity   : [Physics::Module] Id: 0xdecafbad
+12-24 00:33:39.676  9019  9087 D Unity   : PlayerInitEngineNoGraphics OK
+12-24 00:33:39.676  9019  9087 I Unity   : Company Name: SlonInc
+12-24 00:33:39.676  9019  9087 I Unity   : Product Name: VFX Graph_
+12-24 00:33:39.676  9019  9087 D Unity   : AndroidGraphics::Startup window =  0x7899cabd00
+12-24 00:33:39.676  9019  9087 D Unity   : [EGL] Attaching window :0x7899cabd00
+12-24 00:33:39.680  9019  9087 D Unity   : [Subsystems] Discovering subsystems at path /data/app/~~RQcRDQD9u49cX13viqRxbw==/com.slonInc.vfx-o_PvlyPc9_uayk0yovYtKQ==/base.apk/assets/bin/Data/UnitySubsystems
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: count=10
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_debug_report [enabled=1, external=0]
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_swapchain_colorspace [enabled=1, external=0]
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_android_surface [enabled=1, external=0]
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_device_group_creation [enabled=0, external=0]
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence_capabilities [enabled=1, external=0]
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory_capabilities [enabled=1, external=0]
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore_capabilities [enabled=1, external=0]
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_physical_device_properties2 [enabled=1, external=0]
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_surface_capabilities2 [enabled=0, external=0]
+12-24 00:33:39.682  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_surface [enabled=1, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] SelectPhysicalDevice requestedDeviceIndex=-1 xrDevice=0x0
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] Physical Device 0x77f9c9a0f8 [0]: "Mali-G76" deviceType=1 vendorID=13b5 deviceID=72110000
+12-24 00:33:39.707  9019  9087 D Unity   : [VULKAN] Android Device Info:
+12-24 00:33:39.707  9019  9087 D Unity   : {"Vendor": "ARM","Device Name": "Mali-G76","Brand": "samsung","Product Name": "beyond1lteeea","Android OS Version": "12","Vulkan API Version": "Variant: 0 major.minor.patch:1.1.177","Driver Version": "134221824"}
+12-24 00:33:39.707  9019  9087 D Unity   : Vulkan detection: 2
+12-24 00:33:39.707  9019  9087 D Unity   : GfxDevice: creating device client; kGfxThreadingModeThreaded
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: count=10
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_debug_report [enabled=1, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_swapchain_colorspace [enabled=1, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_android_surface [enabled=1, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_device_group_creation [enabled=0, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence_capabilities [enabled=1, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory_capabilities [enabled=1, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore_capabilities [enabled=1, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_physical_device_properties2 [enabled=1, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_surface_capabilities2 [enabled=0, external=0]
+12-24 00:33:39.707  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_surface [enabled=1, external=0]
+12-24 00:33:39.731  9019  9087 D Unity   : [Vulkan init] SelectPhysicalDevice requestedDeviceIndex=-1 xrDevice=0x0
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] Physical Device 0x77f9c9a0f8 [0]: "Mali-G76" deviceType=1 vendorID=13b5 deviceID=72110000
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] Selected physical device 0x77f9c9a0f8
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] Graphics queue count=1
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: count=66
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_ANDROID_external_memory_android_hardware_buffer [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_4444_formats [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_astc_decode_mode [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_calibrated_timestamps [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_custom_border_color [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_device_memory_report [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_external_memory_dma_buf [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_global_priority [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_hdr_metadata [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_host_query_reset [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_image_drm_format_modifier [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_image_robustness [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_index_type_uint8 [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_inline_uniform_block [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_line_rasterization [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_provoking_vertex [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_queue_family_foreign [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_scalar_block_layout [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_separate_stencil_usage [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_shader_subgroup_ballot [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_shader_subgroup_vote [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_subgroup_size_control [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_texture_compression_astc_hdr [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_EXT_transform_feedback [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_GOOGLE_display_timing [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_16bit_storage [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_8bit_storage [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_bind_memory2 [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_buffer_device_address [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_create_renderpass2 [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_dedicated_allocation [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_depth_stencil_resolve [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_descriptor_update_template [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_device_group [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_driver_properties [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_fence_fd [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_memory_fd [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_external_semaphore_fd [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_get_memory_requirements2 [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_image_format_list [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_imageless_framebuffer [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_incremental_present [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_maintenance1 [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_maintenance2 [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_maintenance3 [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_multiview [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_relaxed_block_layout [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_sampler_mirror_clamp_to_edge [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_sampler_ycbcr_conversion [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_separate_depth_stencil_layouts [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_draw_parameters [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_float16_int8 [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_float_controls [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_non_semantic_info [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_shader_subgroup_extended_types [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_shared_presentable_image [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_spirv_1_4 [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_storage_buffer_storage_class [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_swapchain [enabled=1, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_timeline_semaphore [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_uniform_buffer_standard_layout [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_variable_pointers [enabled=0, external=0]
+12-24 00:33:39.732  9019  9087 D Unity   : [Vulkan init] extensions: name=VK_KHR_vulkan_memory_model [enabled=0, external=0]
+12-24 00:33:39.738  9019  9087 D Unity   : Vulkan API version 1.1.0 (1.1.177 supported by driver, 1.1.0 requested)
+12-24 00:33:39.738  9019  9087 D Unity   : Vulkan vendor=[ARM] id=[13b5]
+12-24 00:33:39.738  9019  9087 D Unity   : Vulkan renderer=[Mali-G76] id=[72110000]
+12-24 00:33:39.738  9019  9087 D Unity   : Vulkan device type 1
+12-24 00:33:39.738  9019  9087 D Unity   : Vulkan driverversion=[32.1.0 (0x08001000)] uint=[134221824]
+12-24 00:33:39.738  9019  9087 D Unity   : Vulkan driverLibraryString=[Mali-G76 (9), v1.r32p1-01bet2-mbs2v39_0.131801e953429f661ecce1d5e1d2b3ef]
+12-24 00:33:39.738  9019  9087 D Unity   : VK use pretransform: 1
+12-24 00:33:39.746  9019  9087 D Unity   : Vulkan PSO: Cache data successfully loaded [size=399951,path=/storage/emulated/0/Android/data/com.slonInc.vfx/cache/vulkan_pso_cache.bin]
+12-24 00:33:39.750  9019  9087 D Unity   : [EGL] Attaching window :0x0
+12-24 00:33:39.750  9019  9087 D Unity   : AndroidDisplayManagerVulkan::AttachWindow(0x7899cabd00, 0)
+12-24 00:33:39.751  9019  9087 D Unity   : InitializeOrResetSwapChain 1520x720 hdr=0 samples=0
+12-24 00:33:39.785  9019  9087 D Unity   : AndroidDisplayManagerVulkan::AttachWindow(0x7899cabd00, 0)
+12-24 00:33:39.785  9019  9087 D Unity   : Initialize engine version: 6000.5.9f1 (b57deb96f08d)
+12-24 00:33:39.971  9019  9087 D Unity   : [Physics::Module] Selected backend.
+12-24 00:33:39.971  9019  9087 D Unity   : [Physics::Module] Name: PhysX
+12-24 00:33:39.971  9019  9087 D Unity   : [Physics::Module] Id: 0xf2b8ea05
+12-24 00:33:39.971  9019  9087 D Unity   : [Physics::Module] SDK Version: 4.1.2
+12-24 00:33:39.971  9019  9087 D Unity   : [Physics::Module] Integration Version: 1.0.0
+12-24 00:33:39.971  9019  9087 D Unity   : [Physics::Module] Threading Mode: Multi-Threaded
+12-24 00:33:40.147  9019  9087 D Unity   : PlayerInitEngineGraphics OK
+12-24 00:33:40.186  9019  9087 I Unity   :     HasWindow = 1, HasFocus = 0
+12-24 00:33:40.186  9019  9087 I Unity   : Handle cmd APP_CMD_WINDOW_RESIZED(3)
+12-24 00:33:40.186  9019  9087 D Unity   : NativeWindow resized 1520x720
+12-24 00:33:40.187  9019  9087 I Unity   : Handle cmd APP_CMD_WINDOW_REDRAW_NEEDED(4)
+12-24 00:33:40.187  9019  9087 I Unity   : Handle cmd APP_CMD_GAINED_FOCUS(7)
+12-24 00:33:40.187  9019  9087 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-24 00:33:40.191  9019  9087 D Unity   : InitializeOrResetSwapChain 1520x720 hdr=0 samples=0
+12-24 00:33:42.280  9019  9087 D Unity   : UnloadTime: 2.809000 ms
+12-24 00:33:42.297  9019  9087 D Unity   : UUID: 3144b8c8dd9ea690 => 67c60be0ba82f0c8accba300f5f2a120
+12-24 00:33:42.512  9019  9087 I Unity   : SimulationWorld: effect 'Boids_hash100k' ready (100000 points, 1 fields, source 'Swarm', 8 passes).
+12-24 00:33:42.512  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:42.512  9019  9087 I Unity   : SimulationWorld:Build()
+12-24 00:33:42.512  9019  9087 I Unity   : 
+12-24 00:33:42.530  9019  9142 D Unity   : Unloading 9 Unused Serialized files (Serialized files now loaded: 0)
+12-24 00:33:42.534  9019  9087 D Unity   : UnloadTime: 3.687115 ms
+12-24 00:33:42.544  9019  9087 I Unity   : SimulationWorld: effect 'InkTide_G2_Perf' ready (10000 points, 5 fields, source 'Swarm', 27 passes).
+12-24 00:33:42.544  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:42.544  9019  9087 I Unity   : SimulationWorld:Build()
+12-24 00:33:42.544  9019  9087 I Unity   : 
+12-24 00:33:42.544  9019  9087 I Unity   : M3D_GPUCAPS device=samsung SM-G973F Android OS 12 / API-31 (SP1A.210812.016/G973FXXSGHWC2) api=Vulkan format=RGBA16F sample=1 linear=1 render=1 blend=1 loadstore=1
+12-24 00:33:42.544  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:42.544  9019  9087 I Unity   : FPSDisplay:LogGpuCaps()
+12-24 00:33:42.544  9019  9087 I Unity   : FPSDisplay:Awake()
+12-24 00:33:42.544  9019  9087 I Unity   : 
+12-24 00:33:42.545  9019  9087 I Unity   : M3D_GPUCAPS device=samsung SM-G973F Android OS 12 / API-31 (SP1A.210812.016/G973FXXSGHWC2) api=Vulkan format=RGBA32F sample=1 linear=1 render=1 blend=0 loadstore=1
+12-24 00:33:42.545  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:42.545  9019  9087 I Unity   : FPSDisplay:LogGpuCaps()
+12-24 00:33:42.545  9019  9087 I Unity   : FPSDisplay:Awake()
+12-24 00:33:42.545  9019  9087 I Unity   : 
+12-24 00:33:42.545  9019  9087 I Unity   : M3D_GPUCAPS device=samsung SM-G973F Android OS 12 / API-31 (SP1A.210812.016/G973FXXSGHWC2) api=Vulkan format=RG16F sample=1 linear=1 render=1 blend=1 loadstore=1
+12-24 00:33:42.545  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:42.545  9019  9087 I Unity   : FPSDisplay:LogGpuCaps()
+12-24 00:33:42.545  9019  9087 I Unity   : FPSDisplay:Awake()
+12-24 00:33:42.545  9019  9087 I Unity   : 
+12-24 00:33:42.545  9019  9087 I Unity   : M3D_GPUCAPS device=samsung SM-G973F Android OS 12 / API-31 (SP1A.210812.016/G973FXXSGHWC2) api=Vulkan format=RG32F sample=1 linear=1 render=1 blend=0 loadstore=1
+12-24 00:33:42.545  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:42.545  9019  9087 I Unity   : FPSDisplay:LogGpuCaps()
+12-24 00:33:42.545  9019  9087 I Unity   : FPSDisplay:Awake()
+12-24 00:33:42.545  9019  9087 I Unity   : 
+12-24 00:33:42.560  9019  9087 D Unity   : Unloading 10 unused Assets / (4.8 KB). Loaded Objects now: 1886.
+12-24 00:33:42.560  9019  9087 D Unity   : Memory consumption went from 70.9 MB to 70.9 MB.
+12-24 00:33:42.560  9019  9087 D Unity   : Total: 8.185577 ms (FindLiveObjects: 0.114808 ms CreateObjectMapping: 0.206500 ms MarkObjects: 7.759846 ms  DeleteObjects: 0.103154 ms)
+12-24 00:33:42.560  9019  9087 D Unity   : 
+12-24 00:33:42.562  9019  9087 D Unity   : Using NDK Choreographer.
+12-24 00:33:42.585  9019  9087 D Unity   : Stopping Unity systrace
+12-24 00:33:42.587  9019  9087 I Unity   : INK_G2_FIRE warmup=8,0 center=0,0
+12-24 00:33:42.587  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:42.587  9019  9087 I Unity   : InkG2PerfDriver:Start()
+12-24 00:33:42.587  9019  9087 I Unity   : 
+12-24 00:33:42.596  9019  9087 I Unity   : M3D_PERF_INFO device=samsung SM-G973F api=Vulkan gpu=Mali-G76 screen=1520x720 unity=6000.5.9f1 applied=1 dirtyhash=b4b653f0 scene=InkTide_G2_Perf camera=22.5 build=f1b7b90 dirty=1 powersave=0 battery=100 charging=0 tag=A args=force=1,render=1,maxn=48,warmup=60,measure=25,autorun=1,quit=1,tag=A,scene=InkTide_G2_Perf devbuild=1 walk=na
+12-24 00:33:42.596  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:42.596  9019  9087 I Unity   : FPSDisplay:LogDeviceInfo(Boolean)
+12-24 00:33:42.596  9019  9087 I Unity   : FPSDisplay:AdvanceArgs(Single)
+12-24 00:33:42.596  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:33:42.596  9019  9087 I Unity   : 
+12-24 00:33:42.715  9019  9134 W Unity   : Vulkan: Shader requires a compute buffer "_Positions", but none provided. Skipping draw calls to avoid crashing.
+12-24 00:33:42.715  9019  9134 W Unity   : Vulkan: Shader requires a compute buffer "_TeamIds", but none provided. Skipping draw calls to avoid crashing.
+12-24 00:33:42.715  9019  9134 W Unity   : Vulkan: Shader requires a compute buffer "_Values", but none provided. Skipping draw calls to avoid crashing.
+12-24 00:33:42.715  9019  9134 W Unity   : Vulkan: Shader requires a compute buffer "_Velocities", but none provided. Skipping draw calls to avoid crashing.
+12-24 00:33:52.183  9019  9087 I Unity   : INK_G2_FIRE tap cycle=0 ok=1
+12-24 00:33:52.183  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:52.183  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:33:52.183  9019  9087 I Unity   : 
+12-24 00:33:52.200  9019  9087 E Unity   : Can't add component because class 'CapsuleCollider' doesn't exist!
+12-24 00:33:52.200  9019  9087 E Unity   : UnityEngine.GameObject:CreatePrimitive(PrimitiveType)
+12-24 00:33:52.200  9019  9087 E Unity   : InkFireVisual:Ensure()
+12-24 00:33:52.200  9019  9087 E Unity   : InkFireVisual:Show(Vector2, Single, Single, Boolean, Boolean)
+12-24 00:33:52.200  9019  9087 E Unity   : InkFireController:Update()
+12-24 00:33:52.200  9019  9087 E Unity   : 
+12-24 00:33:52.200  9019  9087 E Unity   : [./Runtime/Misc/GameObjectUtility.cpp line -54817600]
+12-24 00:33:52.200  9019  9087 E Unity   : 
+12-24 00:33:52.587  9019  9087 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=1 render=1 debug=na phase=WARMUP t=10.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=17.9 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 00:33:52.587  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:52.587  9019  9087 I Unity   : FPSDisplay:WriteLog()
+12-24 00:33:52.587  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:33:52.587  9019  9087 I Unity   : 
+12-24 00:33:52.617  9019  9087 I Unity   : INK_FIRE slot=0 flash=14 total=14
+12-24 00:33:52.617  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:52.617  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:33:52.617  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:33:52.617  9019  9087 I Unity   : 
+12-24 00:33:53.989  9019  9087 I Unity   : INK_G2_FIRE refill cycle=0 liveBefore=9982 deadBefore=18 queued=1
+12-24 00:33:53.989  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:53.989  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:33:53.989  9019  9087 I Unity   : 
+12-24 00:33:54.055  9019  9087 I Unity   : INK_FIRE final slot=0 flash=14 total=18
+12-24 00:33:54.055  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:54.055  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:33:54.055  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:33:54.055  9019  9087 I Unity   : 
+12-24 00:33:54.056  9019  9087 I Unity   : INK_REFILL live=9982 need=18 queued=1
+12-24 00:33:54.056  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:54.056  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:33:54.056  9019  9087 I Unity   : 
+12-24 00:33:54.121  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=0 liveBefore=9982 liveAfter=10000 spawned=18 dead=0
+12-24 00:33:54.121  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:54.121  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:33:54.121  9019  9087 I Unity   : 
+12-24 00:33:54.189  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=1 live=10000 dead=0 zones=0 kills=18 marked=0
+12-24 00:33:54.189  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:54.189  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:33:54.189  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:33:54.189  9019  9087 I Unity   : 
+12-24 00:33:55.192  9019  9087 I Unity   : INK_G2_FIRE tap cycle=1 ok=1
+12-24 00:33:55.192  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:55.192  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:33:55.192  9019  9087 I Unity   : 
+12-24 00:33:56.998  9019  9087 I Unity   : INK_G2_FIRE refill cycle=1 liveBefore=9984 deadBefore=16 queued=1
+12-24 00:33:56.998  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:56.998  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:33:56.998  9019  9087 I Unity   : 
+12-24 00:33:57.048  9019  9087 I Unity   : INK_FIRE slot=0 flash=6 total=16
+12-24 00:33:57.048  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:57.048  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:33:57.048  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:33:57.048  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:33:57.048  9019  9087 I Unity   : 
+12-24 00:33:57.048  9019  9087 I Unity   : INK_FIRE final slot=0 flash=6 total=16
+12-24 00:33:57.048  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:57.048  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:33:57.048  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:33:57.048  9019  9087 I Unity   : 
+12-24 00:33:57.049  9019  9087 I Unity   : INK_REFILL live=9984 need=16 queued=1
+12-24 00:33:57.049  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:57.049  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:33:57.049  9019  9087 I Unity   : 
+12-24 00:33:57.131  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=1 liveBefore=9984 liveAfter=10000 spawned=16 dead=0
+12-24 00:33:57.131  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:57.131  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:33:57.131  9019  9087 I Unity   : 
+12-24 00:33:57.199  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=2 live=10000 dead=0 zones=0 kills=34 marked=0
+12-24 00:33:57.199  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:57.199  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:33:57.199  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:33:57.199  9019  9087 I Unity   : 
+12-24 00:33:58.186  9019  9087 I Unity   : INK_G2_FIRE tap cycle=2 ok=1
+12-24 00:33:58.186  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:58.186  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:33:58.186  9019  9087 I Unity   : 
+12-24 00:33:59.991  9019  9087 I Unity   : INK_G2_FIRE refill cycle=2 liveBefore=9991 deadBefore=9 queued=1
+12-24 00:33:59.991  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:33:59.991  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:33:59.991  9019  9087 I Unity   : 
+12-24 00:34:00.057  9019  9087 I Unity   : INK_FIRE slot=0 flash=0 total=9
+12-24 00:34:00.057  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:00.057  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:00.057  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:00.057  9019  9087 I Unity   : 
+12-24 00:34:00.057  9019  9087 I Unity   : INK_FIRE final slot=0 flash=0 total=9
+12-24 00:34:00.057  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:00.057  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:00.057  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:00.057  9019  9087 I Unity   : 
+12-24 00:34:00.058  9019  9087 I Unity   : INK_REFILL live=9991 need=9 queued=1
+12-24 00:34:00.058  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:00.058  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:00.058  9019  9087 I Unity   : 
+12-24 00:34:00.175  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=2 liveBefore=9991 liveAfter=10000 spawned=9 dead=0
+12-24 00:34:00.175  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:00.175  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:00.175  9019  9087 I Unity   : 
+12-24 00:34:00.191  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=3 live=10000 dead=0 zones=0 kills=43 marked=0
+12-24 00:34:00.191  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:00.191  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:00.191  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:00.191  9019  9087 I Unity   : 
+12-24 00:34:01.195  9019  9087 I Unity   : INK_G2_FIRE tap cycle=3 ok=1
+12-24 00:34:01.195  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:01.195  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:01.195  9019  9087 I Unity   : 
+12-24 00:34:02.584  9019  9087 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=1 render=1 debug=na phase=WARMUP t=20.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=17.9/16.8 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 00:34:02.584  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:02.584  9019  9087 I Unity   : FPSDisplay:WriteLog()
+12-24 00:34:02.584  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:34:02.584  9019  9087 I Unity   : 
+12-24 00:34:03.000  9019  9087 I Unity   : INK_G2_FIRE refill cycle=3 liveBefore=9996 deadBefore=4 queued=1
+12-24 00:34:03.000  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:03.000  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:03.000  9019  9087 I Unity   : 
+12-24 00:34:03.049  9019  9087 I Unity   : INK_FIRE slot=0 flash=0 total=4
+12-24 00:34:03.049  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:03.049  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:03.049  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:03.049  9019  9087 I Unity   : 
+12-24 00:34:03.050  9019  9087 I Unity   : INK_FIRE final slot=0 flash=0 total=4
+12-24 00:34:03.050  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:03.050  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:03.050  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:03.050  9019  9087 I Unity   : 
+12-24 00:34:03.051  9019  9087 I Unity   : INK_REFILL live=9996 need=4 queued=1
+12-24 00:34:03.051  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:03.051  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:03.051  9019  9087 I Unity   : 
+12-24 00:34:03.167  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=3 liveBefore=9996 liveAfter=10000 spawned=4 dead=0
+12-24 00:34:03.167  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:03.167  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:03.167  9019  9087 I Unity   : 
+12-24 00:34:03.184  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=4 live=10000 dead=0 zones=0 kills=47 marked=0
+12-24 00:34:03.184  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:03.184  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:03.184  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:03.184  9019  9087 I Unity   : 
+12-24 00:34:04.186  9019  9087 I Unity   : INK_G2_FIRE tap cycle=4 ok=1
+12-24 00:34:04.186  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:04.186  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:04.186  9019  9087 I Unity   : 
+12-24 00:34:05.992  9019  9087 I Unity   : INK_G2_FIRE refill cycle=4 liveBefore=9998 deadBefore=2 queued=1
+12-24 00:34:05.992  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:05.992  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:05.992  9019  9087 I Unity   : 
+12-24 00:34:06.042  9019  9087 I Unity   : INK_FIRE slot=0 flash=0 total=2
+12-24 00:34:06.042  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:06.042  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:06.042  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:06.042  9019  9087 I Unity   : 
+12-24 00:34:06.043  9019  9087 I Unity   : INK_FIRE final slot=0 flash=0 total=2
+12-24 00:34:06.043  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:06.043  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:06.043  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:06.043  9019  9087 I Unity   : 
+12-24 00:34:06.043  9019  9087 I Unity   : INK_REFILL live=9998 need=2 queued=1
+12-24 00:34:06.043  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:06.043  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:06.043  9019  9087 I Unity   : 
+12-24 00:34:06.161  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=4 liveBefore=9998 liveAfter=10000 spawned=2 dead=0
+12-24 00:34:06.161  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:06.161  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:06.161  9019  9087 I Unity   : 
+12-24 00:34:06.194  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=5 live=10000 dead=0 zones=0 kills=49 marked=0
+12-24 00:34:06.194  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:06.194  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:06.194  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:06.194  9019  9087 I Unity   : 
+12-24 00:34:07.196  9019  9087 I Unity   : INK_G2_FIRE tap cycle=5 ok=1
+12-24 00:34:07.196  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:07.196  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:07.196  9019  9087 I Unity   : 
+12-24 00:34:09.001  9019  9087 I Unity   : INK_G2_FIRE refill cycle=5 liveBefore=9997 deadBefore=3 queued=1
+12-24 00:34:09.001  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:09.001  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:09.001  9019  9087 I Unity   : 
+12-24 00:34:09.051  9019  9087 I Unity   : INK_FIRE slot=0 flash=0 total=3
+12-24 00:34:09.051  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:09.051  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:09.051  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:09.051  9019  9087 I Unity   : 
+12-24 00:34:09.052  9019  9087 I Unity   : INK_FIRE final slot=0 flash=0 total=3
+12-24 00:34:09.052  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:09.052  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:09.052  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:09.052  9019  9087 I Unity   : 
+12-24 00:34:09.053  9019  9087 I Unity   : INK_REFILL live=9997 need=3 queued=1
+12-24 00:34:09.053  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:09.053  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:09.053  9019  9087 I Unity   : 
+12-24 00:34:09.135  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=5 liveBefore=9997 liveAfter=10000 spawned=3 dead=0
+12-24 00:34:09.135  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:09.135  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:09.135  9019  9087 I Unity   : 
+12-24 00:34:09.185  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=6 live=10000 dead=0 zones=0 kills=52 marked=0
+12-24 00:34:09.185  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:09.185  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:09.185  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:09.185  9019  9087 I Unity   : 
+12-24 00:34:10.188  9019  9087 I Unity   : INK_G2_FIRE tap cycle=6 ok=1
+12-24 00:34:10.188  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:10.188  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:10.188  9019  9087 I Unity   : 
+12-24 00:34:11.995  9019  9087 I Unity   : INK_G2_FIRE refill cycle=6 liveBefore=9997 deadBefore=3 queued=1
+12-24 00:34:11.995  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:11.995  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:11.995  9019  9087 I Unity   : 
+12-24 00:34:12.061  9019  9087 I Unity   : INK_FIRE slot=0 flash=1 total=3
+12-24 00:34:12.061  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:12.061  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:12.061  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:12.061  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:12.061  9019  9087 I Unity   : 
+12-24 00:34:12.062  9019  9087 I Unity   : INK_FIRE final slot=0 flash=1 total=3
+12-24 00:34:12.062  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:12.062  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:12.062  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:12.062  9019  9087 I Unity   : 
+12-24 00:34:12.062  9019  9087 I Unity   : INK_REFILL live=9997 need=3 queued=1
+12-24 00:34:12.062  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:12.062  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:12.062  9019  9087 I Unity   : 
+12-24 00:34:12.195  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=6 liveBefore=9997 liveAfter=10000 spawned=3 dead=0
+12-24 00:34:12.195  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:12.195  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:12.195  9019  9087 I Unity   : 
+12-24 00:34:12.197  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=7 live=10000 dead=0 zones=0 kills=55 marked=0
+12-24 00:34:12.197  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:12.197  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:12.197  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:12.197  9019  9087 I Unity   : 
+12-24 00:34:12.583  9019  9087 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=1 render=1 debug=na phase=WARMUP t=30.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=17.9/16.8/16.7 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 00:34:12.583  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:12.583  9019  9087 I Unity   : FPSDisplay:WriteLog()
+12-24 00:34:12.583  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:34:12.583  9019  9087 I Unity   : 
+12-24 00:34:13.198  9019  9087 I Unity   : INK_G2_FIRE tap cycle=7 ok=1
+12-24 00:34:13.198  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:13.198  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:13.198  9019  9087 I Unity   : 
+12-24 00:34:15.004  9019  9087 I Unity   : INK_G2_FIRE refill cycle=7 liveBefore=9893 deadBefore=107 queued=1
+12-24 00:34:15.004  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:15.004  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:15.004  9019  9087 I Unity   : 
+12-24 00:34:15.071  9019  9087 I Unity   : INK_FIRE slot=0 flash=41 total=107
+12-24 00:34:15.071  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:15.071  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:15.071  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:15.071  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:15.071  9019  9087 I Unity   : 
+12-24 00:34:15.072  9019  9087 I Unity   : INK_FIRE final slot=0 flash=41 total=107
+12-24 00:34:15.072  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:15.072  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:15.072  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:15.072  9019  9087 I Unity   : 
+12-24 00:34:15.072  9019  9087 I Unity   : INK_REFILL live=9893 need=107 queued=1
+12-24 00:34:15.072  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:15.072  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:15.072  9019  9087 I Unity   : 
+12-24 00:34:15.187  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=7 liveBefore=9893 liveAfter=10000 spawned=107 dead=0
+12-24 00:34:15.187  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:15.187  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:15.187  9019  9087 I Unity   : 
+12-24 00:34:15.189  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=8 live=10000 dead=0 zones=0 kills=162 marked=0
+12-24 00:34:15.189  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:15.189  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:15.189  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:15.189  9019  9087 I Unity   : 
+12-24 00:34:16.191  9019  9087 I Unity   : INK_G2_FIRE tap cycle=8 ok=1
+12-24 00:34:16.191  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:16.191  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:16.191  9019  9087 I Unity   : 
+12-24 00:34:17.997  9019  9087 I Unity   : INK_G2_FIRE refill cycle=8 liveBefore=9926 deadBefore=74 queued=1
+12-24 00:34:17.997  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:17.997  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:17.997  9019  9087 I Unity   : 
+12-24 00:34:18.047  9019  9087 I Unity   : INK_FIRE slot=0 flash=2 total=74
+12-24 00:34:18.047  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:18.047  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:18.047  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:18.047  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:18.047  9019  9087 I Unity   : 
+12-24 00:34:18.048  9019  9087 I Unity   : INK_FIRE final slot=0 flash=2 total=74
+12-24 00:34:18.048  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:18.048  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:18.048  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:18.048  9019  9087 I Unity   : 
+12-24 00:34:18.049  9019  9087 I Unity   : INK_REFILL live=9926 need=74 queued=1
+12-24 00:34:18.049  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:18.049  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:18.049  9019  9087 I Unity   : 
+12-24 00:34:18.180  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=8 liveBefore=9926 liveAfter=10000 spawned=74 dead=0
+12-24 00:34:18.180  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:18.180  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:18.180  9019  9087 I Unity   : 
+12-24 00:34:18.197  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=9 live=10000 dead=0 zones=0 kills=236 marked=0
+12-24 00:34:18.197  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:18.197  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:18.197  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:18.197  9019  9087 I Unity   : 
+12-24 00:34:19.184  9019  9087 I Unity   : INK_G2_FIRE tap cycle=9 ok=1
+12-24 00:34:19.184  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:19.184  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:19.184  9019  9087 I Unity   : 
+12-24 00:34:20.989  9019  9087 I Unity   : INK_G2_FIRE refill cycle=9 liveBefore=9952 deadBefore=48 queued=1
+12-24 00:34:20.989  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:20.989  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:20.989  9019  9087 I Unity   : 
+12-24 00:34:21.056  9019  9087 I Unity   : INK_FIRE slot=0 flash=15 total=48
+12-24 00:34:21.056  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:21.056  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:21.056  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:21.056  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:21.056  9019  9087 I Unity   : 
+12-24 00:34:21.057  9019  9087 I Unity   : INK_FIRE final slot=0 flash=15 total=48
+12-24 00:34:21.057  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:21.057  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:21.057  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:21.057  9019  9087 I Unity   : 
+12-24 00:34:21.057  9019  9087 I Unity   : INK_REFILL live=9952 need=48 queued=1
+12-24 00:34:21.057  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:21.057  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:21.057  9019  9087 I Unity   : 
+12-24 00:34:21.123  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=9 liveBefore=9952 liveAfter=10000 spawned=48 dead=0
+12-24 00:34:21.123  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:21.123  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:21.123  9019  9087 I Unity   : 
+12-24 00:34:21.191  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=10 live=10000 dead=0 zones=0 kills=284 marked=0
+12-24 00:34:21.191  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:21.191  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:21.191  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:21.191  9019  9087 I Unity   : 
+12-24 00:34:22.193  9019  9087 I Unity   : INK_G2_FIRE tap cycle=10 ok=1
+12-24 00:34:22.193  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:22.193  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:22.193  9019  9087 I Unity   : 
+12-24 00:34:22.579  9019  9087 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=1 render=1 debug=na phase=WARMUP t=40.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=17.9/16.8/16.7/16.7 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 00:34:22.579  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:22.579  9019  9087 I Unity   : FPSDisplay:WriteLog()
+12-24 00:34:22.579  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:34:22.579  9019  9087 I Unity   : 
+12-24 00:34:23.999  9019  9087 I Unity   : INK_G2_FIRE refill cycle=10 liveBefore=9929 deadBefore=71 queued=1
+12-24 00:34:23.999  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:23.999  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:23.999  9019  9087 I Unity   : 
+12-24 00:34:24.065  9019  9087 I Unity   : INK_FIRE slot=0 flash=16 total=71
+12-24 00:34:24.065  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:24.065  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:24.065  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:24.065  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:24.065  9019  9087 I Unity   : 
+12-24 00:34:24.066  9019  9087 I Unity   : INK_FIRE final slot=0 flash=16 total=71
+12-24 00:34:24.066  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:24.066  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:24.066  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:24.066  9019  9087 I Unity   : 
+12-24 00:34:24.067  9019  9087 I Unity   : INK_REFILL live=9929 need=71 queued=1
+12-24 00:34:24.067  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:24.067  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:24.067  9019  9087 I Unity   : 
+12-24 00:34:24.149  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=10 liveBefore=9929 liveAfter=10000 spawned=71 dead=0
+12-24 00:34:24.149  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:24.149  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:24.149  9019  9087 I Unity   : 
+12-24 00:34:24.182  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=11 live=10000 dead=0 zones=0 kills=355 marked=0
+12-24 00:34:24.182  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:24.182  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:24.182  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:24.182  9019  9087 I Unity   : 
+12-24 00:34:25.186  9019  9087 I Unity   : INK_G2_FIRE tap cycle=11 ok=1
+12-24 00:34:25.186  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:25.186  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:25.186  9019  9087 I Unity   : 
+12-24 00:34:26.991  9019  9087 I Unity   : INK_G2_FIRE refill cycle=11 liveBefore=9962 deadBefore=38 queued=1
+12-24 00:34:26.991  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:26.991  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:26.991  9019  9087 I Unity   : 
+12-24 00:34:27.060  9019  9087 I Unity   : INK_FIRE slot=0 flash=2 total=38
+12-24 00:34:27.060  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:27.060  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:27.060  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:27.060  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:27.060  9019  9087 I Unity   : 
+12-24 00:34:27.061  9019  9087 I Unity   : INK_FIRE final slot=0 flash=2 total=38
+12-24 00:34:27.061  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:27.061  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:27.061  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:27.061  9019  9087 I Unity   : 
+12-24 00:34:27.061  9019  9087 I Unity   : INK_REFILL live=9962 need=38 queued=1
+12-24 00:34:27.061  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:27.061  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:27.061  9019  9087 I Unity   : 
+12-24 00:34:27.159  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=11 liveBefore=9962 liveAfter=10000 spawned=38 dead=0
+12-24 00:34:27.159  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:27.159  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:27.159  9019  9087 I Unity   : 
+12-24 00:34:27.195  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=12 live=10000 dead=0 zones=0 kills=393 marked=0
+12-24 00:34:27.195  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:27.195  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:27.195  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:27.195  9019  9087 I Unity   : 
+12-24 00:34:28.195  9019  9087 I Unity   : INK_G2_FIRE tap cycle=12 ok=1
+12-24 00:34:28.195  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:28.195  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:28.195  9019  9087 I Unity   : 
+12-24 00:34:30.001  9019  9087 I Unity   : INK_G2_FIRE refill cycle=12 liveBefore=9975 deadBefore=25 queued=1
+12-24 00:34:30.001  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:30.001  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:30.001  9019  9087 I Unity   : 
+12-24 00:34:30.050  9019  9087 I Unity   : INK_FIRE slot=0 flash=8 total=25
+12-24 00:34:30.050  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:30.050  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:30.050  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:30.050  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:30.050  9019  9087 I Unity   : 
+12-24 00:34:30.051  9019  9087 I Unity   : INK_FIRE final slot=0 flash=8 total=25
+12-24 00:34:30.051  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:30.051  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:30.051  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:30.051  9019  9087 I Unity   : 
+12-24 00:34:30.051  9019  9087 I Unity   : INK_REFILL live=9975 need=25 queued=1
+12-24 00:34:30.051  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:30.051  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:30.051  9019  9087 I Unity   : 
+12-24 00:34:30.167  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=12 liveBefore=9975 liveAfter=10000 spawned=25 dead=0
+12-24 00:34:30.167  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:30.167  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:30.167  9019  9087 I Unity   : 
+12-24 00:34:30.185  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=13 live=10000 dead=0 zones=0 kills=418 marked=0
+12-24 00:34:30.185  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:30.185  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:30.185  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:30.185  9019  9087 I Unity   : 
+12-24 00:34:31.188  9019  9087 I Unity   : INK_G2_FIRE tap cycle=13 ok=1
+12-24 00:34:31.188  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:31.188  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:31.188  9019  9087 I Unity   : 
+12-24 00:34:32.576  9019  9087 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=1 render=1 debug=na phase=WARMUP t=50.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=17.9/16.8/16.7/16.7/16.7 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 00:34:32.576  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:32.576  9019  9087 I Unity   : FPSDisplay:WriteLog()
+12-24 00:34:32.576  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:34:32.576  9019  9087 I Unity   : 
+12-24 00:34:32.993  9019  9087 I Unity   : INK_G2_FIRE refill cycle=13 liveBefore=9964 deadBefore=36 queued=1
+12-24 00:34:32.993  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:32.993  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:32.993  9019  9087 I Unity   : 
+12-24 00:34:33.044  9019  9087 I Unity   : INK_FIRE slot=0 flash=4 total=36
+12-24 00:34:33.044  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:33.044  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:33.044  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:33.044  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:33.044  9019  9087 I Unity   : 
+12-24 00:34:33.045  9019  9087 I Unity   : INK_FIRE final slot=0 flash=4 total=36
+12-24 00:34:33.045  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:33.045  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:33.045  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:33.045  9019  9087 I Unity   : 
+12-24 00:34:33.047  9019  9087 I Unity   : INK_REFILL live=9964 need=36 queued=1
+12-24 00:34:33.047  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:33.047  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:33.047  9019  9087 I Unity   : 
+12-24 00:34:33.127  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=13 liveBefore=9964 liveAfter=10000 spawned=36 dead=0
+12-24 00:34:33.127  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:33.127  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:33.127  9019  9087 I Unity   : 
+12-24 00:34:33.194  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=14 live=10000 dead=0 zones=0 kills=454 marked=0
+12-24 00:34:33.194  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:33.194  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:33.194  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:33.194  9019  9087 I Unity   : 
+12-24 00:34:34.197  9019  9087 I Unity   : INK_G2_FIRE tap cycle=14 ok=1
+12-24 00:34:34.197  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:34.197  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:34.197  9019  9087 I Unity   : 
+12-24 00:34:36.002  9019  9087 I Unity   : INK_G2_FIRE refill cycle=14 liveBefore=9984 deadBefore=16 queued=1
+12-24 00:34:36.002  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:36.002  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:36.002  9019  9087 I Unity   : 
+12-24 00:34:36.052  9019  9087 I Unity   : INK_FIRE slot=0 flash=2 total=16
+12-24 00:34:36.052  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:36.052  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:36.052  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:36.052  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:36.052  9019  9087 I Unity   : 
+12-24 00:34:36.052  9019  9087 I Unity   : INK_FIRE final slot=0 flash=2 total=16
+12-24 00:34:36.052  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:36.052  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:36.052  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:36.052  9019  9087 I Unity   : 
+12-24 00:34:36.053  9019  9087 I Unity   : INK_REFILL live=9984 need=16 queued=1
+12-24 00:34:36.053  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:36.053  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:36.053  9019  9087 I Unity   : 
+12-24 00:34:36.139  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=14 liveBefore=9984 liveAfter=10000 spawned=16 dead=0
+12-24 00:34:36.139  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:36.139  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:36.139  9019  9087 I Unity   : 
+12-24 00:34:36.186  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=15 live=10000 dead=0 zones=0 kills=470 marked=0
+12-24 00:34:36.186  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:36.186  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:36.186  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:36.186  9019  9087 I Unity   : 
+12-24 00:34:37.189  9019  9087 I Unity   : INK_G2_FIRE tap cycle=15 ok=1
+12-24 00:34:37.189  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:37.189  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:37.189  9019  9087 I Unity   : 
+12-24 00:34:38.995  9019  9087 I Unity   : INK_G2_FIRE refill cycle=15 liveBefore=9970 deadBefore=30 queued=1
+12-24 00:34:38.995  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:38.995  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:38.995  9019  9087 I Unity   : 
+12-24 00:34:39.061  9019  9087 I Unity   : INK_FIRE slot=0 flash=4 total=30
+12-24 00:34:39.061  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:39.061  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:39.061  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:39.061  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:39.061  9019  9087 I Unity   : 
+12-24 00:34:39.062  9019  9087 I Unity   : INK_FIRE final slot=0 flash=4 total=30
+12-24 00:34:39.062  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:39.062  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:39.062  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:39.062  9019  9087 I Unity   : 
+12-24 00:34:39.062  9019  9087 I Unity   : INK_REFILL live=9970 need=30 queued=1
+12-24 00:34:39.062  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:39.062  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:39.062  9019  9087 I Unity   : 
+12-24 00:34:39.128  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=15 liveBefore=9970 liveAfter=10000 spawned=30 dead=0
+12-24 00:34:39.128  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:39.128  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:39.128  9019  9087 I Unity   : 
+12-24 00:34:39.196  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=16 live=10000 dead=0 zones=0 kills=500 marked=0
+12-24 00:34:39.196  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:39.196  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:39.196  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:39.196  9019  9087 I Unity   : 
+12-24 00:34:40.198  9019  9087 I Unity   : INK_G2_FIRE tap cycle=16 ok=1
+12-24 00:34:40.198  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:40.198  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:40.198  9019  9087 I Unity   : 
+12-24 00:34:42.005  9019  9087 I Unity   : INK_G2_FIRE refill cycle=16 liveBefore=9924 deadBefore=76 queued=1
+12-24 00:34:42.005  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:42.005  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:42.005  9019  9087 I Unity   : 
+12-24 00:34:42.070  9019  9087 I Unity   : INK_FIRE slot=0 flash=33 total=76
+12-24 00:34:42.070  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:42.070  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:42.070  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:42.070  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:42.070  9019  9087 I Unity   : 
+12-24 00:34:42.071  9019  9087 I Unity   : INK_FIRE final slot=0 flash=33 total=76
+12-24 00:34:42.071  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:42.071  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:42.071  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:42.071  9019  9087 I Unity   : 
+12-24 00:34:42.072  9019  9087 I Unity   : INK_REFILL live=9924 need=76 queued=1
+12-24 00:34:42.072  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:42.072  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:42.072  9019  9087 I Unity   : 
+12-24 00:34:42.171  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=16 liveBefore=9924 liveAfter=10000 spawned=76 dead=0
+12-24 00:34:42.171  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:42.171  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:42.171  9019  9087 I Unity   : 
+12-24 00:34:42.188  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=17 live=10000 dead=0 zones=0 kills=576 marked=0
+12-24 00:34:42.188  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:42.188  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:42.188  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:42.188  9019  9087 I Unity   : 
+12-24 00:34:42.575  9019  9087 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=1 render=1 debug=na phase=MEASURE t=60.0 frameAvg=na frameP95=na frameMax=na long=na cpuFrame=na cpuMainAvg=na cpuMainP95=na cpuRenderAvg=na cpuRenderP95=na cpuWaitAvg=na cpuWaitP95=na gpuAvg=na gpuP95=na thermal=0 thermalStart=0 thermalMax=0 buckets=17.9/16.8/16.7/16.7/16.7/16.7 res=1520x720 hist=na walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 00:34:42.575  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:42.575  9019  9087 I Unity   : FPSDisplay:WriteLog()
+12-24 00:34:42.575  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:34:42.575  9019  9087 I Unity   : 
+12-24 00:34:43.191  9019  9087 I Unity   : INK_G2_FIRE tap cycle=17 ok=1
+12-24 00:34:43.191  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:43.191  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:43.191  9019  9087 I Unity   : 
+12-24 00:34:44.998  9019  9087 I Unity   : INK_G2_FIRE refill cycle=17 liveBefore=9917 deadBefore=83 queued=1
+12-24 00:34:44.998  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:44.998  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:44.998  9019  9087 I Unity   : 
+12-24 00:34:45.047  9019  9087 I Unity   : INK_FIRE slot=0 flash=23 total=83
+12-24 00:34:45.047  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:45.047  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:45.047  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:45.047  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:45.047  9019  9087 I Unity   : 
+12-24 00:34:45.048  9019  9087 I Unity   : INK_FIRE final slot=0 flash=23 total=83
+12-24 00:34:45.048  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:45.048  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:45.048  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:45.048  9019  9087 I Unity   : 
+12-24 00:34:45.049  9019  9087 I Unity   : INK_REFILL live=9917 need=83 queued=1
+12-24 00:34:45.049  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:45.049  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:45.049  9019  9087 I Unity   : 
+12-24 00:34:45.147  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=17 liveBefore=9917 liveAfter=10000 spawned=83 dead=0
+12-24 00:34:45.147  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:45.147  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:45.147  9019  9087 I Unity   : 
+12-24 00:34:45.197  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=18 live=10000 dead=0 zones=0 kills=659 marked=0
+12-24 00:34:45.197  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:45.197  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:45.197  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:45.197  9019  9087 I Unity   : 
+12-24 00:34:46.183  9019  9087 I Unity   : INK_G2_FIRE tap cycle=18 ok=1
+12-24 00:34:46.183  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:46.183  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:46.183  9019  9087 I Unity   : 
+12-24 00:34:47.989  9019  9087 I Unity   : INK_G2_FIRE refill cycle=18 liveBefore=9969 deadBefore=31 queued=1
+12-24 00:34:47.989  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:47.989  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:47.989  9019  9087 I Unity   : 
+12-24 00:34:48.039  9019  9087 I Unity   : INK_FIRE slot=0 flash=1 total=31
+12-24 00:34:48.039  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:48.039  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:48.039  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:48.039  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:48.039  9019  9087 I Unity   : 
+12-24 00:34:48.039  9019  9087 I Unity   : INK_FIRE final slot=0 flash=1 total=31
+12-24 00:34:48.039  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:48.039  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:48.039  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:48.039  9019  9087 I Unity   : 
+12-24 00:34:48.040  9019  9087 I Unity   : INK_REFILL live=9969 need=31 queued=1
+12-24 00:34:48.040  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:48.040  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:48.040  9019  9087 I Unity   : 
+12-24 00:34:48.156  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=18 liveBefore=9969 liveAfter=10000 spawned=31 dead=0
+12-24 00:34:48.156  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:48.156  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:48.156  9019  9087 I Unity   : 
+12-24 00:34:48.190  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=19 live=10000 dead=0 zones=0 kills=690 marked=0
+12-24 00:34:48.190  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:48.190  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:48.190  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:48.190  9019  9087 I Unity   : 
+12-24 00:34:49.193  9019  9087 I Unity   : INK_G2_FIRE tap cycle=19 ok=1
+12-24 00:34:49.193  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:49.193  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:49.193  9019  9087 I Unity   : 
+12-24 00:34:50.999  9019  9087 I Unity   : INK_G2_FIRE refill cycle=19 liveBefore=9950 deadBefore=50 queued=1
+12-24 00:34:50.999  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:50.999  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:50.999  9019  9087 I Unity   : 
+12-24 00:34:51.050  9019  9087 I Unity   : INK_FIRE slot=0 flash=10 total=51
+12-24 00:34:51.050  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:51.050  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:51.050  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:51.050  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:51.050  9019  9087 I Unity   : 
+12-24 00:34:51.051  9019  9087 I Unity   : INK_FIRE final slot=0 flash=10 total=51
+12-24 00:34:51.051  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:51.051  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:51.051  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:51.051  9019  9087 I Unity   : 
+12-24 00:34:51.051  9019  9087 I Unity   : INK_REFILL live=9949 need=51 queued=1
+12-24 00:34:51.051  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:51.051  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:51.051  9019  9087 I Unity   : 
+12-24 00:34:51.131  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=19 liveBefore=9950 liveAfter=10000 spawned=50 dead=0
+12-24 00:34:51.131  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:51.131  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:51.131  9019  9087 I Unity   : 
+12-24 00:34:51.199  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=20 live=10000 dead=0 zones=0 kills=741 marked=0
+12-24 00:34:51.199  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:51.199  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:51.199  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:51.199  9019  9087 I Unity   : 
+12-24 00:34:52.186  9019  9087 I Unity   : INK_G2_FIRE tap cycle=20 ok=1
+12-24 00:34:52.186  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:52.186  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:52.186  9019  9087 I Unity   : 
+12-24 00:34:52.572  9019  9087 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=1 render=1 debug=na phase=MEASURE t=70.0 frameAvg=16.72 frameP95=16.78 frameMax=16.94 long=0.000 cpuFrame=16.72 cpuMainAvg=6.94 cpuMainP95=8.65 cpuRenderAvg=1.32 cpuRenderP95=1.73 cpuWaitAvg=9.69 cpuWaitP95=11.91 gpuAvg=14.49 gpuP95=17.08 thermal=0 thermalStart=0 thermalMax=0 buckets=17.9/16.8/16.7/16.7/16.7/16.7/16.7 res=1520x720 hist=0/598/0/0/0/0 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 00:34:52.572  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:52.572  9019  9087 I Unity   : FPSDisplay:WriteLog()
+12-24 00:34:52.572  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:34:52.572  9019  9087 I Unity   : 
+12-24 00:34:53.991  9019  9087 I Unity   : INK_G2_FIRE refill cycle=20 liveBefore=9945 deadBefore=55 queued=1
+12-24 00:34:53.991  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:53.991  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:53.991  9019  9087 I Unity   : 
+12-24 00:34:54.041  9019  9087 I Unity   : INK_FIRE slot=0 flash=6 total=55
+12-24 00:34:54.041  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:54.041  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:54.041  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:54.041  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:54.041  9019  9087 I Unity   : 
+12-24 00:34:54.041  9019  9087 I Unity   : INK_FIRE final slot=0 flash=6 total=55
+12-24 00:34:54.041  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:54.041  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:54.041  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:54.041  9019  9087 I Unity   : 
+12-24 00:34:54.042  9019  9087 I Unity   : INK_REFILL live=9945 need=55 queued=1
+12-24 00:34:54.042  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:54.042  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:54.042  9019  9087 I Unity   : 
+12-24 00:34:54.125  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=20 liveBefore=9945 liveAfter=10000 spawned=55 dead=0
+12-24 00:34:54.125  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:54.125  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:54.125  9019  9087 I Unity   : 
+12-24 00:34:54.191  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=21 live=10000 dead=0 zones=0 kills=796 marked=0
+12-24 00:34:54.191  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:54.191  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:54.191  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:54.191  9019  9087 I Unity   : 
+12-24 00:34:55.194  9019  9087 I Unity   : INK_G2_FIRE tap cycle=21 ok=1
+12-24 00:34:55.194  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:55.194  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:55.194  9019  9087 I Unity   : 
+12-24 00:34:57.000  9019  9087 I Unity   : INK_G2_FIRE refill cycle=21 liveBefore=9973 deadBefore=27 queued=1
+12-24 00:34:57.000  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:57.000  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:57.000  9019  9087 I Unity   : 
+12-24 00:34:57.050  9019  9087 I Unity   : INK_FIRE slot=0 flash=5 total=27
+12-24 00:34:57.050  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:57.050  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:34:57.050  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:57.050  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:57.050  9019  9087 I Unity   : 
+12-24 00:34:57.051  9019  9087 I Unity   : INK_FIRE final slot=0 flash=5 total=27
+12-24 00:34:57.051  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:57.051  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:34:57.051  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:57.051  9019  9087 I Unity   : 
+12-24 00:34:57.051  9019  9087 I Unity   : INK_REFILL live=9973 need=27 queued=1
+12-24 00:34:57.051  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:57.051  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:34:57.051  9019  9087 I Unity   : 
+12-24 00:34:57.137  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=21 liveBefore=9973 liveAfter=10000 spawned=27 dead=0
+12-24 00:34:57.137  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:57.137  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:34:57.137  9019  9087 I Unity   : 
+12-24 00:34:57.184  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=22 live=10000 dead=0 zones=0 kills=823 marked=0
+12-24 00:34:57.184  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:57.184  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:34:57.184  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:57.184  9019  9087 I Unity   : 
+12-24 00:34:58.187  9019  9087 I Unity   : INK_G2_FIRE tap cycle=22 ok=1
+12-24 00:34:58.187  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:58.187  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:58.187  9019  9087 I Unity   : 
+12-24 00:34:59.993  9019  9087 I Unity   : INK_G2_FIRE refill cycle=22 liveBefore=9965 deadBefore=35 queued=1
+12-24 00:34:59.993  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:34:59.993  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:34:59.993  9019  9087 I Unity   : 
+12-24 00:35:00.061  9019  9087 I Unity   : INK_FIRE slot=0 flash=3 total=35
+12-24 00:35:00.061  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:00.061  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:35:00.061  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:35:00.061  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:00.061  9019  9087 I Unity   : 
+12-24 00:35:00.061  9019  9087 I Unity   : INK_FIRE final slot=0 flash=3 total=35
+12-24 00:35:00.061  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:00.061  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:35:00.061  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:00.061  9019  9087 I Unity   : 
+12-24 00:35:00.062  9019  9087 I Unity   : INK_REFILL live=9965 need=35 queued=1
+12-24 00:35:00.062  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:00.062  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:00.062  9019  9087 I Unity   : 
+12-24 00:35:00.143  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=22 liveBefore=9965 liveAfter=10000 spawned=35 dead=0
+12-24 00:35:00.143  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:00.143  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:35:00.143  9019  9087 I Unity   : 
+12-24 00:35:00.194  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=23 live=10000 dead=0 zones=0 kills=858 marked=0
+12-24 00:35:00.194  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:00.194  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:35:00.194  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:00.194  9019  9087 I Unity   : 
+12-24 00:35:01.196  9019  9087 I Unity   : INK_G2_FIRE tap cycle=23 ok=1
+12-24 00:35:01.196  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:01.196  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:01.196  9019  9087 I Unity   : 
+12-24 00:35:02.587  9019  9087 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=1 render=1 debug=na phase=MEASURE t=80.0 frameAvg=16.72 frameP95=16.79 frameMax=16.94 long=0.000 cpuFrame=16.72 cpuMainAvg=6.93 cpuMainP95=8.73 cpuRenderAvg=1.32 cpuRenderP95=1.69 cpuWaitAvg=9.70 cpuWaitP95=11.81 gpuAvg=14.44 gpuP95=17.26 thermal=0 thermalStart=0 thermalMax=0 buckets=17.9/16.8/16.7/16.7/16.7/16.7/16.7/16.7 res=1520x720 hist=0/1197/0/0/0/0 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 00:35:02.587  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:02.587  9019  9087 I Unity   : FPSDisplay:WriteLog()
+12-24 00:35:02.587  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:35:02.587  9019  9087 I Unity   : 
+12-24 00:35:03.002  9019  9087 I Unity   : INK_G2_FIRE refill cycle=23 liveBefore=9979 deadBefore=21 queued=1
+12-24 00:35:03.002  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:03.002  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:03.002  9019  9087 I Unity   : 
+12-24 00:35:03.052  9019  9087 I Unity   : INK_FIRE slot=0 flash=0 total=21
+12-24 00:35:03.052  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:03.052  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:35:03.052  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:03.052  9019  9087 I Unity   : 
+12-24 00:35:03.052  9019  9087 I Unity   : INK_FIRE final slot=0 flash=0 total=21
+12-24 00:35:03.052  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:03.052  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:35:03.052  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:03.052  9019  9087 I Unity   : 
+12-24 00:35:03.053  9019  9087 I Unity   : INK_REFILL live=9979 need=21 queued=1
+12-24 00:35:03.053  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:03.053  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:03.053  9019  9087 I Unity   : 
+12-24 00:35:03.153  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=23 liveBefore=9979 liveAfter=10000 spawned=21 dead=0
+12-24 00:35:03.153  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:03.153  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:35:03.153  9019  9087 I Unity   : 
+12-24 00:35:03.186  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=24 live=10000 dead=0 zones=0 kills=879 marked=0
+12-24 00:35:03.186  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:03.186  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:35:03.186  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:03.186  9019  9087 I Unity   : 
+12-24 00:35:04.189  9019  9087 I Unity   : INK_G2_FIRE tap cycle=24 ok=1
+12-24 00:35:04.189  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:04.189  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:04.189  9019  9087 I Unity   : 
+12-24 00:35:05.995  9019  9087 I Unity   : INK_G2_FIRE refill cycle=24 liveBefore=9960 deadBefore=40 queued=1
+12-24 00:35:05.995  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:05.995  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:05.995  9019  9087 I Unity   : 
+12-24 00:35:06.044  9019  9087 I Unity   : INK_FIRE slot=0 flash=10 total=40
+12-24 00:35:06.044  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:06.044  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:35:06.044  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:35:06.044  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:06.044  9019  9087 I Unity   : 
+12-24 00:35:06.045  9019  9087 I Unity   : INK_FIRE final slot=0 flash=10 total=40
+12-24 00:35:06.045  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:06.045  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:35:06.045  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:06.045  9019  9087 I Unity   : 
+12-24 00:35:06.045  9019  9087 I Unity   : INK_REFILL live=9960 need=40 queued=1
+12-24 00:35:06.045  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:06.045  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:06.045  9019  9087 I Unity   : 
+12-24 00:35:06.128  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=24 liveBefore=9960 liveAfter=10000 spawned=40 dead=0
+12-24 00:35:06.128  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:06.128  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:35:06.128  9019  9087 I Unity   : 
+12-24 00:35:06.196  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=25 live=10000 dead=0 zones=0 kills=919 marked=0
+12-24 00:35:06.196  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:06.196  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:35:06.196  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:06.196  9019  9087 I Unity   : 
+12-24 00:35:07.202  9019  9087 I Unity   : INK_G2_FIRE tap cycle=25 ok=1
+12-24 00:35:07.202  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:07.202  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:07.202  9019  9087 I Unity   : 
+12-24 00:35:07.586  9019  9087 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=1 render=1 debug=na phase=DONE t=85.0 frameAvg=16.72 frameP95=16.79 frameMax=17.79 long=0.001 cpuFrame=16.72 cpuMainAvg=6.91 cpuMainP95=8.73 cpuRenderAvg=1.31 cpuRenderP95=1.68 cpuWaitAvg=9.72 cpuWaitP95=11.86 gpuAvg=14.46 gpuP95=17.29 thermal=0 thermalStart=0 thermalMax=0 buckets=17.9/16.8/16.7/16.7/16.7/16.7/16.7/16.7/16.7 res=1520x720 hist=0/1496/0/0/0/0 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 00:35:07.586  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:07.586  9019  9087 I Unity   : FPSDisplay:WriteLog()
+12-24 00:35:07.586  9019  9087 I Unity   : FPSDisplay:Update()
+12-24 00:35:07.586  9019  9087 I Unity   : 
+12-24 00:35:09.004  9019  9087 I Unity   : INK_G2_FIRE refill cycle=25 liveBefore=9959 deadBefore=41 queued=1
+12-24 00:35:09.004  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:09.004  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:09.004  9019  9087 I Unity   : 
+12-24 00:35:09.073  9019  9087 I Unity   : INK_FIRE slot=0 flash=7 total=41
+12-24 00:35:09.073  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:09.073  9019  9087 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Boolean)
+12-24 00:35:09.073  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:35:09.073  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:09.073  9019  9087 I Unity   : 
+12-24 00:35:09.074  9019  9087 I Unity   : INK_FIRE final slot=0 flash=7 total=41
+12-24 00:35:09.074  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:09.074  9019  9087 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 00:35:09.074  9019  9087 I Unity   : <>c__DisplayClass103_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:09.074  9019  9087 I Unity   : 
+12-24 00:35:09.075  9019  9087 I Unity   : INK_REFILL live=9959 need=41 queued=1
+12-24 00:35:09.075  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:09.075  9019  9087 I Unity   : <>c__DisplayClass62_0:<RequestLiveThenSpawn>b__0(AsyncGPUReadbackRequest)
+12-24 00:35:09.075  9019  9087 I Unity   : 
+12-24 00:35:09.137  9019  9087 I Unity   : INK_G2_FIRE refillDone cycle=25 liveBefore=9959 liveAfter=10000 spawned=41 dead=0
+12-24 00:35:09.137  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:09.137  9019  9087 I Unity   : InkG2PerfDriver:<RequestCounts>b__31_0(AsyncGPUReadbackRequest)
+12-24 00:35:09.137  9019  9087 I Unity   : 
+12-24 00:35:09.188  9019  9087 I Unity   : INK_G2_CYCLE mode=Fire cycle=26 live=10000 dead=0 zones=0 kills=960 marked=0
+12-24 00:35:09.188  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:09.188  9019  9087 I Unity   : InkG2PerfDriver:LogCycle()
+12-24 00:35:09.188  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:09.188  9019  9087 I Unity   : 
+12-24 00:35:10.191  9019  9087 I Unity   : INK_G2_FIRE tap cycle=26 ok=1
+12-24 00:35:10.191  9019  9087 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 00:35:10.191  9019  9087 I Unity   : InkG2PerfDriver:Update()
+12-24 00:35:10.191  9019  9087 I Unity   : 
+12-24 00:35:10.581  9019  9087 I Unity   : Quit requested
+12-24 00:35:10.581  9019  9087 I Unity   : UnityApplication::DestroyInstance
+12-24 00:35:10.685  9019  9087 D Unity   : [Physics::Module] Cleanup current backend.
+12-24 00:35:10.685  9019  9087 D Unity   : [Physics::Module] Id: 0xf2b8ea05
+12-24 00:35:10.686  9019  9087 D Unity   : Input System module state changed to: ShutdownInProgress.
+12-24 00:35:10.687  9019  9087 D Unity   : Input Polling Thread exited.
+12-24 00:35:10.687  9019  9087 D Unity   : Input System module state changed to: Shutdown.
+12-24 00:35:10.706  9019  9087 D Unity   : CodeReloadManager destroyed
+12-24 00:35:10.709  9019  9087 D Unity   : PlayerConnection::Cleanup
+12-24 00:35:10.710  9019  9087 D Unity   : Vulkan PSO: Pipeline cache has not changed skipping save handle[39c9efc0]
+12-24 00:35:10.727  9019  9087 I Unity   : Starting Idle Loop
+12-24 00:35:10.766  9019  9019 I Unity   : onPause
+12-24 00:35:10.811  9019  9019 I Unity   : windowFocusChanged: false
+12-24 00:35:11.208  9019  9019 D Unity   : PersistentUnitySurface.preserveContent: com.unity3d.player.UnityPlayerGameActivity$GameActivitySurfaceView{36948b9 VFE...... .F....I. 0,0-1520,720 #7f080125 app:id/unitySurfaceView aid=1073741824}
+12-24 00:35:11.210  9019  9019 D Unity   : PersistentUnitySurface.PlaceholderView.Copy: com.unity3d.player.UnityPlayerGameActivity$GameActivitySurfaceView{36948b9 VFE...... .F....I. 0,0-1520,720 #7f080125 app:id/unitySurfaceView aid=1073741824} Width 1520  Height 720
+12-24 00:35:11.226  9019  9388 D Unity   : PixelCopy finished: 3
+12-24 00:35:11.227  9019  9019 I Unity   : Surface destroyed while running without focus - pausing Unity
+12-24 00:35:11.233  9019  9019 I Unity   : pauseUnity
+12-24 00:35:11.262  9019  9019 I Unity   : onDestroy
+12-24 00:35:11.268  9019  9087 I Unity   : UnityApplication::FinalDestroyInstance
+12-24 00:35:11.293  9019  9154 D Unity   : ChoreographerNDK: Ignoring event, since Choreographer is disabled
+12-24 00:35:11.354  9019  9087 I Unity   : ##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1798068911354,"processId":9019,"allocatedMemory":1182560,"memoryLabels":[{"Default":13468},{"Permanent":8},{"Thread":2240},{"Manager":8515},{"Shader":8},{"GfxDevice":5504},{"Animation":832},{"Audio":752},{"Serialization":920},{"ScriptingNativeRuntime":1090696},{"Renderer":10556},{"File":40},{"String":698},{"Utility":4192},{"PoolAlloc":96},{"CodeReload":440},{"CloudService":144},{"WebRequest":3917},{"VR":1904},{"NativeArray":15614},{"Secure":10072},{"Subsystems":96},{"Gui":12264},{"CoreBusinessMetrics":128}]}
+12-24 00:35:11.377  9019  9087 I Unity   : No leftover JNI Proxy objects detected
+12-24 00:35:11.378  9019  9087 I Unity   : Quitting process

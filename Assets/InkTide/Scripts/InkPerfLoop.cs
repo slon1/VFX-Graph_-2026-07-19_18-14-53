@@ -11,10 +11,17 @@ public sealed class InkPerfLoop : MonoBehaviour
     [SerializeField] private float period = 3f;
     [SerializeField] private float strokeRadius = 3f;
     [SerializeField] private int segments = 32;
+    [SerializeField] private Vector2 center;
 
     private float clock;
     private bool drawing;
     private Vector3 previous;
+
+    public Vector2 Center
+    {
+        get => center;
+        set => center = value;
+    }
 
     private void Awake()
     {
@@ -30,7 +37,7 @@ public sealed class InkPerfLoop : MonoBehaviour
         float cycle = clock % period;
         if (cycle <= duration)
         {
-            Vector2 point = LoopPath.Point(Vector2.zero, radius, 1f, duration, cycle);
+            Vector2 point = LoopPath.Point(center, radius, 1f, duration, cycle);
             Vector3 worldPoint = new Vector3(point.x, 0f, point.y);
             if (!drawing)
             {

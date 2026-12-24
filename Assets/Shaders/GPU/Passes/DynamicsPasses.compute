@@ -17,9 +17,16 @@ RWStructuredBuffer<float3> position;
 RWStructuredBuffer<float3> velocity;
 RWStructuredBuffer<float3> heading;
 RWStructuredBuffer<float> value;
+StructuredBuffer<uint> teamId;
 uint ParticleCount;
 float SpeedRef;
 float DeltaTime;
+int SkipDeadTeam;
+
+bool DeadSlotSkipped(uint index)
+{
+    return SkipDeadTeam != 0 && teamId[index] == 7u;
+}
 
 float TurnSpeed;
 float CruiseSpeed;
@@ -65,6 +72,11 @@ void Integrate(uint3 id : SV_DispatchThreadID)
         return;
     }
 
+    if (DeadSlotSkipped(id.x))
+    {
+        return;
+    }
+
     position[id.x] += velocity[id.x] * DeltaTime;
 }
 
@@ -72,6 +84,11 @@ void Integrate(uint3 id : SV_DispatchThreadID)
 void ClearVelocity(uint3 id : SV_DispatchThreadID)
 {
     if (id.x >= ParticleCount)
+    {
+        return;
+    }
+
+    if (DeadSlotSkipped(id.x))
     {
         return;
     }
@@ -175,6 +192,11 @@ void BoxBounds(uint3 id : SV_DispatchThreadID)
         return;
     }
 
+    if (DeadSlotSkipped(id.x))
+    {
+        return;
+    }
+
     float3 p = position[id.x];
     float3 minCorner = BoundsCenter - BoundsExtents;
     float3 maxCorner = BoundsCenter + BoundsExtents;
@@ -233,6 +255,11 @@ void SpeedToValue(uint3 id : SV_DispatchThreadID)
 void HeadingToValue(uint3 id : SV_DispatchThreadID)
 {
     if (id.x >= ParticleCount)
+    {
+        return;
+    }
+
+    if (DeadSlotSkipped(id.x))
     {
         return;
     }

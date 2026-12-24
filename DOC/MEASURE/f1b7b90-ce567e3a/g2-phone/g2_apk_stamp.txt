@@ -1,0 +1,8 @@
+﻿time=2026-12-23 23:06:49
+apk=Build/mk_gameG06.apk
+sha256=30F5F7F67BF341ADBBE8D56AD602D6EC50798B43AFBB3E71BF88AD963CF34970
+apkTime=2026-12-23 22:57:35
+apkBytes=73898654
+stamp=build=f1b7b90 dirty=1 dirtyhash=ce567e3a
+lastUpdateTime=2026-12-23 23:03:36
+low_power=0
