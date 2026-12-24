@@ -1,5 +1,5 @@
 ﻿Сессия 19:45, InkTide_G1b_Play. APK lastUpdateTime=2026-12-23 19:41:08, stamp build=80ec2a5 dirty=1 dirtyhash=331e3985.
-Лог: g1b_play_owner_logcat.txt
+Сырой logcat из репозитория убран.
 Снимки: g1b_play_before.png (до штриха), g1b_play_resume.png (после возврата в приложение).
 Экран 1520x720, ROTATION_270. Мир: 5000 точек, 5 полей, 25 пассов.
 Restart в 19:48:22. INK_LOOP n=1 captured=613 kept=530 share=0.865 r=16.604 dt=3.109 в 19:48:45.

@@ -119,7 +119,7 @@ adb -s RF8N31SLV7N shell am start -n com.slonInc.vfx/com.unity3d.player.UnityPla
 
 ### 7.1 Play
 
-Первая сессия 19:45, лог `g1b-phone/g1b_play_owner_logcat.txt`, выписка `g1b-phone/g1b_play_owner_extract.txt`. Кадры первой сессии: `g1b_play_before.png`, `g1b_play_resume.png`, `g1b_play_after.png`. Приложение ушло в фон в 19:48:59, именованные кадры штриха и петли в этой сессии не сняты. Restart в 19:48:22. Петля: `INK_LOOP n=1 captured=613 kept=530 share=0.865 r=16.604 dt=3.109`. Строк `INK_GESTURE` и `INK_PARAMS` нет.
+Первая сессия 19:45, выписка `g1b-phone/g1b_play_owner_extract.txt`. Сырой logcat из репозитория убран. Кадры первой сессии: `g1b_play_before.png`, `g1b_play_resume.png`, `g1b_play_after.png`. Приложение ушло в фон в 19:48:59, именованные кадры штриха и петли в этой сессии не сняты. Restart в 19:48:22. Петля: `INK_LOOP n=1 captured=613 kept=530 share=0.865 r=16.604 dt=3.109`. Строк `INK_GESTURE` и `INK_PARAMS` нет.
 
 Отчёт владельца после первой сессии, `g1b-phone/g1b_play_owner_judgment.txt`:
 
@@ -128,7 +128,7 @@ adb -s RF8N31SLV7N shell am start -n com.slonInc.vfx/com.unity3d.player.UnityPla
 - Краска почти не видна.
 - Видны чуть заметные рыжеватые разводы, продолжающие движения пальца.
 
-Повтор 20:00 по просьбе владельца, лог `g1b-phone/g1b_play_repeat_final_logcat.txt`, выписка `g1b-phone/g1b_play_repeat_extract.txt`. Серия кадров каждые 2 с: `g1b-phone/repeat-seq/`. Именованные кадры: `g1b_play_repeat_before.png`, `first_stroke`, `edge`, `restart`, `loop_draw`, `loop_release`, `loop_3s`, `loop_fade`, `current_off`, `after`. На `loop_release` и `loop_3s` кольцо краски видно; на `loop_fade` кольца нет. На `edge` полоса краски у правого и нижнего края кадра. На `first_stroke` видна рыжеватая полоса. Отдельного отчёта владельца после повтора нет.
+Повтор 20:00 по просьбе владельца, выписка `g1b-phone/g1b_play_repeat_extract.txt`. Сырой logcat и серия кадров каждые 2 с из репозитория убраны. Именованные кадры: `g1b_play_repeat_before.png`, `first_stroke`, `edge`, `restart`, `loop_draw`, `loop_release`, `loop_3s`, `loop_fade`, `current_off`, `after`. На `loop_release` и `loop_3s` кольцо краски видно; на `loop_fade` кольца нет. На `edge` полоса краски у правого и нижнего края кадра. На `first_stroke` видна рыжеватая полоса. Отдельного отчёта владельца после повтора нет.
 
 Петли повтора:
 
