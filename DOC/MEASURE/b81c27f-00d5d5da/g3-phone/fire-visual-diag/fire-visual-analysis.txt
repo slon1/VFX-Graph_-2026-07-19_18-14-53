@@ -1,0 +1,19 @@
+InkTide_G3_Play — визуальная диагностика огня (Development APK), 2026-12-25
+Штамп: build=b81c27f dirtyhash=1628cf2b devbuild=1 (см. stamp.txt, fire-visual-logcat M3D_PERF_INFO)
+
+INK_FIRE (slot=0, x=-22.822 z=6.559):
+  place      t=6.837 step=400
+  burn_start t=7.121 step=416
+  readback   flash=151 total=151 step_readback=420  (для Δt не используется)
+  burn_end   t=8.625 step=499
+  final      flash=151 total=154
+
+Δt(place→burn_start)=0.284 с, Δstep=16 (~0.31 с при ~52 шаг/с) — в допуске 0.3±1 шаг.
+Δt(burn_start→burn_end)=1.504 с. flash>0 на первом readback после burn_start.
+
+Видео fire-visual.mp4 (~15.6 с, ~35 fps):
+  ~9.75 с: круг заряда (голубой), частицы в рое синие, массового пропадания нет (burst_9.75.png).
+  ~9.95–10.05 с: оранжевая вспышка, частицы в зоне белеют/пропадают вместе со вспышкой (burst_9.95.png, v_10.0s.png).
+  Счётчик «убийства» на кадрах вспышки ещё 0 (лаг UI); лог flash=151.
+
+Вердикт: урон начинается на вспышке (лог burn_start + кадры вспышки согласованы).

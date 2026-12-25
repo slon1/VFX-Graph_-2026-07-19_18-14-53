@@ -1,0 +1,20 @@
+=== G2 Fire A1 re-export 2026-12-24T23:32:39.7989052+01:00 ===
+Streamline: F:\streamline\Streamline-cli.exe
+Version:
+Streamline 9.9 (Build 9.9.0.v20260901_1940)
+Copyright (c) 2010-2026 Arm Limited. All rights reserved.
+
+Original CSV (unchanged): J:\work\VFX Graph_\DOC\MEASURE\f1b7b90-b4b653f0\g2-streamline\Capture_G2_G2_Fire_A1.csv exists=True length=1214480
+APC: C:\Users\User\Documents\Streamline\Capture_G2_G2_Fire_A1.apc exists=True
+Params from G2 session: -scale 100 -start 60 -stop 85 -default-template with-metrics -format csv
+Command:
+"F:\streamline\Streamline-cli.exe" -report "C:\Users\User\Documents\Streamline\Capture_G2_G2_Fire_A1.apc" -timeline=Capture_G2_G2_Fire_A1-reexport.csv -scale 100 -start 60 -stop 85 -default-template with-metrics -format csv -output "J:\work\VFX Graph_\Tools\s10\out"
+
+ExitCode: 0
+--- output ---
+[INFO   ]: Updating default source directory mappings for C:\Users\User\Documents\Streamline\Capture_G2_G2_Fire_A1.apc
+[INFO   ]: There are now 0 default path substitutions for C:\Users\User\Documents\Streamline\Capture_G2_G2_Fire_A1.apc
+Processing "C:\Users\User\Documents\Streamline\Capture_G2_G2_Fire_A1.apc"...
+
+CSV out: J:\work\VFX Graph_\Tools\s10\out\Capture_G2_G2_Fire_A1-reexport.csv exists=True 1214480
+Fixture: J:\work\VFX Graph_\DOC\MEASURE\b81c27f-00d5d5da\g3-perf\Capture_G2_G2_Fire_A1-reexport.csv copied=True exists=True 1214480

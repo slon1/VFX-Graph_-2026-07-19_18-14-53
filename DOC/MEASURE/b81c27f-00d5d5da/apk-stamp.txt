@@ -1,0 +1,6 @@
+device=RF8N31SLV7N (Galaxy S10 SM-G973F)
+apk=Build/mk_gameG3.apk
+sha256=8367CAE5C4692F9DBE120FE3157D87E3EAA525DA37E4335AD03A6B8CD45D67EE
+M3D_PERF_INFO build=b81c27f dirty=1 dirtyhash=00d5d5da scene=InkTide_G3_Play
+screen=1520x720 gpu=Mali-G76 api=Vulkan powersave=0
+install=2024-12-24 (S10 G3 acceptance)

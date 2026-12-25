@@ -1,0 +1,6 @@
+﻿preflight=2026-12-25 (s10-measure Tools/s10/preflight.ps1)
+device=RF8N31SLV7N low_power=0 mWakefulness=Awake
+apk_lastUpdateTime=2026-12-25 00:32:32
+build_stamp_play_boot=M3D_PERF_INFO ... scene=InkTide_G3_Play build=b81c27f dirty=1 dirtyhash=1628cf2b devbuild=1 (2026-12-25 00:47:42 log)
+unity_boot=Build type Development
+scene=InkTide_G3_Play bonus=0 autostart=no

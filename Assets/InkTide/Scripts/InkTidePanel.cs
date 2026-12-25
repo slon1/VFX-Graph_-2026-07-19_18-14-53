@@ -20,6 +20,7 @@ public sealed class InkTidePanel : MonoBehaviour
     [SerializeField] private LoopRetentionMeter meter;
     [SerializeField] private bool showCurrentToggle;
     [SerializeField] private InkFireController fire;
+    [SerializeField] private bool hidePlayDiagnostics;
 
     private bool collapsed;
     private Rect panelRect = new Rect(8f, 8f, 280f, 520f);
@@ -208,7 +209,7 @@ public sealed class InkTidePanel : MonoBehaviour
             }
         }
 
-        if (GUILayout.Button("Restart") && world != null)
+        if (!hidePlayDiagnostics && GUILayout.Button("Restart") && world != null)
         {
             world.Rebuild();
             fire?.NotifyRestart();
@@ -216,7 +217,7 @@ public sealed class InkTidePanel : MonoBehaviour
             ApplyCurrentVisibility();
         }
 
-        if (fire != null)
+        if (!hidePlayDiagnostics && fire != null)
         {
             bool canRefill = fire.ZonesIdle && (world == null || !world.SpawnPending);
             GUI.enabled = canRefill;
@@ -233,7 +234,7 @@ public sealed class InkTidePanel : MonoBehaviour
             RestoreDefaults();
         }
 
-        if (GUILayout.Button("Проба жестов") && !probing)
+        if (!hidePlayDiagnostics && GUILayout.Button("Проба жестов") && !probing)
         {
             StartProbe();
         }

@@ -6,7 +6,7 @@
 #pragma kernel ZoneApply
 
 #define THREADS 64
-#define MAX_ZONES 8
+#define MAX_ZONES 9
 
 struct ZoneCommand
 {
@@ -43,6 +43,7 @@ float4 SpawnDisk0;
 float4 SpawnDisk1;
 float4 SpawnDisk2;
 float4 SpawnDisk3;
+int SpawnDiskCount;
 int ZoneCount;
 int MarkDeadCount;
 int MarkKeepPerGroup;
@@ -96,7 +97,8 @@ void PoolSpawn(uint3 id : SV_DispatchThreadID)
         return;
     }
 
-    float4 disk = DiskAt(slot % 4u);
+    uint disks = SpawnDiskCount <= 0 ? 4u : (uint)min(SpawnDiskCount, 4);
+    float4 disk = DiskAt(slot % disks);
     float2 p = DiskPoint(disk, id.x, (uint)SpawnSeed);
     float dir = disk.x < 0.0 ? 1.0 : -1.0;
     float3 pos = float3(p.x, 0.0, p.y);

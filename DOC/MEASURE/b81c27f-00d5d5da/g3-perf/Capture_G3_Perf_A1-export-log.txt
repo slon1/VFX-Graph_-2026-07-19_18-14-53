@@ -1,0 +1,13 @@
+=== A1 export 2026-12-24T23:29:06.6015685+01:00 ===
+Verify: APC=C:\Users\User\Documents\Streamline\Capture_G3_Perf_A1.apc exists=True
+Capture session: InkTide_G3_Perf, mode A (force=1 render=1), build b81c27f dirtyhash=00d5d5da
+Command:
+"F:\streamline\Streamline-cli.exe" -report "C:\Users\User\Documents\Streamline\Capture_G3_Perf_A1.apc" -timeline=Capture_G3_Perf_A1.csv -scale 100 -start 60 -stop 85 -default-template with-metrics -format csv -output "J:\work\VFX Graph_\Tools\s10\out"
+
+ExitCode: 1
+--- output ---
+Error analyzing the captured data:
+
+Invalid control code [-1] received, possibly due to mismatched versions of Streamline and gator
+Error:
+Failed

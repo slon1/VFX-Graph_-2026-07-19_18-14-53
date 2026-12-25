@@ -98,6 +98,10 @@ public sealed class SimContext
     public Vector4 SpawnDisk1 { get; internal set; }
     public Vector4 SpawnDisk2 { get; internal set; }
     public Vector4 SpawnDisk3 { get; internal set; }
+    public int SpawnDiskCount { get; internal set; }
+
+    /// <summary>Completed simulation steps since Build. Zero while paused.</summary>
+    public int SimulationStep { get; internal set; }
 
     /// <summary>
     /// Largest separation, alignment or cohesion radius across teams.

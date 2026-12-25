@@ -18,12 +18,15 @@ public sealed class InkFireController : MonoBehaviour
     [SerializeField] private LoopRetentionMeter meter;
     [SerializeField] private Camera rayCamera;
     [SerializeField] private int startLive = 5000;
+    [SerializeField] private InkMatchController match;
+    [SerializeField] private bool refillEnabled = true;
 
-    private readonly Slot[] slots = new Slot[DeadSlot.MaxZones];
-    private readonly ZoneCommand[] zoneScratch = new ZoneCommand[DeadSlot.MaxZones];
-    private readonly int[] zoneOrder = new int[DeadSlot.MaxZones];
-    private readonly InkFireVisual[] visuals = new InkFireVisual[DeadSlot.MaxZones];
+    private readonly Slot[] slots = new Slot[DeadSlot.MaxFireSlots];
+    private readonly ZoneCommand[] zoneScratch = new ZoneCommand[DeadSlot.MaxFireSlots];
+    private readonly int[] zoneOrder = new int[DeadSlot.MaxFireSlots];
+    private readonly InkFireVisual[] visuals = new InkFireVisual[DeadSlot.MaxFireSlots];
     private int nextOrder = 1;
+    private int lastBurningCount;
     private int killTotal;
     private string comboText = "";
     private string busyText = "";
@@ -62,6 +65,15 @@ public sealed class InkFireController : MonoBehaviour
     {
         get => startLive;
         set => startLive = Mathf.Max(0, value);
+    }
+
+    public bool HasFreeSlot
+    {
+        get
+        {
+            EnsureReady();
+            return FindFreeSlot() >= 0;
+        }
     }
 
     public bool ZonesIdle
@@ -124,6 +136,11 @@ public sealed class InkFireController : MonoBehaviour
             meter = GetComponent<LoopRetentionMeter>();
         }
 
+        if (match == null)
+        {
+            match = GetComponent<InkMatchController>();
+        }
+
         if (rayCamera == null)
         {
             rayCamera = Camera.main;
@@ -167,7 +184,8 @@ public sealed class InkFireController : MonoBehaviour
             return;
         }
 
-        float dt = Time.deltaTime * (world.Effect != null ? world.Effect.SimulationSpeed : 1f);
+        bool paused = world.Paused;
+        float dt = paused ? 0f : Time.deltaTime * (world.Effect != null ? world.Effect.SimulationSpeed : 1f);
         int zoneCount = 0;
         for (int i = 0; i < slots.Length; i++)
         {
@@ -178,7 +196,10 @@ public sealed class InkFireController : MonoBehaviour
                 continue;
             }
 
-            slot.Clock.Advance(dt, Time.unscaledTime);
+            if (!paused)
+            {
+                slot.Clock.Advance(dt, Time.unscaledTime);
+            }
             bool burning = slot.Clock.Burning || slot.Clock.FirstBurnStep;
             try
             {
@@ -196,6 +217,12 @@ public sealed class InkFireController : MonoBehaviour
 
             if (slot.Clock.Finished)
             {
+                if (!slot.BurnEndLogged)
+                {
+                    slot.BurnEndLogged = true;
+                    LogBurnEnd(i);
+                }
+
                 slot.Active = false;
                 slot.WaitingFinal = true;
                 RequestFinal(i);
@@ -207,6 +234,13 @@ public sealed class InkFireController : MonoBehaviour
         {
             int index = zoneOrder[i];
             Slot slot = slots[index];
+            bool firstStep = slot.Clock.FirstBurnStep;
+            if (firstStep && !slot.BurnStartLogged)
+            {
+                slot.BurnStartLogged = true;
+                LogBurnStart(index);
+            }
+
             zoneScratch[i] = new ZoneCommand
             {
                 Center = slot.Center,
@@ -214,13 +248,18 @@ public sealed class InkFireController : MonoBehaviour
                 TeamMask = KillMask,
                 Action = (uint)ZoneAction.Kill,
                 SlotId = (uint)index,
-                FirstStep = slot.Clock.FirstBurnStep ? 1u : 0u,
+                FirstStep = firstStep ? 1u : 0u,
                 Order = (uint)slot.Order,
             };
         }
 
-        world.SetZones(zoneScratch, zoneCount);
-        if (zoneCount > 0)
+        lastBurningCount = zoneCount;
+        if (match == null)
+        {
+            world.SetZones(zoneScratch, zoneCount);
+        }
+
+        if (zoneCount > 0 && !paused)
         {
             RequestHudCounters();
         }
@@ -248,16 +287,47 @@ public sealed class InkFireController : MonoBehaviour
         slot.Center = center;
         slot.Order = nextOrder++;
         slot.FlashLogged = false;
+        slot.ReadbackFlashLogged = false;
+        slot.BurnStartLogged = false;
+        slot.BurnEndLogged = false;
         slot.LastTotal = 0;
         slot.LastFlash = 0;
         LastFinalReady = false;
         slot.Clock.Start();
+        Debug.Log(
+            "INK_FIRE place slot=" + index +
+            " x=" + center.x.ToString("0.###") +
+            " z=" + center.y.ToString("0.###") +
+            " t=" + world.SimulationTime.ToString("0.###") +
+            " step=" + world.SimulationStep);
         return true;
+    }
+
+    public int CopyBurningZones(ZoneCommand[] dest, int offset)
+    {
+        int n = lastBurningCount;
+        if (dest == null)
+        {
+            return n;
+        }
+
+        for (int i = 0; i < n && offset + i < dest.Length; i++)
+        {
+            dest[offset + i] = zoneScratch[i];
+        }
+
+        return n;
+    }
+
+    public void ShowReject(string reason)
+    {
+        busyText = reason;
+        busyUntil = Time.unscaledTime + 1.2f;
     }
 
     public bool TryRefill()
     {
-        if (!ZonesIdle || refillQueued || world.SpawnPending)
+        if (!refillEnabled || match != null || !ZonesIdle || refillQueued || world.SpawnPending)
         {
             return false;
         }
@@ -267,6 +337,38 @@ public sealed class InkFireController : MonoBehaviour
         meter?.CancelAttempt("refill");
         RequestLiveThenSpawn();
         return true;
+    }
+
+    public void GrantFlashBonuses(ZoneCounter[] counters, InkMatchController target)
+    {
+        if (counters == null || target == null)
+        {
+            return;
+        }
+
+        int n = counters.Length < slots.Length ? counters.Length : slots.Length;
+        for (int i = 0; i < n; i++)
+        {
+            Slot slot = slots[i];
+            if (slot == null || slot.BonusGranted)
+            {
+                continue;
+            }
+
+            uint flash = counters[i].Flash;
+            if (flash == 0 && !slot.FlashLogged)
+            {
+                continue;
+            }
+
+            if (flash == 0)
+            {
+                continue;
+            }
+
+            slot.BonusGranted = true;
+            target.TryGrantFlashBonus(i, flash);
+        }
     }
 
     public void NotifyRestart()
@@ -291,6 +393,11 @@ public sealed class InkFireController : MonoBehaviour
         {
             slots[i].LastTotal = 0;
             slots[i].LastFlash = 0;
+            slots[i].BonusGranted = false;
+            slots[i].FlashLogged = false;
+            slots[i].ReadbackFlashLogged = false;
+            slots[i].BurnStartLogged = false;
+            slots[i].BurnEndLogged = false;
         }
         meter?.CancelAttempt("restart");
         world?.ClearZones();
@@ -303,12 +410,27 @@ public sealed class InkFireController : MonoBehaviour
             return;
         }
 
+        if (match != null && !match.CombatEnabled)
+        {
+            return;
+        }
+
         if (!TryWorld(screen, out Vector3 worldPos))
         {
             return;
         }
 
-        TryPlace(new Vector2(worldPos.x, worldPos.z));
+        if (match != null && !match.TryAcceptFire(out string reason))
+        {
+            ShowReject(reason);
+            Debug.Log("INK_FIRE reject reason=" + reason);
+            return;
+        }
+
+        if (TryPlace(new Vector2(worldPos.x, worldPos.z)))
+        {
+            match?.NotifyFireAccepted();
+        }
     }
 
     private int FindFreeSlot()
@@ -365,7 +487,7 @@ public sealed class InkFireController : MonoBehaviour
             return;
         }
 
-        ApplyCounters(result.Counters, logFlash: true);
+        ApplyCounters(result.Counters, result.Step, logFlash: true);
     }
 
     private void RequestFinal(int index)
@@ -396,7 +518,7 @@ public sealed class InkFireController : MonoBehaviour
             return;
         }
 
-        ApplyCounters(result.Counters, logFlash: true);
+        ApplyCounters(result.Counters, result.Step, logFlash: true);
         slots[index].WaitingFinal = false;
         slots[index].CounterReady = true;
         slots[index].RetryFinal = false;
@@ -414,7 +536,7 @@ public sealed class InkFireController : MonoBehaviour
         Debug.Log("INK_FIRE final slot=" + index + " flash=" + counter.Flash + " total=" + counter.Total);
     }
 
-    private void ApplyCounters(ZoneCounter[] counters, bool logFlash)
+    private void ApplyCounters(ZoneCounter[] counters, int readbackStep, bool logFlash)
     {
         int n = counters.Length < slots.Length ? counters.Length : slots.Length;
         for (int i = 0; i < n; i++)
@@ -432,6 +554,16 @@ public sealed class InkFireController : MonoBehaviour
 
             slot.LastTotal = counters[i].Total;
             slot.LastFlash = counters[i].Flash;
+            if (logFlash && !slot.ReadbackFlashLogged && slot.LastFlash > 0)
+            {
+                slot.ReadbackFlashLogged = true;
+                Debug.Log(
+                    "INK_FIRE readback slot=" + i +
+                    " flash=" + slot.LastFlash +
+                    " total=" + slot.LastTotal +
+                    " step_readback=" + readbackStep);
+            }
+
             if (logFlash && !slot.FlashLogged && slot.LastFlash > 0)
             {
                 slot.FlashLogged = true;
@@ -439,6 +571,32 @@ public sealed class InkFireController : MonoBehaviour
                 comboText = slot.LastFlash >= 2 ? "Комбо ×" + slot.LastFlash : "";
             }
         }
+    }
+
+    private void LogBurnStart(int index)
+    {
+        if (world == null)
+        {
+            return;
+        }
+
+        Debug.Log(
+            "INK_FIRE burn_start slot=" + index +
+            " t=" + world.SimulationTime.ToString("0.###") +
+            " step=" + world.SimulationStep);
+    }
+
+    private void LogBurnEnd(int index)
+    {
+        if (world == null)
+        {
+            return;
+        }
+
+        Debug.Log(
+            "INK_FIRE burn_end slot=" + index +
+            " t=" + world.SimulationTime.ToString("0.###") +
+            " step=" + world.SimulationStep);
     }
 
     private void RetryFailedFinals()
@@ -552,10 +710,14 @@ public sealed class InkFireController : MonoBehaviour
         public bool WaitingFinal;
         public bool CounterReady;
         public bool FlashLogged;
+        public bool ReadbackFlashLogged;
+        public bool BurnStartLogged;
+        public bool BurnEndLogged;
         public bool RetryFinal;
         public int Order;
         public uint LastTotal;
         public uint LastFlash;
+        public bool BonusGranted;
         public Vector2 Center;
         public InkFireClock Clock;
     }

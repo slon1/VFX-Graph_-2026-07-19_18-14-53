@@ -1,0 +1,4 @@
+preflight 2026-12-25: low_power=0, mWakefulness=Awake, lastUpdateTime=2026-12-25 00:32:32
+screen=1520x720 (M3D_PERF_INFO res=1520x720)
+M3D_PERF_INFO scene=InkTide_G3_Perf devbuild=1 build=b81c27f dirty=1 dirtyhash=1628cf2b
+source=StampChk-720.txt

@@ -1,0 +1,718 @@
+--------- beginning of main
+12-24 22:28:47.995 29218 29218 V Unity   : Context Type: GameActivity
+12-24 22:28:48.003 29218 29246 I Unity   : UnityApplication::CreateInstance
+12-24 22:28:48.003 29218 29246 I Unity   : GameActivity Package Version '4.4.0'
+12-24 22:28:48.003 29218 29246 I Unity   : Starting Game Loop
+12-24 22:28:48.012 29218 29246 I Unity   : Handle cmd APP_CMD_START(11)
+12-24 22:28:48.012 29218 29246 I Unity   : Handle cmd APP_CMD_RESUME(12)
+12-24 22:28:48.026 29218 29246 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-24 22:28:48.033 29218 29246 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-24 22:28:48.034 29218 29246 I Unity   : Handle cmd APP_CMD_CONTENT_RECT_CHANGED(5)
+12-24 22:28:48.037 29218 29246 I Unity   : Handle cmd APP_CMD_INIT_WINDOW(1)
+12-24 22:28:48.048 29218 29246 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-24 22:28:48.067 29218 29246 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~p_lcyf90eyoP8t2tGNASgQ==/com.slonInc.vfx-zhhw-mvYqV9UxFWyI0mMKg==/base.apk"],nativeLibraryDirectories=[/data/app/~~p_lcyf90eyoP8t2tGNASgQ==/com.slonInc.vfx-zhhw-mvYqV9UxFWyI0mMKg==/lib/arm64, /data/app/~~p_lcyf90eyoP8t2tGNASgQ==/com.slonInc.vfx-zhhw-mvYqV9UxFWyI0mMKg==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+12-24 22:28:48.078 29218 29246 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7419mb
+12-24 22:28:48.078 29218 29246 I Unity   : SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf0), 4 little (mask: 0xf)
+12-24 22:28:48.078 29218 29246 I Unity   : ApplicationInfo 'com.slonInc.vfx', Version '0.1.0', Min API Level '26', Target API Level '36'
+12-24 22:28:48.078 29218 29246 I Unity   : Built from '6000.5/staging' branch, Version '6000.5.9f1 (b57deb96f08d)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+12-24 22:28:48.078 29218 29246 I Unity   : Device Model 'samsung SM-G973F', OS 'Android OS 12 (API 31)'
+12-24 22:28:48.205 29218 29246 I Unity   : Company Name: SlonInc
+12-24 22:28:48.205 29218 29246 I Unity   : Product Name: VFX Graph_
+12-24 22:28:48.495 29218 29246 I Unity   :     HasWindow = 1, HasFocus = 0
+12-24 22:28:48.495 29218 29246 I Unity   : Handle cmd APP_CMD_WINDOW_RESIZED(3)
+12-24 22:28:48.496 29218 29246 I Unity   : Handle cmd APP_CMD_WINDOW_REDRAW_NEEDED(4)
+12-24 22:28:48.496 29218 29246 I Unity   : Handle cmd APP_CMD_GAINED_FOCUS(7)
+12-24 22:28:48.496 29218 29246 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-24 22:28:50.715 29218 29246 I Unity   : SimulationWorld: effect 'InkTide_G2_Play' ready (5000 points, 5 fields, source 'Swarm', 27 passes).
+12-24 22:28:50.715 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:50.715 29218 29246 I Unity   : SimulationWorld:Build()
+12-24 22:28:50.715 29218 29246 I Unity   : 
+12-24 22:28:50.733 29218 29246 E Unity   : Can't add component because class 'CapsuleCollider' doesn't exist!
+12-24 22:28:50.733 29218 29246 E Unity   : UnityEngine.GameObject:CreatePrimitive(PrimitiveType)
+12-24 22:28:50.733 29218 29246 E Unity   : InkBeaconVisual:CreateBody(String, PrimitiveType, Color, Material&)
+12-24 22:28:50.733 29218 29246 E Unity   : InkBeaconVisual:Ensure()
+12-24 22:28:50.733 29218 29246 E Unity   : InkMatchController:Awake()
+12-24 22:28:50.733 29218 29246 E Unity   : 
+12-24 22:28:50.733 29218 29246 E Unity   : [./Runtime/Misc/GameObjectUtility.cpp line -38138512]
+12-24 22:28:50.733 29218 29246 E Unity   : 
+12-24 22:28:50.761 29218 29246 I Unity   : SimulationWorld: effect 'InkTide_G3_Play' ready (10000 points, 5 fields, source 'Swarm', 27 passes).
+12-24 22:28:50.761 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:50.761 29218 29246 I Unity   : SimulationWorld:Build()
+12-24 22:28:50.761 29218 29246 I Unity   : 
+12-24 22:28:50.806 29218 29246 I Unity   : SimulationWorld: effect 'InkTide_G3_Play' ready (10000 points, 5 fields, source 'Swarm', 27 passes).
+12-24 22:28:50.806 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:50.806 29218 29246 I Unity   : SimulationWorld:Build()
+12-24 22:28:50.806 29218 29246 I Unity   : InkMatchController:BeginMatch(Boolean)
+12-24 22:28:50.806 29218 29246 I Unity   : InkG3PairCompare:Start()
+12-24 22:28:50.806 29218 29246 I Unity   : 
+12-24 22:28:50.806 29218 29246 I Unity   : INK_LOOP cancel reason=restart
+12-24 22:28:50.806 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:50.806 29218 29246 I Unity   : InkFireController:NotifyRestart()
+12-24 22:28:50.806 29218 29246 I Unity   : InkMatchController:BeginMatch(Boolean)
+12-24 22:28:50.806 29218 29246 I Unity   : InkG3PairCompare:Start()
+12-24 22:28:50.806 29218 29246 I Unity   : 
+12-24 22:28:50.807 29218 29246 I Unity   : INK_LOOP cancel reason=restart
+12-24 22:28:50.807 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:50.807 29218 29246 I Unity   : InkMatchController:BeginMatch(Boolean)
+12-24 22:28:50.807 29218 29246 I Unity   : InkG3PairCompare:Start()
+12-24 22:28:50.807 29218 29246 I Unity   : 
+12-24 22:28:50.807 29218 29246 I Unity   : INK_G3 start bonus=1 empty=1 seconds=300 seedRule=waveIndex
+12-24 22:28:50.807 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:50.807 29218 29246 I Unity   : InkMatchController:BeginMatch(Boolean)
+12-24 22:28:50.807 29218 29246 I Unity   : InkG3PairCompare:Start()
+12-24 22:28:50.807 29218 29246 I Unity   : 
+12-24 22:28:50.807 29218 29246 I Unity   : INK_G3_PAIR pair=3 branch=direct bonus=1 loop=-26,0 loopStart=4,2 tapAt=5,9 tap=-18,0
+12-24 22:28:50.807 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:50.807 29218 29246 I Unity   : InkG3PairCompare:Start()
+12-24 22:28:50.807 29218 29246 I Unity   : 
+12-24 22:28:50.815 29218 29246 I Unity   : M3D_PERF_INFO device=samsung SM-G973F api=Vulkan gpu=Mali-G76 screen=1520x720 unity=6000.5.9f1 applied=1 dirtyhash=00d5d5da scene=InkTide_G3_Play camera=22.5 build=b81c27f dirty=1 powersave=0 battery=97 charging=1 tag= args=force=na,render=1,maxn=na,warmup=0,measure=300,autorun=0,quit=0,tag=,scene=InkTide_G3_Play devbuild=0 walk=na
+12-24 22:28:50.815 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:50.815 29218 29246 I Unity   : FPSDisplay:LogDeviceInfo(Boolean)
+12-24 22:28:50.815 29218 29246 I Unity   : FPSDisplay:AdvanceArgs(Single)
+12-24 22:28:50.815 29218 29246 I Unity   : FPSDisplay:Update()
+12-24 22:28:50.815 29218 29246 I Unity   : 
+12-24 22:28:52.451 29218 29246 I Unity   : INK_G3 wave=1 side=L seed=1 due=1 t=1,009 step=59
+12-24 22:28:52.451 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:52.451 29218 29246 I Unity   : InkMatchController:TrySendWave(Int32, Int32, Single)
+12-24 22:28:52.451 29218 29246 I Unity   : InkMatchController:Update()
+12-24 22:28:52.451 29218 29246 I Unity   : 
+12-24 22:28:52.544 29218 29246 I Unity   : INK_G3 spawn wave=1 seed=1 request=1 claimed=500 missing=0 step=60
+12-24 22:28:52.544 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:52.544 29218 29246 I Unity   : <>c__DisplayClass106_0:<RequestSpawnClaim>b__0(SpawnReadbackResult)
+12-24 22:28:52.544 29218 29246 I Unity   : <>c__DisplayClass120_0:<RequestSpawnClaimed>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:52.544 29218 29246 I Unity   : 
+12-24 22:28:52.653 29218 29246 I Unity   : INK_FIRE place slot=0 x=-54,707 z=0 t=1,21 step=71
+12-24 22:28:52.653 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:52.653 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:28:52.653 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:28:52.653 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:28:52.653 29218 29246 I Unity   : 
+12-24 22:28:52.952 29218 29246 I Unity   : INK_FIRE burn_start slot=0 t=1,511 step=89
+12-24 22:28:52.952 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:52.952 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:28:52.952 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:52.952 29218 29246 I Unity   : 
+12-24 22:28:53.455 29218 29246 I Unity   : INK_FIRE place slot=1 x=-50,006 z=0 t=2,012 step=119
+12-24 22:28:53.455 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:53.455 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:28:53.455 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:28:53.455 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:28:53.455 29218 29246 I Unity   : 
+12-24 22:28:53.754 29218 29246 I Unity   : INK_FIRE burn_start slot=1 t=2,313 step=137
+12-24 22:28:53.754 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:53.754 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:28:53.754 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:53.754 29218 29246 I Unity   : 
+12-24 22:28:53.871 29218 29246 I Unity   : INK_FIRE readback slot=1 flash=4 total=4 step_readback=140
+12-24 22:28:53.871 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:53.871 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:53.871 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:53.871 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:53.871 29218 29246 I Unity   : 
+12-24 22:28:53.872 29218 29246 I Unity   : INK_FIRE slot=1 flash=4 total=4
+12-24 22:28:53.872 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:53.872 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:53.872 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:53.872 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:53.872 29218 29246 I Unity   : 
+12-24 22:28:53.873 29218 29246 I Unity   : INK_G3 bonus slot=1 flash=4 add=0
+12-24 22:28:53.873 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:53.873 29218 29246 I Unity   : InkMatchController:TryGrantFlashBonus(Int32, UInt32)
+12-24 22:28:53.873 29218 29246 I Unity   : InkFireController:GrantFlashBonuses(ZoneCounter[], InkMatchController)
+12-24 22:28:53.873 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:28:53.873 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:28:53.873 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:53.873 29218 29246 I Unity   : 
+12-24 22:28:54.255 29218 29246 I Unity   : INK_FIRE place slot=2 x=-45,305 z=0 t=2,814 step=165
+12-24 22:28:54.255 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:54.255 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:28:54.255 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:28:54.255 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:28:54.255 29218 29246 I Unity   : 
+12-24 22:28:54.457 29218 29246 I Unity   : INK_FIRE burn_end slot=0 t=3,015 step=177
+12-24 22:28:54.457 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:54.457 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:28:54.457 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:54.457 29218 29246 I Unity   : 
+12-24 22:28:54.506 29218 29246 I Unity   : INK_FIRE slot=0 flash=0 total=0
+12-24 22:28:54.506 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:54.506 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:28:54.506 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:28:54.506 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:54.506 29218 29246 I Unity   : 
+12-24 22:28:54.507 29218 29246 I Unity   : INK_FIRE final slot=0 flash=0 total=0
+12-24 22:28:54.507 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:54.507 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:28:54.507 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:28:54.507 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:54.507 29218 29246 I Unity   : 
+12-24 22:28:54.556 29218 29246 I Unity   : INK_FIRE burn_start slot=2 t=3,115 step=183
+12-24 22:28:54.556 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:54.556 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:28:54.556 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:54.556 29218 29246 I Unity   : 
+12-24 22:28:54.623 29218 29246 I Unity   : INK_FIRE readback slot=2 flash=16 total=16 step_readback=184
+12-24 22:28:54.623 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:54.623 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:54.623 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:54.623 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:54.623 29218 29246 I Unity   : 
+12-24 22:28:54.624 29218 29246 I Unity   : INK_FIRE slot=2 flash=16 total=16
+12-24 22:28:54.624 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:54.624 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:54.624 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:54.624 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:54.624 29218 29246 I Unity   : 
+12-24 22:28:54.625 29218 29246 I Unity   : INK_G3 bonus slot=2 flash=16 add=0
+12-24 22:28:54.625 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:54.625 29218 29246 I Unity   : InkMatchController:TryGrantFlashBonus(Int32, UInt32)
+12-24 22:28:54.625 29218 29246 I Unity   : InkFireController:GrantFlashBonuses(ZoneCounter[], InkMatchController)
+12-24 22:28:54.625 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:28:54.625 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:28:54.625 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:54.625 29218 29246 I Unity   : 
+12-24 22:28:55.058 29218 29246 I Unity   : INK_FIRE place slot=0 x=-40,604 z=0 t=3,616 step=213
+12-24 22:28:55.058 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.058 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:28:55.058 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:28:55.058 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:28:55.058 29218 29246 I Unity   : 
+12-24 22:28:55.258 29218 29246 I Unity   : INK_FIRE burn_end slot=1 t=3,817 step=225
+12-24 22:28:55.258 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.258 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:28:55.258 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:55.258 29218 29246 I Unity   : 
+12-24 22:28:55.309 29218 29246 I Unity   : INK_FIRE final slot=1 flash=4 total=9
+12-24 22:28:55.309 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.309 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:28:55.309 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:28:55.309 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:55.309 29218 29246 I Unity   : 
+12-24 22:28:55.360 29218 29246 I Unity   : INK_FIRE burn_start slot=0 t=3,917 step=231
+12-24 22:28:55.360 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.360 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:28:55.360 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:55.360 29218 29246 I Unity   : 
+12-24 22:28:55.459 29218 29246 I Unity   : INK_FIRE readback slot=0 flash=20 total=20 step_readback=233
+12-24 22:28:55.459 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.459 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:55.459 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:55.459 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:55.459 29218 29246 I Unity   : 
+12-24 22:28:55.459 29218 29246 I Unity   : INK_FIRE slot=0 flash=20 total=20
+12-24 22:28:55.459 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.459 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:55.459 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:55.459 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:55.459 29218 29246 I Unity   : 
+12-24 22:28:55.460 29218 29246 I Unity   : INK_G3 bonus slot=0 flash=20 add=1 ink=54,956
+12-24 22:28:55.460 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.460 29218 29246 I Unity   : InkMatchController:TryGrantFlashBonus(Int32, UInt32)
+12-24 22:28:55.460 29218 29246 I Unity   : InkFireController:GrantFlashBonuses(ZoneCounter[], InkMatchController)
+12-24 22:28:55.460 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:28:55.460 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:28:55.460 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:55.460 29218 29246 I Unity   : 
+12-24 22:28:55.860 29218 29246 I Unity   : INK_FIRE place slot=1 x=-35,902 z=0 t=4,419 step=261
+12-24 22:28:55.860 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.860 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:28:55.860 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:28:55.860 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:28:55.860 29218 29246 I Unity   : 
+12-24 22:28:55.894 29218 29246 I Unity   : INK_FIRE readback slot=1 flash=4 total=9 step_readback=259
+12-24 22:28:55.894 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.894 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:55.894 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:55.894 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:55.894 29218 29246 I Unity   : 
+12-24 22:28:55.894 29218 29246 I Unity   : INK_FIRE slot=1 flash=4 total=9
+12-24 22:28:55.894 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:55.894 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:55.894 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:55.894 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:55.894 29218 29246 I Unity   : 
+12-24 22:28:56.061 29218 29246 I Unity   : INK_FIRE burn_end slot=2 t=4,619 step=273
+12-24 22:28:56.061 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:56.061 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:28:56.061 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:56.061 29218 29246 I Unity   : 
+12-24 22:28:56.110 29218 29246 I Unity   : INK_FIRE final slot=2 flash=16 total=22
+12-24 22:28:56.110 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:56.110 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:28:56.110 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:28:56.110 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:56.110 29218 29246 I Unity   : 
+12-24 22:28:56.161 29218 29246 I Unity   : INK_FIRE burn_start slot=1 t=4,72 step=279
+12-24 22:28:56.161 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:56.161 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:28:56.161 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:56.161 29218 29246 I Unity   : 
+12-24 22:28:56.662 29218 29246 I Unity   : INK_FIRE place slot=2 x=-31,201 z=0 t=5,221 step=309
+12-24 22:28:56.662 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:56.662 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:28:56.662 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:28:56.662 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:28:56.662 29218 29246 I Unity   : 
+12-24 22:28:56.695 29218 29246 I Unity   : INK_FIRE readback slot=2 flash=16 total=22 step_readback=308
+12-24 22:28:56.695 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:56.695 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:56.695 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:56.695 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:56.695 29218 29246 I Unity   : 
+12-24 22:28:56.696 29218 29246 I Unity   : INK_FIRE slot=2 flash=16 total=22
+12-24 22:28:56.696 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:56.696 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:56.696 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:56.696 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:56.696 29218 29246 I Unity   : 
+12-24 22:28:56.864 29218 29246 I Unity   : INK_FIRE burn_end slot=0 t=5,422 step=321
+12-24 22:28:56.864 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:56.864 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:28:56.864 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:56.864 29218 29246 I Unity   : 
+12-24 22:28:56.913 29218 29246 I Unity   : INK_FIRE final slot=0 flash=20 total=31
+12-24 22:28:56.913 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:56.913 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:28:56.913 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:28:56.913 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:56.913 29218 29246 I Unity   : 
+12-24 22:28:56.963 29218 29246 I Unity   : INK_FIRE burn_start slot=2 t=5,522 step=327
+12-24 22:28:56.963 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:56.963 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:28:56.963 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:56.963 29218 29246 I Unity   : 
+12-24 22:28:57.465 29218 29246 I Unity   : INK_FIRE place slot=0 x=-26,499 z=0 t=6,023 step=357
+12-24 22:28:57.465 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:57.465 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:28:57.465 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:28:57.465 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:28:57.465 29218 29246 I Unity   : 
+12-24 22:28:57.498 29218 29246 I Unity   : INK_FIRE readback slot=0 flash=20 total=31 step_readback=356
+12-24 22:28:57.498 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:57.498 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:57.498 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:57.498 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:57.498 29218 29246 I Unity   : 
+12-24 22:28:57.498 29218 29246 I Unity   : INK_FIRE slot=0 flash=20 total=31
+12-24 22:28:57.498 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:57.498 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:57.498 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:57.498 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:57.498 29218 29246 I Unity   : 
+12-24 22:28:57.666 29218 29246 I Unity   : INK_FIRE burn_end slot=1 t=6,224 step=369
+12-24 22:28:57.666 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:57.666 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:28:57.666 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:57.666 29218 29246 I Unity   : 
+12-24 22:28:57.715 29218 29246 I Unity   : INK_FIRE final slot=1 flash=28 total=47
+12-24 22:28:57.715 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:57.715 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:28:57.715 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:28:57.715 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:57.715 29218 29246 I Unity   : 
+12-24 22:28:57.765 29218 29246 I Unity   : INK_FIRE burn_start slot=0 t=6,324 step=375
+12-24 22:28:57.765 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:57.765 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:28:57.765 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:57.765 29218 29246 I Unity   : 
+12-24 22:28:58.267 29218 29246 I Unity   : INK_FIRE place slot=1 x=-21,799 z=0 t=6,825 step=405
+12-24 22:28:58.267 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:58.267 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:28:58.267 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:28:58.267 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:28:58.267 29218 29246 I Unity   : 
+12-24 22:28:58.284 29218 29246 I Unity   : INK_FIRE readback slot=1 flash=28 total=47 step_readback=403
+12-24 22:28:58.284 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:58.284 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:58.284 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:58.284 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:58.284 29218 29246 I Unity   : 
+12-24 22:28:58.285 29218 29246 I Unity   : INK_FIRE slot=1 flash=28 total=47
+12-24 22:28:58.285 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:58.285 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:58.285 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:58.285 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:58.285 29218 29246 I Unity   : 
+12-24 22:28:58.467 29218 29246 I Unity   : INK_FIRE burn_end slot=2 t=7,026 step=417
+12-24 22:28:58.467 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:58.467 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:28:58.467 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:58.467 29218 29246 I Unity   : 
+12-24 22:28:58.517 29218 29246 I Unity   : INK_FIRE final slot=2 flash=39 total=54
+12-24 22:28:58.517 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:58.517 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:28:58.517 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:28:58.517 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:58.517 29218 29246 I Unity   : 
+12-24 22:28:58.551 29218 29246 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=10.0 frameAvg=23.64 frameP95=16.81 frameMax=2224.07 long=0.009 cpuFrame=18.39 cpuMainAvg=7.69 cpuMainP95=7.99 cpuRenderAvg=1.15 cpuRenderP95=1.57 cpuWaitAvg=10.64 cpuWaitP95=12.87 gpuAvg=14.31 gpuP95=16.82 thermal=0 thermalStart=0 thermalMax=0 buckets=23.6 res=1520x720 hist=0/419/0/1/1/2 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 22:28:58.551 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:58.551 29218 29246 I Unity   : FPSDisplay:WriteLog()
+12-24 22:28:58.551 29218 29246 I Unity   : FPSDisplay:Update()
+12-24 22:28:58.551 29218 29246 I Unity   : 
+12-24 22:28:58.570 29218 29246 I Unity   : INK_FIRE burn_start slot=1 t=7,126 step=423
+12-24 22:28:58.570 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:58.570 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:28:58.570 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:58.570 29218 29246 I Unity   : 
+12-24 22:28:59.270 29218 29246 I Unity   : INK_FIRE burn_end slot=0 t=7,828 step=465
+12-24 22:28:59.270 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:59.270 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:28:59.270 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:28:59.270 29218 29246 I Unity   : 
+12-24 22:28:59.320 29218 29246 I Unity   : INK_FIRE final slot=0 flash=64 total=71
+12-24 22:28:59.320 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:59.320 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:28:59.320 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:28:59.320 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:59.320 29218 29246 I Unity   : 
+12-24 22:28:59.873 29218 29246 I Unity   : INK_FIRE place slot=0 x=-12,397 z=0 t=8,43 step=501
+12-24 22:28:59.873 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:59.873 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:28:59.873 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:28:59.873 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:28:59.873 29218 29246 I Unity   : 
+12-24 22:28:59.904 29218 29246 I Unity   : INK_FIRE readback slot=0 flash=64 total=71 step_readback=500
+12-24 22:28:59.904 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:59.904 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:59.904 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:59.904 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:59.904 29218 29246 I Unity   : 
+12-24 22:28:59.905 29218 29246 I Unity   : INK_FIRE slot=0 flash=64 total=71
+12-24 22:28:59.905 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:28:59.905 29218 29246 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 22:28:59.905 29218 29246 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 22:28:59.905 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:28:59.905 29218 29246 I Unity   : 
+12-24 22:29:00.071 29218 29246 I Unity   : INK_FIRE burn_end slot=1 t=8,63 step=513
+12-24 22:29:00.071 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:00.071 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:29:00.071 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:29:00.071 29218 29246 I Unity   : 
+12-24 22:29:00.124 29218 29246 I Unity   : INK_FIRE final slot=1 flash=59 total=64
+12-24 22:29:00.124 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:00.124 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:29:00.124 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:29:00.124 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:00.124 29218 29246 I Unity   : 
+12-24 22:29:00.172 29218 29246 I Unity   : INK_FIRE burn_start slot=0 t=8,731 step=519
+12-24 22:29:00.172 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:00.172 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:29:00.172 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:29:00.172 29218 29246 I Unity   : 
+12-24 22:29:00.941 29218 29246 I Unity   : INK_G3 beacon hit delta=1 hp=99 total=1 step=562
+12-24 22:29:00.941 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:00.941 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:00.941 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:00.941 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:00.941 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:00.941 29218 29246 I Unity   : 
+12-24 22:29:00.990 29218 29246 I Unity   : INK_G3 beacon hit delta=3 hp=96 total=4 step=565
+12-24 22:29:00.990 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:00.990 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:00.990 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:00.990 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:00.990 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:00.990 29218 29246 I Unity   : 
+12-24 22:29:01.041 29218 29246 I Unity   : INK_G3 beacon hit delta=3 hp=93 total=7 step=568
+12-24 22:29:01.041 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.041 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.041 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.041 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.041 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.041 29218 29246 I Unity   : 
+12-24 22:29:01.092 29218 29246 I Unity   : INK_G3 beacon hit delta=4 hp=89 total=11 step=571
+12-24 22:29:01.092 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.092 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.092 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.092 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.092 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.092 29218 29246 I Unity   : 
+12-24 22:29:01.141 29218 29246 I Unity   : INK_G3 beacon hit delta=3 hp=86 total=14 step=574
+12-24 22:29:01.141 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.141 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.141 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.141 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.141 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.141 29218 29246 I Unity   : 
+12-24 22:29:01.192 29218 29246 I Unity   : INK_G3 beacon hit delta=4 hp=82 total=18 step=577
+12-24 22:29:01.192 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.192 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.192 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.192 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.192 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.192 29218 29246 I Unity   : 
+12-24 22:29:01.241 29218 29246 I Unity   : INK_G3 beacon hit delta=5 hp=77 total=23 step=580
+12-24 22:29:01.241 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.241 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.241 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.241 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.241 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.241 29218 29246 I Unity   : 
+12-24 22:29:01.292 29218 29246 I Unity   : INK_G3 beacon hit delta=6 hp=71 total=29 step=583
+12-24 22:29:01.292 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.292 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.292 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.292 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.292 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.292 29218 29246 I Unity   : 
+12-24 22:29:01.342 29218 29246 I Unity   : INK_G3 beacon hit delta=5 hp=66 total=34 step=586
+12-24 22:29:01.342 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.342 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.342 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.342 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.342 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.342 29218 29246 I Unity   : 
+12-24 22:29:01.392 29218 29246 I Unity   : INK_G3 beacon hit delta=5 hp=61 total=39 step=589
+12-24 22:29:01.392 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.392 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.392 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.392 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.392 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.392 29218 29246 I Unity   : 
+12-24 22:29:01.458 29218 29246 I Unity   : INK_G3 beacon hit delta=1 hp=60 total=40 step=592
+12-24 22:29:01.458 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.458 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.458 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.458 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.458 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.458 29218 29246 I Unity   : 
+12-24 22:29:01.509 29218 29246 I Unity   : INK_G3 beacon hit delta=4 hp=56 total=44 step=596
+12-24 22:29:01.509 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.509 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.509 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.509 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.509 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.509 29218 29246 I Unity   : 
+12-24 22:29:01.559 29218 29246 I Unity   : INK_G3 beacon hit delta=1 hp=55 total=45 step=599
+12-24 22:29:01.559 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.559 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.559 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.559 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.559 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.559 29218 29246 I Unity   : 
+12-24 22:29:01.609 29218 29246 I Unity   : INK_G3 beacon hit delta=5 hp=50 total=50 step=602
+12-24 22:29:01.609 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.609 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.609 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.609 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.609 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.609 29218 29246 I Unity   : 
+12-24 22:29:01.676 29218 29246 I Unity   : INK_G3 beacon hit delta=3 hp=47 total=53 step=605
+12-24 22:29:01.676 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.676 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.676 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.676 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.676 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.676 29218 29246 I Unity   : 
+12-24 22:29:01.677 29218 29246 I Unity   : INK_FIRE burn_end slot=0 t=10,235 step=609
+12-24 22:29:01.677 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.677 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:29:01.677 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:29:01.677 29218 29246 I Unity   : 
+12-24 22:29:01.743 29218 29246 I Unity   : INK_FIRE final slot=0 flash=104 total=109
+12-24 22:29:01.743 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.743 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:29:01.743 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:29:01.743 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.743 29218 29246 I Unity   : 
+12-24 22:29:01.745 29218 29246 I Unity   : INK_G3 beacon hit delta=1 hp=46 total=54 step=609
+12-24 22:29:01.745 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.745 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.745 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.745 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.745 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.745 29218 29246 I Unity   : 
+12-24 22:29:01.793 29218 29246 I Unity   : INK_G3 beacon hit delta=2 hp=44 total=56 step=613
+12-24 22:29:01.793 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.793 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.793 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.793 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.793 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.793 29218 29246 I Unity   : 
+12-24 22:29:01.844 29218 29246 I Unity   : INK_G3 beacon hit delta=3 hp=41 total=59 step=616
+12-24 22:29:01.844 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.844 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.844 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.844 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.844 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.844 29218 29246 I Unity   : 
+12-24 22:29:01.894 29218 29246 I Unity   : INK_G3 beacon hit delta=1 hp=40 total=60 step=619
+12-24 22:29:01.894 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.894 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.894 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.894 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.894 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.894 29218 29246 I Unity   : 
+12-24 22:29:01.994 29218 29246 I Unity   : INK_G3 beacon hit delta=4 hp=36 total=64 step=625
+12-24 22:29:01.994 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:01.994 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:01.994 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:01.994 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:01.994 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:01.994 29218 29246 I Unity   : 
+12-24 22:29:02.047 29218 29246 I Unity   : INK_G3 beacon hit delta=2 hp=34 total=66 step=628
+12-24 22:29:02.047 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:02.047 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:02.047 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:02.047 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:02.047 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:02.047 29218 29246 I Unity   : 
+12-24 22:29:02.160 29218 29246 I Unity   : INK_G3 beacon hit delta=3 hp=31 total=69 step=635
+12-24 22:29:02.160 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:02.160 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:02.160 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:02.160 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:02.160 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:02.160 29218 29246 I Unity   : 
+12-24 22:29:02.211 29218 29246 I Unity   : INK_G3 beacon hit delta=2 hp=29 total=71 step=638
+12-24 22:29:02.211 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:02.211 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:02.211 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:02.211 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:02.211 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:02.211 29218 29246 I Unity   : 
+12-24 22:29:02.262 29218 29246 I Unity   : INK_G3 beacon hit delta=3 hp=26 total=74 step=641
+12-24 22:29:02.262 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:02.262 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:02.262 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:02.262 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:02.262 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:02.262 29218 29246 I Unity   : 
+12-24 22:29:02.377 29218 29246 I Unity   : INK_G3 beacon hit delta=2 hp=24 total=76 step=647
+12-24 22:29:02.377 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:02.377 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:02.377 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:02.377 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:02.377 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:02.377 29218 29246 I Unity   : 
+12-24 22:29:02.428 29218 29246 I Unity   : INK_G3 beacon hit delta=1 hp=23 total=77 step=651
+12-24 22:29:02.428 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:02.428 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:02.428 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:02.428 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:02.428 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:02.428 29218 29246 I Unity   : 
+12-24 22:29:02.595 29218 29246 I Unity   : INK_G3 beacon hit delta=1 hp=22 total=78 step=660
+12-24 22:29:02.595 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:02.595 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:02.595 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:02.595 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:02.595 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:02.595 29218 29246 I Unity   : 
+12-24 22:29:02.929 29218 29246 I Unity   : INK_G3 beacon hit delta=1 hp=21 total=79 step=681
+12-24 22:29:02.929 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:02.929 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:02.929 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:02.929 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:02.929 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:02.929 29218 29246 I Unity   : 
+12-24 22:29:03.080 29218 29246 I Unity   : INK_FIRE place slot=0 x=-4 z=0 t=11,639 step=693
+12-24 22:29:03.080 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:03.080 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:29:03.080 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:29:03.080 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:29:03.080 29218 29246 I Unity   : 
+12-24 22:29:03.381 29218 29246 I Unity   : INK_FIRE burn_start slot=0 t=11,94 step=711
+12-24 22:29:03.381 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:03.381 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:29:03.381 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:29:03.381 29218 29246 I Unity   : 
+12-24 22:29:04.885 29218 29246 I Unity   : INK_FIRE burn_end slot=0 t=13,444 step=801
+12-24 22:29:04.885 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:04.885 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:29:04.885 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:29:04.885 29218 29246 I Unity   : 
+12-24 22:29:04.935 29218 29246 I Unity   : INK_FIRE slot=0 flash=0 total=2
+12-24 22:29:04.935 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:04.935 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:29:04.935 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:29:04.935 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:04.935 29218 29246 I Unity   : 
+12-24 22:29:04.935 29218 29246 I Unity   : INK_FIRE final slot=0 flash=0 total=2
+12-24 22:29:04.935 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:04.935 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:29:04.935 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:29:04.935 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:04.935 29218 29246 I Unity   : 
+12-24 22:29:05.486 29218 29246 I Unity   : INK_FIRE place slot=0 x=-4 z=0 t=14,045 step=837
+12-24 22:29:05.486 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:05.486 29218 29246 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 22:29:05.486 29218 29246 I Unity   : InkG3PairCompare:PlaceFire(Vector2)
+12-24 22:29:05.486 29218 29246 I Unity   : InkG3PairCompare:Update()
+12-24 22:29:05.486 29218 29246 I Unity   : 
+12-24 22:29:05.788 29218 29246 I Unity   : INK_FIRE burn_start slot=0 t=14,346 step=855
+12-24 22:29:05.788 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:05.788 29218 29246 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 22:29:05.788 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:29:05.788 29218 29246 I Unity   : 
+12-24 22:29:05.860 29218 29246 I Unity   : INK_G3 beacon hit delta=1 hp=20 total=80 step=856
+12-24 22:29:05.860 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:05.860 29218 29246 I Unity   : InkMatchController:ApplyBeacon(ZoneReadbackResult)
+12-24 22:29:05.860 29218 29246 I Unity   : InkMatchController:OnCounters(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:05.860 29218 29246 I Unity   : <>c__DisplayClass113_0:<RequestCounters>b__0(ZoneReadbackResult)
+12-24 22:29:05.860 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:05.860 29218 29246 I Unity   : 
+12-24 22:29:07.293 29218 29246 I Unity   : INK_FIRE burn_end slot=0 t=15,851 step=945
+12-24 22:29:07.293 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:07.293 29218 29246 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 22:29:07.293 29218 29246 I Unity   : InkFireController:Update()
+12-24 22:29:07.293 29218 29246 I Unity   : 
+12-24 22:29:07.358 29218 29246 I Unity   : INK_FIRE slot=0 flash=0 total=1
+12-24 22:29:07.358 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:07.358 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:29:07.358 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:29:07.358 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:07.358 29218 29246 I Unity   : 
+12-24 22:29:07.359 29218 29246 I Unity   : INK_FIRE final slot=0 flash=0 total=1
+12-24 22:29:07.359 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:07.359 29218 29246 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 22:29:07.359 29218 29246 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 22:29:07.359 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:07.359 29218 29246 I Unity   : 
+12-24 22:29:07.442 29218 29246 I Unity   : INK_G3 wave=2 side=R seed=2 due=16 t=16,001 step=954
+12-24 22:29:07.442 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:07.442 29218 29246 I Unity   : InkMatchController:TrySendWave(Int32, Int32, Single)
+12-24 22:29:07.442 29218 29246 I Unity   : InkMatchController:Update()
+12-24 22:29:07.442 29218 29246 I Unity   : 
+12-24 22:29:07.492 29218 29246 I Unity   : INK_G3_PAIR done pair=3 branch=direct bonus=1 accepted=11 rejected=8 step=954
+12-24 22:29:07.492 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:07.492 29218 29246 I Unity   : InkG3PairCompare:OnHorizon(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:07.492 29218 29246 I Unity   : <>c__DisplayClass36_0:<RequestHorizon>b__0(ZoneReadbackResult)
+12-24 22:29:07.492 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:07.492 29218 29246 I Unity   : 
+12-24 22:29:07.493 29218 29246 I Unity   : INK_G3_PAIR metrics pair=3 branch=direct bonus=1 stroke=0 fire=165 bonusInk=1 flashKills=98 kills=119 beacon=80 hp=20 ink=9,956 step=954
+12-24 22:29:07.493 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:07.493 29218 29246 I Unity   : InkG3PairCompare:OnHorizon(Int32, Int32, ZoneReadbackResult)
+12-24 22:29:07.493 29218 29246 I Unity   : <>c__DisplayClass36_0:<RequestHorizon>b__0(ZoneReadbackResult)
+12-24 22:29:07.493 29218 29246 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 22:29:07.493 29218 29246 I Unity   : 
+12-24 22:29:08.563 29218 29246 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=20.0 frameAvg=19.58 frameP95=16.79 frameMax=2224.07 long=0.004 cpuFrame=17.40 cpuMainAvg=6.54 cpuMainP95=7.82 cpuRenderAvg=1.14 cpuRenderP95=1.55 cpuWaitAvg=10.81 cpuWaitP95=12.87 gpuAvg=14.09 gpuP95=16.65 thermal=0 thermalStart=0 thermalMax=0 buckets=23.6/16.7 res=1520x720 hist=0/1018/0/1/1/2 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 22:29:08.563 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:08.563 29218 29246 I Unity   : FPSDisplay:WriteLog()
+12-24 22:29:08.563 29218 29246 I Unity   : FPSDisplay:Update()
+12-24 22:29:08.563 29218 29246 I Unity   : 
+12-24 22:29:18.558 29218 29246 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=30.0 frameAvg=18.52 frameP95=16.79 frameMax=2224.07 long=0.003 cpuFrame=17.15 cpuMainAvg=5.86 cpuMainP95=7.66 cpuRenderAvg=1.12 cpuRenderP95=1.49 cpuWaitAvg=11.24 cpuWaitP95=13.15 gpuAvg=13.28 gpuP95=16.47 thermal=0 thermalStart=0 thermalMax=0 buckets=23.6/16.7/16.7 res=1520x720 hist=0/1616/0/1/1/2 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 22:29:18.558 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:18.558 29218 29246 I Unity   : FPSDisplay:WriteLog()
+12-24 22:29:18.558 29218 29246 I Unity   : FPSDisplay:Update()
+12-24 22:29:18.558 29218 29246 I Unity   : 
+12-24 22:29:28.553 29218 29246 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=40.0 frameAvg=18.03 frameP95=16.80 frameMax=2224.07 long=0.002 cpuFrame=17.03 cpuMainAvg=5.56 cpuMainP95=7.60 cpuRenderAvg=1.11 cpuRenderP95=1.48 cpuWaitAvg=11.42 cpuWaitP95=13.21 gpuAvg=12.90 gpuP95=16.16 thermal=0 thermalStart=0 thermalMax=0 buckets=23.6/16.7/16.7/16.7 res=1520x720 hist=0/2214/0/1/1/2 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 22:29:28.553 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:28.553 29218 29246 I Unity   : FPSDisplay:WriteLog()
+12-24 22:29:28.553 29218 29246 I Unity   : FPSDisplay:Update()
+12-24 22:29:28.553 29218 29246 I Unity   : 
+12-24 22:29:38.567 29218 29246 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=50.0 frameAvg=17.75 frameP95=16.79 frameMax=2224.07 long=0.002 cpuFrame=16.96 cpuMainAvg=5.39 cpuMainP95=7.55 cpuRenderAvg=1.11 cpuRenderP95=1.46 cpuWaitAvg=11.51 cpuWaitP95=13.23 gpuAvg=12.68 gpuP95=15.96 thermal=0 thermalStart=0 thermalMax=0 buckets=23.6/16.7/16.7/16.7/16.7 res=1520x720 hist=0/2813/0/1/1/2 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 22:29:38.567 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:38.567 29218 29246 I Unity   : FPSDisplay:WriteLog()
+12-24 22:29:38.567 29218 29246 I Unity   : FPSDisplay:Update()
+12-24 22:29:38.567 29218 29246 I Unity   : 
+12-24 22:29:48.563 29218 29246 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=60.0 frameAvg=17.57 frameP95=16.79 frameMax=2224.07 long=0.001 cpuFrame=16.92 cpuMainAvg=5.29 cpuMainP95=7.47 cpuRenderAvg=1.10 cpuRenderP95=1.46 cpuWaitAvg=11.57 cpuWaitP95=13.24 gpuAvg=12.54 gpuP95=15.78 thermal=0 thermalStart=0 thermalMax=0 buckets=23.6/16.7/16.7/16.7/16.7/16.7 res=1520x720 hist=0/3411/0/1/1/2 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 22:29:48.563 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:48.563 29218 29246 I Unity   : FPSDisplay:WriteLog()
+12-24 22:29:48.563 29218 29246 I Unity   : FPSDisplay:Update()
+12-24 22:29:48.563 29218 29246 I Unity   : 
+12-24 22:29:58.574 29218 29246 I Unity   : M3D_PERF count=10000 maxNeighbors=na force=na render=1 debug=na phase=MEASURE t=70.0 frameAvg=17.44 frameP95=16.80 frameMax=2224.07 long=0.001 cpuFrame=16.89 cpuMainAvg=5.17 cpuMainP95=7.41 cpuRenderAvg=1.08 cpuRenderP95=1.45 cpuWaitAvg=11.66 cpuWaitP95=13.75 gpuAvg=12.54 gpuP95=15.65 thermal=0 thermalStart=0 thermalMax=0 buckets=23.6/16.7/16.7/16.7/16.7/16.7/16.7 res=1520x720 hist=0/4010/0/1/1/2 walk=na walkeff=na cam=22.5 capfrac=na hashrep=1 forcerep=na fieldstage=all fieldrep=1 psize=na
+12-24 22:29:58.574 29218 29246 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 22:29:58.574 29218 29246 I Unity   : FPSDisplay:WriteLog()
+12-24 22:29:58.574 29218 29246 I Unity   : FPSDisplay:Update()
+12-24 22:29:58.574 29218 29246 I Unity   : 

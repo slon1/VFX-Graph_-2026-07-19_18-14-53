@@ -1,0 +1,20 @@
+G3 Streamline capture Dev APK — диагностика (2026-12-24)
+Skill: s10-measure. Preflight: low_power=0, ok.
+
+Сборка/установка:
+- unity build run → Build/mk_gameG3_dev.apk (build_b5dc1bf37080, Succeeded)
+- adb install -r mk_gameG3_dev.apk, lastUpdateTime ~2026-12-24 23:42
+
+Захват:
+- APC: C:\Users\User\Documents\Streamline\Capture_G3_Perf_A_Dev1.apc
+- Scene InkTide_G3_Perf, mode A (force=1 render=1), duration 115 s
+- CLI log: Capture_G3_Perf_A_Dev1-capture-cli.log
+- Logcat (пустой кроме mWakefulness): Capture_G3_Perf_A_Dev1-log.txt
+
+Результат -capture:
+- Created Streamline capture (exit 1)
+- Invalid control code [-1] during live capture (как A1/A2 release)
+- 0000000000 size = 0 bytes, нет report/
+- -report: Failed, CSV не создан
+
+Вывод: Development APK не устранил пустой APC; проблема на этапе live gator/stream (не экспорт). Следующий шаг — починка gator на устройстве / версии Streamline-gator, не повтор серии кадров.

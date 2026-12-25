@@ -1,0 +1,109 @@
+--------- beginning of main
+12-24 21:08:21.252 14026 14026 V Unity   : Context Type: GameActivity
+12-24 21:08:21.278 14026 14053 I Unity   : UnityApplication::CreateInstance
+12-24 21:08:21.278 14026 14053 I Unity   : GameActivity Package Version '4.4.0'
+12-24 21:08:21.280 14026 14053 I Unity   : Starting Game Loop
+12-24 21:08:21.304 14026 14053 I Unity   : Handle cmd APP_CMD_START(11)
+12-24 21:08:21.306 14026 14053 I Unity   : Handle cmd APP_CMD_RESUME(12)
+12-24 21:08:21.334 14026 14053 I Unity   : Handle cmd APP_CMD_PAUSE(14)
+12-24 21:08:21.342 14026 14053 I Unity   : Handle cmd APP_CMD_LOW_MEMORY(10)
+12-24 21:08:21.350 14026 14053 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-24 21:08:21.360 14026 14053 I Unity   : Handle cmd APP_CMD_CONTENT_RECT_CHANGED(5)
+12-24 21:08:21.370 14026 14053 I Unity   : Handle cmd APP_CMD_INIT_WINDOW(1)
+12-24 21:08:21.395 14026 14053 I Unity   : MemoryManager: Using 'Dynamic Heap' Allocator.
+12-24 21:08:21.435 14026 14053 E Unity   : java.lang.ClassNotFoundException: Didn't find class "com.google.android.play.core.assetpacks.AssetPackManager" on path: DexPathList[[zip file "/data/app/~~tvfBe_KU0q6EF4q0KHb1nQ==/com.slonInc.vfx-_PffgI2nHTgqt1ub1XkAcQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~tvfBe_KU0q6EF4q0KHb1nQ==/com.slonInc.vfx-_PffgI2nHTgqt1ub1XkAcQ==/lib/arm64, /data/app/~~tvfBe_KU0q6EF4q0KHb1nQ==/com.slonInc.vfx-_PffgI2nHTgqt1ub1XkAcQ==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+12-24 21:08:21.441 14026 14053 I Unity   : SystemInfo CPU = ARM64 FP ASIMD AES, Cores = 8, Memory = 7419mb
+12-24 21:08:21.441 14026 14053 I Unity   : SystemInfo ARM big.LITTLE configuration: 4 big (mask: 0xf0), 4 little (mask: 0xf)
+12-24 21:08:21.441 14026 14053 I Unity   : ApplicationInfo 'com.slonInc.vfx', Version '0.1.0', Min API Level '26', Target API Level '36'
+12-24 21:08:21.441 14026 14053 I Unity   : Built from '6000.5/staging' branch, Version '6000.5.9f1 (b57deb96f08d)', Build type 'Release', Scripting Backend 'il2cpp', CPU 'arm64-v8a', Stripping 'Enabled'
+12-24 21:08:21.441 14026 14053 I Unity   : Device Model 'samsung SM-G973F', OS 'Android OS 12 (API 31)'
+12-24 21:08:21.824 14026 14053 I Unity   : Company Name: SlonInc
+12-24 21:08:21.825 14026 14053 I Unity   : Product Name: VFX Graph_
+12-24 21:08:22.662 14026 14053 I Unity   :     HasWindow = 1, HasFocus = 0
+12-24 21:08:22.662 14026 14053 I Unity   : Handle cmd APP_CMD_WINDOW_RESIZED(3)
+12-24 21:08:22.663 14026 14053 I Unity   : Handle cmd APP_CMD_WINDOW_REDRAW_NEEDED(4)
+12-24 21:08:22.663 14026 14053 I Unity   : Handle cmd APP_CMD_TERM_WINDOW(2)
+12-24 21:08:22.684 14026 14053 I Unity   : Handle cmd APP_CMD_STOP(15)
+12-24 21:08:22.686 14026 14053 I Unity   : Handle cmd APP_CMD_SAVE_STATE(13)
+12-24 21:08:22.711 14026 14053 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-24 21:08:42.302 14026 14053 I Unity   : Handle cmd APP_CMD_START(11)
+12-24 21:08:42.302 14026 14053 I Unity   : Handle cmd APP_CMD_RESUME(12)
+12-24 21:08:42.321 14026 14053 I Unity   : Handle cmd APP_CMD_INIT_WINDOW(1)
+12-24 21:08:42.362 14026 14053 I Unity   :     HasWindow = 1, HasFocus = 0
+12-24 21:08:42.363 14026 14053 I Unity   : Handle cmd APP_CMD_WINDOW_REDRAW_NEEDED(4)
+12-24 21:08:42.472 14026 14053 I Unity   : Handle cmd APP_CMD_WINDOW_INSETS_CHANGED(17)
+12-24 21:08:42.472 14026 14053 I Unity   : Handle cmd APP_CMD_GAINED_FOCUS(7)
+12-24 21:08:44.560 14026 14053 I Unity   : SimulationWorld: effect 'InkTide_G2_Play' ready (5000 points, 5 fields, source 'Swarm', 27 passes).
+12-24 21:08:44.560 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:08:44.560 14026 14053 I Unity   : SimulationWorld:Build()
+12-24 21:08:44.560 14026 14053 I Unity   : 
+12-24 21:08:56.186 14026 14053 I Unity   : INK_FIRE place slot=0 x=0 z=-4,375 t=10,854 step=325
+12-24 21:08:56.186 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:08:56.186 14026 14053 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 21:08:56.186 14026 14053 I Unity   : InkFireController:OnTapped(Int32, Vector2)
+12-24 21:08:56.186 14026 14053 I Unity   : StrokeGestureRecognizer:Finish(Finger, StrokeGesturePhase, Vector2, Single, Single)
+12-24 21:08:56.186 14026 14053 I Unity   : InkInput:Update()
+12-24 21:08:56.186 14026 14053 I Unity   : 
+12-24 21:08:56.453 14026 14053 I Unity   : INK_FIRE burn_start slot=0 t=11,122 step=333
+12-24 21:08:56.453 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:08:56.453 14026 14053 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 21:08:56.453 14026 14053 I Unity   : InkFireController:Update()
+12-24 21:08:56.453 14026 14053 I Unity   : 
+12-24 21:08:56.687 14026 14053 I Unity   : INK_FIRE readback slot=0 flash=22 total=22 step_readback=337
+12-24 21:08:56.687 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:08:56.687 14026 14053 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 21:08:56.687 14026 14053 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 21:08:56.687 14026 14053 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 21:08:56.687 14026 14053 I Unity   : 
+12-24 21:08:56.687 14026 14053 I Unity   : INK_FIRE slot=0 flash=22 total=22
+12-24 21:08:56.687 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:08:56.687 14026 14053 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 21:08:56.687 14026 14053 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 21:08:56.687 14026 14053 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 21:08:56.687 14026 14053 I Unity   : 
+12-24 21:08:57.957 14026 14053 I Unity   : INK_FIRE burn_end slot=0 t=12,626 step=375
+12-24 21:08:57.957 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:08:57.957 14026 14053 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 21:08:57.957 14026 14053 I Unity   : InkFireController:Update()
+12-24 21:08:57.957 14026 14053 I Unity   : 
+12-24 21:08:58.057 14026 14053 I Unity   : INK_FIRE final slot=0 flash=22 total=122
+12-24 21:08:58.057 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:08:58.057 14026 14053 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 21:08:58.057 14026 14053 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 21:08:58.057 14026 14053 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 21:08:58.057 14026 14053 I Unity   : 
+12-24 21:09:08.353 14026 14053 I Unity   : INK_FIRE place slot=0 x=-22,5 z=0 t=23,022 step=686
+12-24 21:09:08.353 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:09:08.353 14026 14053 I Unity   : InkFireController:TryPlace(Vector2)
+12-24 21:09:08.353 14026 14053 I Unity   : InkFireController:OnTapped(Int32, Vector2)
+12-24 21:09:08.353 14026 14053 I Unity   : StrokeGestureRecognizer:Finish(Finger, StrokeGesturePhase, Vector2, Single, Single)
+12-24 21:09:08.353 14026 14053 I Unity   : InkInput:Update()
+12-24 21:09:08.353 14026 14053 I Unity   : 
+12-24 21:09:08.620 14026 14053 I Unity   : INK_FIRE burn_start slot=0 t=23,289 step=694
+12-24 21:09:08.620 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:09:08.620 14026 14053 I Unity   : InkFireController:LogBurnStart(Int32)
+12-24 21:09:08.620 14026 14053 I Unity   : InkFireController:Update()
+12-24 21:09:08.620 14026 14053 I Unity   : 
+12-24 21:09:08.821 14026 14053 I Unity   : INK_FIRE readback slot=0 flash=5 total=8 step_readback=697
+12-24 21:09:08.821 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:09:08.821 14026 14053 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 21:09:08.821 14026 14053 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 21:09:08.821 14026 14053 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 21:09:08.821 14026 14053 I Unity   : 
+12-24 21:09:08.822 14026 14053 I Unity   : INK_FIRE slot=0 flash=5 total=8
+12-24 21:09:08.822 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:09:08.822 14026 14053 I Unity   : InkFireController:ApplyCounters(ZoneCounter[], Int32, Boolean)
+12-24 21:09:08.822 14026 14053 I Unity   : <>c__DisplayClass64_0:<RequestHudCounters>b__0(ZoneReadbackResult)
+12-24 21:09:08.822 14026 14053 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 21:09:08.822 14026 14053 I Unity   : 
+12-24 21:09:10.124 14026 14053 I Unity   : INK_FIRE burn_end slot=0 t=24,793 step=739
+12-24 21:09:10.124 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:09:10.124 14026 14053 I Unity   : InkFireController:LogBurnEnd(Int32)
+12-24 21:09:10.124 14026 14053 I Unity   : InkFireController:Update()
+12-24 21:09:10.124 14026 14053 I Unity   : 
+12-24 21:09:10.224 14026 14053 I Unity   : INK_FIRE final slot=0 flash=5 total=307
+12-24 21:09:10.224 14026 14053 I Unity   : UnityEngine.DebugLogHandler:Internal_Log(LogType, LogOption, String, Object)
+12-24 21:09:10.224 14026 14053 I Unity   : InkFireController:OnFinal(Int32, Int32, ZoneReadbackResult, Boolean)
+12-24 21:09:10.224 14026 14053 I Unity   : <>c__DisplayClass66_0:<RequestFinal>b__0(ZoneReadbackResult)
+12-24 21:09:10.224 14026 14053 I Unity   : <>c__DisplayClass118_0:<RequestZoneCounters>b__0(AsyncGPUReadbackRequest)
+12-24 21:09:10.224 14026 14053 I Unity   : 

@@ -1,0 +1,10 @@
+Окно Streamline 60–85 с (sim MEASURE t=60..85), захват A1 VerifiedDev.
+M3D_PERF phase=MEASURE t=60.0 / DONE t=85.0, count=10000.
+
+В окне (wall ~02:23:04–02:23:29):
+- INK_FIRE: многократные flash>0 (напр. flash=13..22 на каждом цикле огня).
+- INK_G3 beacon hit: непрерывные попадания (hp=0, delta>0).
+- INK_G3_PERF refill: seed=19..27, need~1.6–2.0k, live после refill ~8.2–9.5k.
+- INK_G3_PERF cycle: live~9366–9499, fireShare~0.596–0.597, beacon нарастает, refill счётчик до 27.
+
+Вывод: полная нагрузка G3 Perf в окне измерения подтверждена.

@@ -153,6 +153,12 @@ public sealed class FPSDisplay : MonoBehaviour
 	private string dirtyHash = "na";
 	private int savedSleepTimeout;
 
+	private bool holdUntilMatchStart;
+	private bool matchMeasureMode;
+	private bool matchSegmentsLogged;
+	private float[] matchTimeSamples;
+	private float[] matchSegSort;
+
 	private int thermalStatus = -1;
 	private int thermalStart = -1;
 	private int thermalMax = -1;
@@ -266,6 +272,7 @@ public sealed class FPSDisplay : MonoBehaviour
 		savedSleepTimeout = Screen.sleepTimeout;
 		Screen.sleepTimeout = SleepTimeout.NeverSleep;
 		AllocateSamples();
+		holdUntilMatchStart = !perfArgs.Autorun && !perfArgs.HasWarmup;
 		if (world == null)
 		{
 			worldResolved = false;
@@ -316,14 +323,15 @@ public sealed class FPSDisplay : MonoBehaviour
 		CaptureTiming(storeSample);
 		if (storeSample)
 		{
-			RecordFrame(lastDtMs);
+			float matchT = matchMeasureMode && world != null ? world.SimulationTime : measureElapsed;
+			RecordFrame(lastDtMs, matchT);
 			measureElapsed += dt;
 			if (measureElapsed >= NonNegative(measureSeconds))
 			{
 				phase = Phase.Done;
 			}
 		}
-		else if (phase == Phase.Warmup && windowElapsed >= NonNegative(warmupSeconds))
+		else if (phase == Phase.Warmup && !holdUntilMatchStart && windowElapsed >= NonNegative(warmupSeconds))
 		{
 			phase = Phase.Measure;
 		}
@@ -348,6 +356,12 @@ public sealed class FPSDisplay : MonoBehaviour
 		if (phase == Phase.Done && !doneLogged)
 		{
 			doneLogged = true;
+			if (matchMeasureMode && !matchSegmentsLogged)
+			{
+				LogMatchSegments();
+				matchSegmentsLogged = true;
+			}
+
 			if (!wroteLog)
 			{
 				WriteLog();
@@ -487,6 +501,8 @@ public sealed class FPSDisplay : MonoBehaviour
 		sampleCap = cap;
 		frameSamples = new float[cap];
 		frameSort = new float[cap];
+		matchTimeSamples = new float[cap];
+		matchSegSort = new float[cap];
 		AllocateSeries(ref cpuFrame, cap);
 		AllocateSeries(ref cpuMain, cap);
 		AllocateSeries(ref cpuRender, cap);
@@ -800,12 +816,127 @@ public sealed class FPSDisplay : MonoBehaviour
 		RebuildDisplay();
 	}
 
-	private void RecordFrame(float ms)
+	/// <summary>Starts frame capture aligned with match sim time (G3 Play §3.4).</summary>
+	public void StartMatchMeasure(float seconds)
+	{
+		holdUntilMatchStart = false;
+		matchMeasureMode = true;
+		matchSegmentsLogged = false;
+		EnsureSampleCapacity(seconds);
+		measureSeconds = Mathf.Max(1f, seconds);
+		ResetWindow();
+		phase = Phase.Measure;
+	}
+
+	/// <summary>Ends match capture early and writes M3D_MATCH_SEG lines.</summary>
+	public void EndMatchMeasure()
+	{
+		if (!matchMeasureMode || matchSegmentsLogged)
+		{
+			return;
+		}
+
+		phase = Phase.Done;
+		LogMatchSegments();
+		matchSegmentsLogged = true;
+		doneLogged = true;
+		WriteLog();
+	}
+
+	private void EnsureSampleCapacity(float seconds)
+	{
+		int cap = Mathf.CeilToInt(Mathf.Max(seconds, measureSeconds) * SampleFpsBudget) + 8;
+		if (cap < 64)
+		{
+			cap = 64;
+		}
+
+		if (frameSamples != null && cap <= sampleCap)
+		{
+			return;
+		}
+
+		sampleCap = cap;
+		frameSamples = new float[cap];
+		frameSort = new float[cap];
+		matchTimeSamples = new float[cap];
+		matchSegSort = new float[cap];
+		AllocateSeries(ref cpuFrame, cap);
+		AllocateSeries(ref cpuMain, cap);
+		AllocateSeries(ref cpuRender, cap);
+		AllocateSeries(ref cpuWait, cap);
+		AllocateSeries(ref gpuTiming, cap);
+	}
+
+	private void LogMatchSegments()
+	{
+		LogMatchSegment("0-60", 0f, 60f);
+		LogMatchSegment("60-180", 60f, 180f);
+		LogMatchSegment("180-300", 180f, 300f);
+	}
+
+	private void LogMatchSegment(string label, float t0, float t1)
+	{
+		if (frameCount <= 0 || matchTimeSamples == null)
+		{
+			Debug.Log("M3D_MATCH_SEG label=" + label + " frames=0 frameAvg=0 frameP95=0");
+			return;
+		}
+
+		int n = 0;
+		float sum = 0f;
+		for (int i = 0; i < frameCount; i++)
+		{
+			float t = matchTimeSamples[i];
+			if (t < t0 || t >= t1)
+			{
+				continue;
+			}
+
+			float ms = frameSamples[i];
+			if (matchSegSort != null)
+			{
+				matchSegSort[n] = ms;
+			}
+
+			n++;
+			sum += ms;
+		}
+
+		if (n <= 0)
+		{
+			Debug.Log(
+				"M3D_MATCH_SEG label=" + label +
+				" t0=" + t0.ToString("0.###", CultureInfo.InvariantCulture) +
+				" t1=" + t1.ToString("0.###", CultureInfo.InvariantCulture) +
+				" frames=0 frameAvg=0 frameP95=0");
+			return;
+		}
+
+		float avg = sum / n;
+		float p95 = matchSegSort != null
+			? Percentile95(matchSegSort, frameSort, n)
+			: avg;
+		Debug.Log(
+			"M3D_MATCH_SEG label=" + label +
+			" t0=" + t0.ToString("0.###", CultureInfo.InvariantCulture) +
+			" t1=" + t1.ToString("0.###", CultureInfo.InvariantCulture) +
+			" frames=" + n.ToString(CultureInfo.InvariantCulture) +
+			" frameAvg=" + avg.ToString("0.###", CultureInfo.InvariantCulture) +
+			" frameP95=" + p95.ToString("0.###", CultureInfo.InvariantCulture));
+	}
+
+	private void RecordFrame(float ms, float matchTime)
 	{
 		CountHist(ms);
 		if (frameCount >= sampleCap)
 		{
 			return;
+		}
+
+		if (matchMeasureMode && matchTimeSamples != null)
+		{
+			matchTimeSamples[frameCount] = matchTime;
 		}
 
 		frameSamples[frameCount++] = ms;

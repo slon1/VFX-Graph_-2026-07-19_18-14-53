@@ -165,7 +165,16 @@ public sealed class SimulationWorld : MonoBehaviour
 
     public int LastSpawnAccepted { get; private set; }
 
+    public int LastSpawnRequestId { get; private set; }
+
     public int ParticleCount => particles != null ? particles.Count : 0;
+
+    /// <summary>When true, Update still renders and does not advance the simulation.</summary>
+    public bool Paused { get; set; }
+
+    public float SimulationTime => simulationTime;
+
+    public int SimulationStep => simulationStep;
 
     private ParticleSet particles;
     private FieldSet fields;
@@ -183,6 +192,9 @@ public sealed class SimulationWorld : MonoBehaviour
     private bool spawnPending;
     private int worldGeneration;
     private int zoneReadSerial;
+    private int spawnReadSerial;
+    private int spawnRequestSerial;
+    private int simulationStep;
     private readonly StrokeSegment[] strokeQueue = new StrokeSegment[StrokeQueueCapacity];
     private readonly StrokeSegment[] strokeUpload = new StrokeSegment[MaxStrokesPerFrame];
     private int strokeQueueCount;
@@ -226,15 +238,17 @@ public sealed class SimulationWorld : MonoBehaviour
     {
         worldGeneration++;
         zoneReadSerial++;
+        spawnReadSerial++;
         NextTrailGeneration();
         ClearStrokes();
         ClearZones();
         spawnPending = false;
+        simulationStep = 0;
         Teardown();
         Build();
     }
 
-    public void EnqueueStroke(in StrokeSegment segment)
+    public bool EnqueueStroke(in StrokeSegment segment)
     {
         if (strokeQueueCount >= StrokeQueueCapacity)
         {
@@ -244,11 +258,12 @@ public sealed class SimulationWorld : MonoBehaviour
                 Debug.LogWarning("SimulationWorld: stroke queue is full; extra segments are dropped.", this);
             }
 
-            return;
+            return false;
         }
 
         strokeQueue[strokeQueueCount] = segment;
         strokeQueueCount++;
+        return true;
     }
 
     public void ClearStrokes()
@@ -316,13 +331,15 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         int generation = worldGeneration;
-        int serial = ++zoneReadSerial;
+        zoneReadSerial++;
+        int step = simulationStep;
         if (forceError || zoneCounterBuffer == null)
         {
             callback(new ZoneReadbackResult
             {
                 Success = false,
                 Generation = generation,
+                Step = step,
                 Counters = null,
             });
             return;
@@ -330,7 +347,7 @@ public sealed class SimulationWorld : MonoBehaviour
 
         AsyncGPUReadback.Request(zoneCounterBuffer, request =>
         {
-            if (serial != zoneReadSerial || generation != worldGeneration)
+            if (generation != worldGeneration)
             {
                 return;
             }
@@ -341,6 +358,7 @@ public sealed class SimulationWorld : MonoBehaviour
                 {
                     Success = false,
                     Generation = generation,
+                    Step = step,
                     Counters = null,
                 });
                 return;
@@ -357,7 +375,76 @@ public sealed class SimulationWorld : MonoBehaviour
             {
                 Success = true,
                 Generation = generation,
+                Step = step,
                 Counters = copy,
+            });
+        });
+    }
+
+    public int ReadSpawnClaimed()
+    {
+        if (spawnClaimed == null)
+        {
+            return 0;
+        }
+
+        var data = new uint[1];
+        spawnClaimed.GetData(data);
+        return (int)data[0];
+    }
+
+    public void RequestSpawnClaimed(Action<SpawnReadbackResult> callback)
+    {
+        if (callback == null)
+        {
+            return;
+        }
+
+        int generation = worldGeneration;
+        spawnReadSerial++;
+        int requestId = LastSpawnRequestId;
+        int step = simulationStep;
+        if (spawnClaimed == null)
+        {
+            callback(new SpawnReadbackResult
+            {
+                Success = false,
+                Generation = generation,
+                RequestId = requestId,
+                Step = step,
+                Claimed = 0,
+            });
+            return;
+        }
+
+        AsyncGPUReadback.Request(spawnClaimed, request =>
+        {
+            if (generation != worldGeneration)
+            {
+                return;
+            }
+
+            if (request.hasError)
+            {
+                callback(new SpawnReadbackResult
+                {
+                    Success = false,
+                    Generation = generation,
+                    RequestId = requestId,
+                    Step = step,
+                    Claimed = 0,
+                });
+                return;
+            }
+
+            var data = request.GetData<uint>();
+            callback(new SpawnReadbackResult
+            {
+                Success = true,
+                Generation = generation,
+                RequestId = requestId,
+                Step = step,
+                Claimed = data.Length > 0 ? (int)data[0] : 0,
             });
         });
     }
@@ -430,10 +517,17 @@ public sealed class SimulationWorld : MonoBehaviour
 
         ParticleMixStats.LoggingEnabled = logMixStats;
         EffectAsset active = Effect;
+        if (Paused)
+        {
+            RenderOnly();
+            return;
+        }
+
         float deltaTime = Time.deltaTime * active.SimulationSpeed;
         AdvanceTrailStep(deltaTime);
         simulationTime += deltaTime;
         context.Time = simulationTime;
+        context.SimulationStep = simulationStep;
 
         int touchCount = 0;
         if (inputRouter != null)
@@ -506,7 +600,14 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         Graphics.ExecuteCommandBuffer(commandBuffer);
+        simulationStep++;
+        context.SimulationStep = simulationStep;
 
+        RenderOnly();
+    }
+
+    private void RenderOnly()
+    {
         PushTrailFrame();
         for (int i = 0; i < binders.Count; i++)
         {
@@ -683,6 +784,8 @@ public sealed class SimulationWorld : MonoBehaviour
         context.ZoneCount = 0;
         context.SpawnClaimed = spawnClaimed;
         context.SpawnCount = 0;
+        context.SpawnDiskCount = 4;
+        context.SimulationStep = 0;
         context.SkipDeadTeam = Effect.SkipDeadTeam;
         context.WorldGeneration = worldGeneration;
         context.Cmd = commandBuffer;
@@ -744,6 +847,7 @@ public sealed class SimulationWorld : MonoBehaviour
         }
 
         simulationTime = 0f;
+        simulationStep = 0;
         built = true;
         Debug.Log(
             $"SimulationWorld: effect '{Effect.name}' ready ({particles.Count} points, " +
@@ -1266,7 +1370,9 @@ public sealed class SimulationWorld : MonoBehaviour
         context.SpawnDisk1 = pendingSpawn.Disk1;
         context.SpawnDisk2 = pendingSpawn.Disk2;
         context.SpawnDisk3 = pendingSpawn.Disk3;
+        context.SpawnDiskCount = pendingSpawn.DiskCount > 0 ? pendingSpawn.DiskCount : 4;
         LastSpawnAccepted = pendingSpawn.Count;
+        LastSpawnRequestId = ++spawnRequestSerial;
         spawnPending = false;
     }
 

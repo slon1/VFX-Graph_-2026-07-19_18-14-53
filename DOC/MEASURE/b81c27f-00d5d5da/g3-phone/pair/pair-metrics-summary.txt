@@ -1,0 +1,26 @@
+# G3 S10 pair metrics (horizon 16s). Logs: g3-phone/pair/pair{N}_{prepared|direct}_b{0|1}.txt
+# Order: bonus 0 then 1; per bonus pairs 0..4; prepared then direct.
+
+bonus=0
+pair=0 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=139 beacon=336 hp=0 ink=100 step=956
+pair=0 direct   stroke=0 fire=165 bonusInk=0 flashKills=103 kills=124 beacon=76 hp=24 ink=8956 step=953
+pair=1 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=154 beacon=318 hp=0 ink=100 step=956
+pair=1 direct   stroke=0 fire=165 bonusInk=0 flashKills=96 kills=123 beacon=79 hp=21 ink=8960 step=953
+pair=2 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=145 beacon=333 hp=0 ink=100 step=955
+pair=2 direct   stroke=0 fire=165 bonusInk=0 flashKills=96 kills=123 beacon=76 hp=24 ink=8959 step=953
+pair=3 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=152 beacon=315 hp=0 ink=100 step=955
+pair=3 direct   stroke=0 fire=165 bonusInk=0 flashKills=105 kills=127 beacon=75 hp=25 ink=8962 step=952
+pair=4 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=149 beacon=329 hp=0 ink=100 step=955
+pair=4 direct   stroke=0 fire=165 bonusInk=0 flashKills=106 kills=128 beacon=79 hp=21 ink=8960 step=952
+
+bonus=1
+pair=0 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=151 beacon=322 hp=0 ink=100 step=955
+pair=0 direct   stroke=0 fire=165 bonusInk=1 flashKills=102 kills=128 beacon=73 hp=27 ink=9961 step=954
+pair=1 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=143 beacon=333 hp=0 ink=100 step=956
+pair=1 direct   stroke=0 fire=165 bonusInk=1 flashKills=103 kills=125 beacon=88 hp=12 ink=9966 step=953
+pair=2 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=148 beacon=328 hp=0 ink=100 step=955
+pair=2 direct   stroke=0 fire=165 bonusInk=1 flashKills=98 kills=123 beacon=74 hp=26 ink=9953 step=952
+pair=3 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=142 beacon=327 hp=0 ink=100 step=956
+pair=3 direct   stroke=0 fire=165 bonusInk=1 flashKills=98 kills=119 beacon=80 hp=20 ink=9956 step=954
+pair=4 prepared stroke=25.092 fire=15 bonusInk=0 flashKills=0 kills=150 beacon=326 hp=0 ink=100 step=956
+pair=4 direct   stroke=0 fire=165 bonusInk=0 flashKills=107 kills=132 beacon=71 hp=29 ink=8958 step=953

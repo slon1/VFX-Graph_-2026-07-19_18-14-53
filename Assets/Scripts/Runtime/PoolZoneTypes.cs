@@ -5,7 +5,9 @@ using UnityEngine;
 public static class DeadSlot
 {
     public const uint TeamId = 7u;
-    public const int MaxZones = 8;
+    public const int MaxZones = 9;
+    public const int MaxFireSlots = 8;
+    public const int BeaconSlot = 8;
 }
 
 public enum ZoneAction : uint
@@ -50,11 +52,23 @@ public struct PoolSpawnRequest
     public Vector4 Disk1;
     public Vector4 Disk2;
     public Vector4 Disk3;
+    /// <summary>Disks used by spawn. 0 keeps the G2 four-disk layout.</summary>
+    public int DiskCount;
 }
 
 public struct ZoneReadbackResult
 {
     public bool Success;
     public int Generation;
+    public int Step;
     public ZoneCounter[] Counters;
+}
+
+public struct SpawnReadbackResult
+{
+    public bool Success;
+    public int Generation;
+    public int RequestId;
+    public int Step;
+    public int Claimed;
 }

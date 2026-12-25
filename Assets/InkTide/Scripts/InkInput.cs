@@ -17,11 +17,14 @@ public sealed class InkInput : MonoBehaviour
     [SerializeField] private Camera rayCamera;
     [SerializeField] private InkTidePanel panel;
     [SerializeField] private LoopRetentionMeter meter;
+    [SerializeField] private InkMatchController match;
     [SerializeField] private float strokeRadius = 3f;
 
     private readonly StrokeGestureRecognizer recognizer = new StrokeGestureRecognizer();
     private readonly bool[] blocked = new bool[StrokeGestureRecognizer.MaxFingers];
     private readonly int[] blockedIds = new int[StrokeGestureRecognizer.MaxFingers];
+    private readonly bool[] aborted = new bool[StrokeGestureRecognizer.MaxFingers];
+    private readonly int[] abortedIds = new int[StrokeGestureRecognizer.MaxFingers];
     private int tapCount;
     private int strokeCount;
     private float tapMarkUntil;
@@ -51,6 +54,11 @@ public sealed class InkInput : MonoBehaviour
         if (rayCamera == null)
         {
             rayCamera = Camera.main;
+        }
+
+        if (match == null)
+        {
+            match = GetComponent<InkMatchController>();
         }
 
         recognizer.Tapped += OnTapped;
@@ -162,8 +170,20 @@ public sealed class InkInput : MonoBehaviour
 
         if (phase == StrokeGesturePhase.Began)
         {
-            blocked[slot] = panel != null && panel.ContainsScreenPoint(position);
+            blocked[slot] = (panel != null && panel.ContainsScreenPoint(position))
+                || (match != null && match.ContainsScreenPoint(position));
             blockedIds[slot] = id;
+            aborted[slot] = false;
+        }
+
+        if (aborted[slot] && abortedIds[slot] == id)
+        {
+            if (phase == StrokeGesturePhase.Ended || phase == StrokeGesturePhase.Canceled)
+            {
+                aborted[slot] = false;
+            }
+
+            return;
         }
 
         if (blocked[slot] && blockedIds[slot] == id)
@@ -176,7 +196,25 @@ public sealed class InkInput : MonoBehaviour
             return;
         }
 
+        if (match != null && !match.CombatEnabled)
+        {
+            return;
+        }
+
         recognizer.Handle(id, phase, position, time, width);
+    }
+
+    public void AbortFinger(int id)
+    {
+        int slot = id % StrokeGestureRecognizer.MaxFingers;
+        if (slot < 0)
+        {
+            slot += StrokeGestureRecognizer.MaxFingers;
+        }
+
+        aborted[slot] = true;
+        abortedIds[slot] = id;
+        meter?.CancelAttempt("ink");
     }
 
     private void OnTapped(int id, Vector2 screen)
@@ -201,6 +239,12 @@ public sealed class InkInput : MonoBehaviour
     {
         if (world == null || !TryWorld(from, out Vector3 a) || !TryWorld(to, out Vector3 b))
         {
+            return;
+        }
+
+        if (match != null)
+        {
+            match.HandleStrokeSegment(id, a, b, strokeRadius);
             return;
         }
 

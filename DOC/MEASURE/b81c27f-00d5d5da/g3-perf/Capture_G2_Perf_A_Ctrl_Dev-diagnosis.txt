@@ -1,0 +1,74 @@
+G2 Perf mode A — контрольный захват Streamline (диагностика), 2026-12-25
+Skill: s10-measure. Preflight: ok (low_power=0, RF8N31SLV7N, lastUpdateTime APK 2026-12-24 23:42).
+
+APK: Build/mk_gameG3_dev.apk на устройстве (тот же заход b81c27f / 00d5d5da).
+
+Команда (полный лог):
+  DOC/MEASURE/b81c27f-00d5d5da/g3-perf/Capture_G2_Perf_A_Ctrl_Dev-capture-cli.log
+
+  powershell -NoProfile -ExecutionPolicy Bypass -File Tools/s10/capture-streamline.ps1 `
+    -Scene InkTide_G2_Perf -Mode A `
+    -ApcName Capture_G2_Perf_A_Ctrl_Dev.apc `
+    -FixtureOut DOC/MEASURE/b81c27f-00d5d5da/g3-perf/Capture_G2_Perf_A_Ctrl_Dev.csv `
+    -LogOut DOC/MEASURE/b81c27f-00d5d5da/g3-perf/Capture_G2_Perf_A_Ctrl_Dev-log.txt
+
+Streamline -capture (ядро):
+  "F:\streamline\Streamline-cli.exe" -capture "...\session-gpu.xml" -template "Mali-G76 - Bifrost" `
+    -package com.slonInc.vfx -activity com.unity3d.player.UnityPlayerGameActivity `
+    -activity-args "-e unity '-m3d_force 1 -m3d_render 1 -m3d_maxn 48 -m3d_warmup 60 -m3d_measure 25 -m3d_autorun -m3d_quit -m3d_tag A -m3d_scene InkTide_G2_Perf'" `
+    -clean-gatord -duration 115 -o "C:\Users\User\Documents\Streamline\Capture_G2_Perf_A_Ctrl_Dev.apc"
+
+APC: C:\Users\User\Documents\Streamline\Capture_G2_Perf_A_Ctrl_Dev.apc
+
+Три проверки
+------------
+1) Сцена запустилась (logcat Unity)?
+   НЕТ в артефакте: Capture_G2_Perf_A_Ctrl_Dev-log.txt содержит только "mWakefulness=Awake"
+   (фоновый logcat-watch не записал Unity; см. G3 Dev1 — та же картина).
+   Косвенно: intent совпадает с штатным capture-streamline; харнесс на этом APK
+   уже поднимал InkTide_G3_Perf (G3A1-720.txt). InkTide_G2_Perf в этом заходе
+   харнессом не снимался.
+
+2) Сырые данные APC ненулевые?
+   НЕТ: 0000000000 = 0 байт (events.xml ~4 МБ, gator-log.txt ~37 КБ — метаданные без live-кадров).
+
+3) CSV экспортируется?
+   НЕТ: -report Failed, Invalid control code [-1]; fixture CSV не создан.
+
+Результат -capture
+------------------
+- Gatord ready → сразу IOException Invalid control code [-1] (live APCLiveFrameCapturer)
+- Created Streamline capture (exit 1)
+- gator-log.txt: Mali counters OK, PrimarySource ...Success, затем Child process termina ~6 с от старта
+
+Сравнение с историческим успехом G2 (тот же Streamline 9.9)
+-------------------------------------------------------------
+Успех: DOC/MEASURE/f1b7b90-b4b653f0/g2-streamline/Capture_G2_G2_Fire_A1-log.txt
+  - CommandLine: ... -m3d_scene InkTide_G2_Perf -inkG2Mode fire
+  - M3D_PERF_INFO devbuild=1 build=f1b7b90 dirtyhash=b4b653f0
+  - Полный logcat 115 с, DONE phase=MEASURE
+  - APC 0000000000 ≈ 21 179 442 байт; -report → CSV
+
+Сейчас (Ctrl Dev):
+  - Без -inkG2Mode (штатный Perf harness intent)
+  - Dev APK b81c27f на телефоне
+  - 0000000000 = 0; [-1] на -capture и -report
+  - logcat пустой
+
+Вывод ветвления (по заданию)
+----------------------------
+G2 на текущей Dev APK даёт тот же [-1] и пустой APC, что G3 Perf A1/A2/Dev1.
+Повторный захват G3 не планировать, пока не починена live-связка Streamline↔gator на S10.
+
+Отличие G2 vs G3 как причина сбоя — маловероятно: обе сцены падают на одном протоколе.
+Вероятная зона: устройство/gator (версия, жизненный цикл процесса, права, конкуренция),
+а не имя сцены в -m3d_scene.
+
+Re-export старого G2 Fire APC с этого ПК по-прежнему OK (см. Capture_G2_G2_Fire_A1-reexport-log.txt).
+
+Следующий шаг (вне этого прогона)
+---------------------------------
+- Сверить gatord на устройстве после capture (ps, остатки, SELinux)
+- Повторить capture после reboot S10 / чистого -clean-gatord вручную
+- При неясности после штатного протокола — эскалация Grok Low по gator/streamline
+- Устранить пустой logcat в capture-streamline (Start-M3dUnityLog / nested powershell)
