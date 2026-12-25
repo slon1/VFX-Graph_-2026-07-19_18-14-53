@@ -167,6 +167,10 @@ public sealed class SimulationWorld : MonoBehaviour
 
     public int LastSpawnRequestId { get; private set; }
 
+    public int LastSpawnStep { get; private set; }
+
+    public float LastSpawnTime { get; private set; }
+
     public int ParticleCount => particles != null ? particles.Count : 0;
 
     /// <summary>When true, Update still renders and does not advance the simulation.</summary>
@@ -207,6 +211,7 @@ public sealed class SimulationWorld : MonoBehaviour
     private readonly Vector4[] swarmPointScratch = new Vector4[SwarmPointParams.Float4Count];
     private readonly TeamRadiusPlayCheck teamRadiusPlayCheck = new TeamRadiusPlayCheck();
     private bool neighborForceEnabled;
+    private float currentUpgradeScale = 1f;
     private IDataSource source;
     private readonly TouchForce[] touchScratch = new TouchForce[InputRouter.MaxTouches];
     private readonly Dictionary<SimPass, ProfilingSampler> samplers =
@@ -243,6 +248,8 @@ public sealed class SimulationWorld : MonoBehaviour
         ClearStrokes();
         ClearZones();
         spawnPending = false;
+        LastSpawnStep = 0;
+        LastSpawnTime = 0f;
         simulationStep = 0;
         Teardown();
         Build();
@@ -306,6 +313,13 @@ public sealed class SimulationWorld : MonoBehaviour
     }
 
     public bool SpawnPending => spawnPending;
+
+    /// <summary>Runtime upgrade multiplier for team current. Missing or non-positive values act as 1.</summary>
+    public float CurrentUpgradeScale
+    {
+        get => currentUpgradeScale;
+        set => currentUpgradeScale = value > 0f ? value : 1f;
+    }
 
     public void ResetZoneSlot(int slot)
     {
@@ -541,6 +555,7 @@ public sealed class SimulationWorld : MonoBehaviour
 
         context.TouchCount = touchCount;
         context.SkipDeadTeam = active.SkipDeadTeam;
+        context.CurrentUpgradeScale = currentUpgradeScale;
         context.WorldGeneration = worldGeneration;
         UploadStrokes();
         UploadZones();
@@ -785,6 +800,8 @@ public sealed class SimulationWorld : MonoBehaviour
         context.SpawnClaimed = spawnClaimed;
         context.SpawnCount = 0;
         context.SpawnDiskCount = 4;
+        context.SpawnMixTeams = 0;
+        context.CurrentUpgradeScale = currentUpgradeScale;
         context.SimulationStep = 0;
         context.SkipDeadTeam = Effect.SkipDeadTeam;
         context.WorldGeneration = worldGeneration;
@@ -1360,6 +1377,7 @@ public sealed class SimulationWorld : MonoBehaviour
         if (!spawnPending)
         {
             context.SpawnCount = 0;
+            context.SpawnMixTeams = 0;
             LastSpawnAccepted = 0;
             return;
         }
@@ -1371,8 +1389,11 @@ public sealed class SimulationWorld : MonoBehaviour
         context.SpawnDisk2 = pendingSpawn.Disk2;
         context.SpawnDisk3 = pendingSpawn.Disk3;
         context.SpawnDiskCount = pendingSpawn.DiskCount > 0 ? pendingSpawn.DiskCount : 4;
+        context.SpawnMixTeams = pendingSpawn.MixTeams;
         LastSpawnAccepted = pendingSpawn.Count;
         LastSpawnRequestId = ++spawnRequestSerial;
+        LastSpawnStep = simulationStep;
+        LastSpawnTime = simulationTime;
         spawnPending = false;
     }
 

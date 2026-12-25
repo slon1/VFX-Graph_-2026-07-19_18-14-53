@@ -217,6 +217,18 @@ public sealed class InkInput : MonoBehaviour
         meter?.CancelAttempt("ink");
     }
 
+    public void AbortHeldGestures()
+    {
+        for (int slot = 0; slot < aborted.Length; slot++)
+        {
+            aborted[slot] = true;
+            abortedIds[slot] = blockedIds[slot];
+        }
+
+        mouseHeld = false;
+        meter?.CancelAttempt("pause");
+    }
+
     private void OnTapped(int id, Vector2 screen)
     {
         tapCount++;

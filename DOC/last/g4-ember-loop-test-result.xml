@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Source: Unity MCP test_run, mode=editor, filter=ProbeLoop_MirroredRightMatchesLeftAndSpendsSameInk.
+     The pipeline returns the result in memory and does not persist an XML file;
+     this file serializes that returned result (Ember). -->
+<test-run total="1" passed="1" failed="0" skipped="0" inconclusive="0" result="Passed" duration="0.2">
+  <properties>
+    <property name="source" value="Unity MCP test_run (user-unity), Unity 6000.5.9f1, project J:\work\VFX Graph_" />
+    <property name="filter" value="ProbeLoop_MirroredRightMatchesLeftAndSpendsSameInk" />
+    <property name="head" value="4d12b77 (working tree, no commit)" />
+  </properties>
+  <test-suite type="TestFixture" name="InkTideG4Tests" fullname="InkTideG4Tests" total="1" passed="1" failed="0" result="Passed">
+    <test-case name="ProbeLoop_MirroredRightMatchesLeftAndSpendsSameInk" fullname="InkTideG4Tests.ProbeLoop_MirroredRightMatchesLeftAndSpendsSameInk" result="Passed" duration="0.1328464" />
+  </test-suite>
+</test-run>

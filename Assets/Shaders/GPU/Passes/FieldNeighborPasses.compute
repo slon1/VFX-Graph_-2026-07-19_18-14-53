@@ -22,6 +22,7 @@ uint ParticleCount;
 int ReadPattern;
 int RepeatSpan;
 int SortedOrder;
+int SharedNeighborhood;
 
 StructuredBuffer<uint> SortedIndices;
 
@@ -398,6 +399,17 @@ void FieldNeighborForce(uint3 id : SV_DispatchThreadID)
         uint slot = texel * 4u + team * 2u;
         float4 packedG = FieldSlots[slot];
         float4 packedA = FieldSlots[slot + 1u];
+        if (SharedNeighborhood != 0)
+        {
+            uint other = team == 0u ? 1u : 0u;
+            uint otherSlot = texel * 4u + other * 2u;
+            float4 otherG = FieldSlots[otherSlot];
+            float4 otherA = FieldSlots[otherSlot + 1u];
+            // ntot already counts both teams in each slot; add alignment, cohesion and own counts.
+            packedG.w += otherG.w;
+            packedA += otherA;
+        }
+
         gs += w * packedG.xy;
         ns += w * packedG.z;
         ng += w * packedG.w;

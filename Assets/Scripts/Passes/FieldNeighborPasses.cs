@@ -639,6 +639,7 @@ public sealed class FieldNeighborForcePass : SimPass, IFieldNeighborPass, IDispo
     [SerializeField] private FieldRepeatReadPattern repeatReadPattern = FieldRepeatReadPattern.Normal;
     [SerializeField, Min(1)] private int repeatSpan = 1;
     [SerializeField] private bool sortedOrder;
+    [SerializeField] private bool sharedNeighborhood;
 
     [NonSerialized] private KernelHandle kernel;
     [NonSerialized] private GraphicsBuffer indexDummy;
@@ -686,6 +687,12 @@ public sealed class FieldNeighborForcePass : SimPass, IFieldNeighborPass, IDispo
     {
         get => sortedOrder;
         set => sortedOrder = value;
+    }
+
+    public bool SharedNeighborhood
+    {
+        get => sharedNeighborhood;
+        set => sharedNeighborhood = value;
     }
 
     /// <summary>Diagnostic stage. Does not change <see cref="SimPass.RepeatCount"/>.</summary>
@@ -751,6 +758,7 @@ public sealed class FieldNeighborForcePass : SimPass, IFieldNeighborPass, IDispo
         cmd.SetComputeIntParam(shader, ReadPatternId, (int)FieldRepeatReadPattern.Normal);
         cmd.SetComputeIntParam(shader, RepeatSpanId, repeatSpan);
         cmd.SetComputeIntParam(shader, SortedOrderId, sortedOrder ? 1 : 0);
+        cmd.SetComputeIntParam(shader, SharedNeighborhoodId, sharedNeighborhood ? 1 : 0);
         BindIndices(cmd, kernel.Index, context);
         cmd.SetComputeIntParam(shader, SimShaderIds.ParticleCount, count);
         Bind(cmd, "position", context.Particles.Get(BuiltinAttributes.Position));
@@ -848,4 +856,5 @@ public sealed class FieldNeighborForcePass : SimPass, IFieldNeighborPass, IDispo
     private static readonly int ReadPatternId = Shader.PropertyToID("ReadPattern");
     private static readonly int RepeatSpanId = Shader.PropertyToID("RepeatSpan");
     private static readonly int SortedOrderId = Shader.PropertyToID("SortedOrder");
+    private static readonly int SharedNeighborhoodId = Shader.PropertyToID("SharedNeighborhood");
 }

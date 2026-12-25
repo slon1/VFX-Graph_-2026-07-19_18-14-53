@@ -7,10 +7,12 @@ using UnityEngine;
 public sealed class InkFireClock
 {
     public const float ChargeSeconds = 0.3f;
+    public const float FastChargeSeconds = 0.15f;
     public const float BurnSeconds = 1.5f;
     public const float FlashHoldUnscaled = 0.12f;
 
     public float Age { get; private set; }
+    public float Charge { get; private set; } = ChargeSeconds;
     public bool Started { get; private set; }
     public bool Burning { get; private set; }
     public bool Finished { get; private set; }
@@ -21,7 +23,13 @@ public sealed class InkFireClock
 
     public void Start()
     {
+        Start(ChargeSeconds);
+    }
+
+    public void Start(float chargeSeconds)
+    {
         Age = 0f;
+        Charge = chargeSeconds > 0f ? chargeSeconds : ChargeSeconds;
         Started = true;
         Burning = false;
         Finished = false;
@@ -41,14 +49,14 @@ public sealed class InkFireClock
 
         float previous = Age;
         Age += Mathf.Max(simDt, 0f);
-        if (!Burning && previous < ChargeSeconds && Age >= ChargeSeconds)
+        if (!Burning && previous < Charge && Age >= Charge)
         {
             Burning = true;
             FirstBurnStep = true;
             flashUntilUnscaled = unscaledNow + FlashHoldUnscaled;
         }
 
-        if (Burning && Age >= ChargeSeconds + BurnSeconds)
+        if (Burning && Age >= Charge + BurnSeconds)
         {
             Burning = false;
             Finished = true;
@@ -66,7 +74,7 @@ public sealed class InkFireClock
                 return 0f;
             }
 
-            return Mathf.Clamp01(Age / ChargeSeconds);
+            return Mathf.Clamp01(Age / Charge);
         }
     }
 }

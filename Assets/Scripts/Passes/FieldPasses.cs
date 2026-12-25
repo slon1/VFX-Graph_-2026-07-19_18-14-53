@@ -213,9 +213,14 @@ public sealed class SampleVelocityFieldPass : ParticleKernelPass
 
     [SerializeField] private string velocityFieldName = "velocity";
     [SerializeField] private float strength = 1f;
+    [SerializeField] private bool useTeamCurrent;
 
     private FieldDescriptor fieldDescriptor;
     private int velocityReadId;
+    private static readonly int UseTeamCurrentId = Shader.PropertyToID("UseTeamCurrent");
+    private static readonly int CurrentUpgradeId = Shader.PropertyToID("CurrentUpgrade");
+    private static readonly int TeamsId = Shader.PropertyToID("Teams");
+    private static GraphicsBuffer dummyTeams;
 
     [NonSerialized] private FieldRequest[] fieldReadsCache;
 
@@ -229,6 +234,12 @@ public sealed class SampleVelocityFieldPass : ParticleKernelPass
     {
         get => velocityFieldName;
         set => velocityFieldName = value;
+    }
+
+    public bool UseTeamCurrent
+    {
+        get => useTeamCurrent;
+        set => useTeamCurrent = value;
     }
 
     public override string DisplayName => "Sample Velocity Field";
@@ -255,7 +266,23 @@ public sealed class SampleVelocityFieldPass : ParticleKernelPass
         context.Cmd.SetComputeTextureParam(Kernel.Shader, Kernel.Index, velocityReadId, field.Current);
         FieldShaderParams.Push(context.Cmd, Kernel.Shader, fieldDescriptor);
         SetFloat(context, SampleStrengthId, strength);
+        bool teamCurrent = useTeamCurrent && context.Teams != null;
+        context.Cmd.SetComputeIntParam(Kernel.Shader, UseTeamCurrentId, teamCurrent ? 1 : 0);
+        float upgrade = context.CurrentUpgradeScale > 0f ? context.CurrentUpgradeScale : 1f;
+        SetFloat(context, CurrentUpgradeId, upgrade);
+        BindBuffer(context, TeamsId, teamCurrent ? context.Teams : DummyTeams());
         DeadSlotSkip.Push(context, Kernel.Shader, Kernel.Index);
+    }
+
+    private static GraphicsBuffer DummyTeams()
+    {
+        if (dummyTeams == null)
+        {
+            dummyTeams = new GraphicsBuffer(GraphicsBuffer.Target.Structured, 1, TeamParams.Stride);
+            dummyTeams.SetData(new TeamParams[1]);
+        }
+
+        return dummyTeams;
     }
 }
 

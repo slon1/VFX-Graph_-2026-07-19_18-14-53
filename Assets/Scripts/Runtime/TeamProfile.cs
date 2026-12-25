@@ -22,6 +22,7 @@ public sealed class TeamProfile
     [SerializeField] private float cohesionWeight;
     [SerializeField] private float cruise;
     [SerializeField] private float turn;
+    [SerializeField] private float currentResponse;
     [SerializeField] private float minSpeed = 4f;
     [SerializeField] private float maxSpeed = 8f;
     [SerializeField] private float maxForce = 12f;
@@ -86,6 +87,13 @@ public sealed class TeamProfile
     {
         get => turn;
         set => turn = NonNegative(value, nameof(value));
+    }
+
+    /// <summary>Per-team current response. 0 means unset and acts as multiplier 1.</summary>
+    public float CurrentResponse
+    {
+        get => currentResponse;
+        set => currentResponse = NonNegative(value, nameof(value));
     }
 
     public float MinSpeed
@@ -245,7 +253,7 @@ public struct TeamParams
                     profile.AlignmentWeight,
                     profile.CohesionWeight,
                     0f),
-                Motion = new Vector4(profile.Cruise, profile.Turn, 0f, 0f),
+                Motion = new Vector4(profile.Cruise, profile.Turn, profile.CurrentResponse, 0f),
                 Classic = new Vector4(profile.MinSpeed, profile.MaxSpeed, profile.MaxForce, profile.ForceGain),
             };
         }

@@ -14,6 +14,15 @@ public sealed class InkMatchController : MonoBehaviour
         Match = 1,
         AwaitResult = 2,
         Result = 3,
+        AwaitChoice = 4,
+        Choice = 5,
+    }
+
+    public enum Upgrade
+    {
+        None = 0,
+        FastIgnite = 1,
+        StrongCurrent = 2,
     }
 
     public enum StrokePreset
@@ -29,6 +38,8 @@ public sealed class InkMatchController : MonoBehaviour
     public const float BasicStrokeRadius = 3f;
     public const float WideStrokeRadius = 4f;
     public const float WideStrokeCostPerMeter = 0.3f;
+    public const float StrongCurrentScale = 1.25f;
+    public const float FastCurrentResponse = 0.6f;
 
     [SerializeField] private SimulationWorld world;
     [SerializeField] private InkFireController fire;
@@ -49,6 +60,7 @@ public sealed class InkMatchController : MonoBehaviour
     [SerializeField] private float fireCooldown = 0.75f;
     [SerializeField] private float beaconRadius = 3f;
     [SerializeField] private int perfSeed = 1;
+    [SerializeField] private bool g4Mode;
 
     private readonly ZoneCommand[] zoneScratch = new ZoneCommand[DeadSlot.MaxZones];
     private Phase phase = Phase.Start;
@@ -73,13 +85,33 @@ public sealed class InkMatchController : MonoBehaviour
     private float inkSpentFire;
     private int wavesAccepted;
     private int lastSpawnClaimed;
+    private int lastSpawnRequestId;
+    private int lastSpawnStep;
+    private float lastSpawnTime;
+    private float cpuSpawnReadbackTime;
     private int lastSeenSpawnRequest;
+    private bool hpZeroConfirmed;
+    private float hpZeroTime;
+    private int hpZeroStep;
     private int pendingClaimWave;
     private int pendingClaimSeed;
+    private int pendingClaimMixed;
+    private bool pendingClaimLeft;
     private int finalStep;
     private bool finalStepLatched;
     private Rect startRect = new Rect(0f, 0f, 280f, 204f);
     private Rect resultRect = new Rect(0f, 0f, 280f, 140f);
+    private Rect choiceRect = new Rect(0f, 0f, 320f, 220f);
+    private float matchClock;
+    private Upgrade upgrade;
+    private int pendingChoiceWave;
+    private int resumeWave;
+    private bool choiceReadIssued;
+    private bool probeRun;
+    private bool probeMixed;
+    private bool probeLeft = true;
+    private int probeSeed = 1;
+    private Upgrade probeUpgrade;
 
     public Phase CurrentPhase => phase;
     public bool CombatEnabled => phase == Phase.Match && world != null && !world.Paused;
@@ -87,6 +119,11 @@ public sealed class InkMatchController : MonoBehaviour
     public StrokePreset Preset => strokePreset;
     public float ActiveStrokeRadius => strokePreset == StrokePreset.Wide ? WideStrokeRadius : BasicStrokeRadius;
     public float ActiveStrokeCostPerMeter => strokePreset == StrokePreset.Wide ? WideStrokeCostPerMeter : strokeCostPerMeter;
+    public float ActiveChargeSeconds => upgrade == Upgrade.FastIgnite ? InkFireClock.FastChargeSeconds : InkFireClock.ChargeSeconds;
+    public Upgrade CurrentUpgrade => upgrade;
+    public bool G4Mode => g4Mode;
+    public bool ProbeRun => probeRun;
+    public float MatchClock => g4Mode ? matchClock : Time.time;
     public float Ink => ink;
     public float InkSpentStroke => inkSpentStroke;
     public float InkSpentFire => inkSpentFire;
@@ -96,6 +133,13 @@ public sealed class InkMatchController : MonoBehaviour
     public int FinalStep => finalStep;
     public int WavesAccepted => wavesAccepted;
     public int LastSpawnClaimed => lastSpawnClaimed;
+    public int LastSpawnRequestId => lastSpawnRequestId;
+    public int LastSpawnStep => lastSpawnStep;
+    public float LastSpawnTime => lastSpawnTime;
+    public float CpuSpawnReadbackTime => cpuSpawnReadbackTime;
+    public bool HpZeroConfirmed => hpZeroConfirmed;
+    public float HpZeroTime => hpZeroTime;
+    public int HpZeroStep => hpZeroStep;
     public float MatchSeconds
     {
         get => matchSeconds;
@@ -129,6 +173,11 @@ public sealed class InkMatchController : MonoBehaviour
     {
         Bind();
         if (InkG3Launch.TryGetPair(out _, out _, out _))
+        {
+            return;
+        }
+
+        if (InkG4Launch.TryGetProbe(out _, out _, out _, out _, out _))
         {
             return;
         }
@@ -169,6 +218,10 @@ public sealed class InkMatchController : MonoBehaviour
             if (!world.Paused)
             {
                 ink = Mathf.Min(inkCapacity, ink + inkRegen * dt);
+                if (g4Mode)
+                {
+                    matchClock += dt;
+                }
             }
 
             if (!perfLoad)
@@ -183,6 +236,10 @@ public sealed class InkMatchController : MonoBehaviour
             {
                 EnterAwaitResult();
             }
+        }
+        else if (phase == Phase.AwaitChoice)
+        {
+            RequestCounters();
         }
         else if (phase == Phase.AwaitResult)
         {
@@ -207,6 +264,11 @@ public sealed class InkMatchController : MonoBehaviour
             return ResultGuiRect().Contains(gui);
         }
 
+        if (phase == Phase.Choice || phase == Phase.AwaitChoice)
+        {
+            return ChoiceGuiRect().Contains(gui);
+        }
+
         return false;
     }
 
@@ -225,7 +287,7 @@ public sealed class InkMatchController : MonoBehaviour
             return false;
         }
 
-        if (Time.time < cooldownUntil)
+        if (CooldownNow() < cooldownUntil)
         {
             reason = "Огонь перезаряжается";
             return false;
@@ -244,7 +306,7 @@ public sealed class InkMatchController : MonoBehaviour
     {
         ink = Mathf.Max(0f, ink - fireCost);
         inkSpentFire += fireCost;
-        cooldownUntil = Time.time + fireCooldown;
+        cooldownUntil = CooldownNow() + fireCooldown;
     }
 
     public void HandleStrokeSegment(int finger, Vector3 a, Vector3 b, float radius)
@@ -312,7 +374,7 @@ public sealed class InkMatchController : MonoBehaviour
 
     public void SetStrokePreset(StrokePreset preset)
     {
-        if (phase != Phase.Start)
+        if (phase != Phase.Start || g4Mode)
         {
             return;
         }
@@ -328,6 +390,11 @@ public sealed class InkMatchController : MonoBehaviour
     public void BeginMatch(bool keepBonus)
     {
         Bind();
+        if (g4Mode)
+        {
+            strokePreset = StrokePreset.Wide;
+        }
+
         if (input != null)
         {
             input.StrokeRadius = ActiveStrokeRadius;
@@ -352,6 +419,7 @@ public sealed class InkMatchController : MonoBehaviour
 
         fire?.NotifyRestart();
         meter?.CancelAttempt("restart");
+        ApplyUpgrade(probeRun ? probeUpgrade : Upgrade.None);
         phase = Phase.Match;
         if (!perfLoad && Camera.main != null)
         {
@@ -366,7 +434,9 @@ public sealed class InkMatchController : MonoBehaviour
             " seedRule=waveIndex" +
             " preset=" + (strokePreset == StrokePreset.Wide ? "wide" : "basic") +
             " radius=" + ActiveStrokeRadius.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
-            " cost=" + ActiveStrokeCostPerMeter.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture));
+            " cost=" + ActiveStrokeCostPerMeter.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+            " g4=" + (g4Mode ? 1 : 0) +
+            " upgrade=" + upgrade);
     }
 
     public void PlayAgain()
@@ -450,6 +520,15 @@ public sealed class InkMatchController : MonoBehaviour
             {
                 matchSeconds = Mathf.Max(0.1f, seconds);
             }
+            else if (args[i] == "-inkG4Bonus" && i + 1 < args.Length)
+            {
+                bonusEnabled = args[i + 1] != "0";
+            }
+        }
+
+        if (g4Mode)
+        {
+            strokePreset = StrokePreset.Wide;
         }
     }
 
@@ -473,7 +552,121 @@ public sealed class InkMatchController : MonoBehaviour
         inkSpentFire = 0f;
         wavesAccepted = 0;
         lastSpawnClaimed = 0;
+        lastSpawnRequestId = 0;
+        lastSpawnStep = 0;
+        lastSpawnTime = 0f;
+        cpuSpawnReadbackTime = 0f;
+        hpZeroConfirmed = false;
+        hpZeroTime = 0f;
+        hpZeroStep = 0;
+        matchClock = 0f;
+        pendingChoiceWave = 0;
+        resumeWave = 0;
+        choiceReadIssued = false;
+        upgrade = Upgrade.None;
         phase = Phase.Start;
+    }
+
+    public void ConfigureProbe(bool mixed, bool left, int seed, Upgrade startUpgrade)
+    {
+        probeRun = true;
+        probeMixed = mixed;
+        probeLeft = left;
+        probeSeed = Mathf.Max(1, seed);
+        probeUpgrade = startUpgrade;
+        g4Mode = true;
+        bonusEnabled = true;
+        strokePreset = StrokePreset.Wide;
+        autoStart = true;
+        HoldFinish = true;
+        matchSeconds = 20f;
+    }
+
+    public void TickEarlyPause()
+    {
+        Bind();
+        if (!g4Mode || probeRun || world == null || phase != Phase.Match || world.Paused)
+        {
+            return;
+        }
+
+        if (nextWave >= WaveCount)
+        {
+            return;
+        }
+
+        int upcoming = nextWave + 1;
+        if (upcoming == resumeWave)
+        {
+            return;
+        }
+
+        if (upcoming != 2 && upcoming != 3)
+        {
+            return;
+        }
+
+        float due = WaveTime(nextWave);
+        if (world.SimulationTime + 1e-4f < due)
+        {
+            return;
+        }
+
+        EnterChoicePause(upcoming);
+    }
+
+    public void SelectUpgrade(Upgrade next)
+    {
+        if (phase != Phase.Choice)
+        {
+            return;
+        }
+
+        ApplyUpgrade(next);
+        resumeWave = pendingChoiceWave;
+        pendingChoiceWave = 0;
+        finalStepLatched = false;
+        phase = Phase.Match;
+        if (world != null)
+        {
+            world.Paused = false;
+        }
+
+        Debug.Log("INK_G4 choice upgrade=" + upgrade + " wave=" + (nextWave + 1));
+    }
+
+    private void EnterChoicePause(int upcomingWave)
+    {
+        pendingChoiceWave = upcomingWave;
+        choiceReadIssued = false;
+        phase = Phase.AwaitChoice;
+        if (world != null)
+        {
+            world.Paused = true;
+            finalStep = world.SimulationStep;
+            finalStepLatched = true;
+        }
+
+        input?.AbortHeldGestures();
+        meter?.CancelAttempt("pause");
+        Debug.Log(
+            "INK_G4 pause wave=" + upcomingWave +
+            " t=" + (world != null ? world.SimulationTime.ToString("0.###") : "0") +
+            " step=" + (world != null ? world.SimulationStep : 0));
+    }
+
+    private void ApplyUpgrade(Upgrade next)
+    {
+        upgrade = next;
+        if (world != null)
+        {
+            world.CurrentUpgradeScale = next == Upgrade.StrongCurrent ? StrongCurrentScale : 1f;
+        }
+    }
+
+    private float CooldownNow()
+    {
+        return g4Mode ? matchClock : Time.time;
     }
 
     private void TryLaunchWaves()
@@ -489,7 +682,7 @@ public sealed class InkMatchController : MonoBehaviour
             return;
         }
 
-        if (nextWave >= WaveCount)
+        if (nextWave >= WaveCount || (probeRun && nextWave >= 1))
         {
             return;
         }
@@ -501,13 +694,14 @@ public sealed class InkMatchController : MonoBehaviour
         }
 
         int waveNumber = nextWave + 1;
-        int seed = waveNumber;
+        int seed = probeRun ? probeSeed : waveNumber;
         TrySendWave(waveNumber, seed, due);
     }
 
     private void TrySendWave(int waveNumber, int seed, float due)
     {
-        bool left = (waveNumber % 2) == 1;
+        bool left = probeRun ? probeLeft : (waveNumber % 2) == 1;
+        bool mixed = g4Mode && (probeRun ? probeMixed : (waveNumber % 2) == 0);
         if (world.SpawnPending)
         {
             waveHeld = true;
@@ -517,7 +711,9 @@ public sealed class InkMatchController : MonoBehaviour
             return;
         }
 
-        bool ok = world.TryEnqueuePoolSpawn(MakeWave(left, seed));
+        PoolSpawnRequest request = MakeWave(left, seed);
+        request.MixTeams = mixed ? 1 : 0;
+        bool ok = world.TryEnqueuePoolSpawn(request);
         if (!ok)
         {
             waveHeld = true;
@@ -529,12 +725,20 @@ public sealed class InkMatchController : MonoBehaviour
 
         waveHeld = false;
         nextWave = waveNumber;
+        if (resumeWave == waveNumber)
+        {
+            resumeWave = 0;
+        }
+
         wavesAccepted++;
         pendingClaimWave = waveNumber;
         pendingClaimSeed = seed;
+        pendingClaimMixed = mixed ? 1 : 0;
+        pendingClaimLeft = left;
         Debug.Log(
-            "INK_G3 wave=" + waveNumber +
+            (g4Mode ? "INK_G4" : "INK_G3") + " wave=" + waveNumber +
             " side=" + (left ? "L" : "R") +
+            " mixed=" + (mixed ? 1 : 0) +
             " seed=" + seed +
             " due=" + due.ToString("0.###") +
             " t=" + world.SimulationTime.ToString("0.###") +
@@ -549,11 +753,11 @@ public sealed class InkMatchController : MonoBehaviour
         }
 
         lastSeenSpawnRequest = world.LastSpawnRequestId;
-        RequestSpawnClaim(pendingClaimWave, pendingClaimSeed);
+        RequestSpawnClaim(pendingClaimWave, pendingClaimSeed, pendingClaimMixed, pendingClaimLeft);
         pendingClaimWave = 0;
     }
 
-    private void RequestSpawnClaim(int waveNumber, int seed)
+    private void RequestSpawnClaim(int waveNumber, int seed, int mixed, bool left)
     {
         if (spawnReadPending || world == null)
         {
@@ -577,15 +781,100 @@ public sealed class InkMatchController : MonoBehaviour
             }
 
             lastSpawnClaimed = Mathf.Min(result.Claimed, WaveSize);
+            lastSpawnRequestId = result.RequestId;
+            lastSpawnStep = world != null ? world.LastSpawnStep : result.Step;
+            lastSpawnTime = world != null ? world.LastSpawnTime : 0f;
+            cpuSpawnReadbackTime = Time.realtimeSinceStartup;
             int missing = Mathf.Max(0, WaveSize - lastSpawnClaimed);
             Debug.Log(
-                "INK_G3 spawn wave=" + waveNumber +
+                (g4Mode ? "INK_G4" : "INK_G3") + " spawn wave=" + waveNumber +
                 " seed=" + seed +
                 " request=" + result.RequestId +
                 " claimed=" + lastSpawnClaimed +
                 " missing=" + missing +
                 " step=" + result.Step);
+            if (g4Mode)
+            {
+                LogSpawnComposition(waveNumber, result.RequestId, lastSpawnClaimed, mixed, left);
+            }
         });
+    }
+
+    private void LogSpawnComposition(int waveNumber, int requestId, int claimed, int mixed, bool left)
+    {
+        int requestedRegular = mixed != 0 ? 200 : 250;
+        int requestedFast = mixed != 0 ? 50 : 0;
+        int regular0 = 0;
+        int fast0 = 0;
+        int regular1 = 0;
+        int fast1 = 0;
+        if (world != null
+            && world.TryGetParticleBuffer(BuiltinAttributes.TeamId, out GraphicsBuffer teams)
+            && world.TryGetParticleBuffer(BuiltinAttributes.Position, out GraphicsBuffer positions))
+        {
+            uint[] ids = new uint[teams.count];
+            Vector3[] pos = new Vector3[positions.count];
+            teams.GetData(ids);
+            positions.GetData(pos);
+            for (int i = 0; i < ids.Length; i++)
+            {
+                if (ids[i] == DeadSlot.TeamId)
+                {
+                    continue;
+                }
+
+                bool upper = pos[i].z >= 0f;
+                if (ids[i] == 1u)
+                {
+                    if (upper)
+                    {
+                        fast1++;
+                    }
+                    else
+                    {
+                        fast0++;
+                    }
+                }
+                else if (upper)
+                {
+                    regular1++;
+                }
+                else
+                {
+                    regular0++;
+                }
+            }
+        }
+
+        int accepted = Mathf.Min(claimed, WaveSize);
+        int disk0 = (accepted + 1) / 2;
+        int disk1 = accepted / 2;
+        int expectFast0 = mixed != 0 ? disk0 / 5 : 0;
+        int expectFast1 = mixed != 0 ? disk1 / 5 : 0;
+        int expectRegular0 = disk0 - expectFast0;
+        int expectRegular1 = disk1 - expectFast1;
+        Debug.Log(
+            "INK_G4 composition wave=" + waveNumber +
+            " request=" + requestId +
+            " side=" + (left ? "L" : "R") +
+            " mixed=" + mixed +
+            " claimed=" + claimed +
+            " reqD0r=" + requestedRegular +
+            " reqD0f=" + requestedFast +
+            " reqD1r=" + requestedRegular +
+            " reqD1f=" + requestedFast +
+            " expD0r=" + expectRegular0 +
+            " expD0f=" + expectFast0 +
+            " expD1r=" + expectRegular1 +
+            " expD1f=" + expectFast1 +
+            " liveD0r=" + regular0 +
+            " liveD0f=" + fast0 +
+            " liveD1r=" + regular1 +
+            " liveD1f=" + fast1 +
+            " missD0r=" + Mathf.Max(0, requestedRegular - expectRegular0) +
+            " missD0f=" + Mathf.Max(0, requestedFast - expectFast0) +
+            " missD1r=" + Mathf.Max(0, requestedRegular - expectRegular1) +
+            " missD1f=" + Mathf.Max(0, requestedFast - expectFast1));
     }
 
     private void SubmitMatchZones()
@@ -630,11 +919,8 @@ public sealed class InkMatchController : MonoBehaviour
         if (world != null)
         {
             world.Paused = true;
-            if (!finalStepLatched)
-            {
-                finalStep = world.SimulationStep;
-                finalStepLatched = true;
-            }
+            finalStep = world.SimulationStep;
+            finalStepLatched = true;
         }
 
         phase = Phase.AwaitResult;
@@ -693,12 +979,54 @@ public sealed class InkMatchController : MonoBehaviour
             return;
         }
 
+        bool coversBoundary = !finalStepLatched || result.Step >= finalStep;
+        if (phase == Phase.AwaitChoice || phase == Phase.AwaitResult)
+        {
+            if (!result.Success)
+            {
+                if (phase == Phase.AwaitResult)
+                {
+                    finalReadIssued = false;
+                }
+
+                return;
+            }
+
+            // G4: на паузе выбора не принимаем снимок предыдущей границы. G3 финиш:
+            // устаревший снимок до finalStep обновляет счётчик, исход ждёт шага finalStep.
+            if (phase == Phase.AwaitChoice && !coversBoundary)
+            {
+                return;
+            }
+        }
+
         ApplyBeacon(result);
         ApplyFlashBonus(result);
         if (health <= 0 && !defeatLatched && phase == Phase.Match && !HoldFinish && !perfLoad)
         {
             defeatLatched = true;
             EnterAwaitResult();
+        }
+
+        if (phase == Phase.AwaitChoice)
+        {
+            if (!finalStepLatched || result.Step < finalStep)
+            {
+                return;
+            }
+
+            if (health <= 0 && !HoldFinish)
+            {
+                defeatLatched = true;
+                EnterAwaitResult();
+                resultText = "Поражение";
+                phase = Phase.Result;
+                return;
+            }
+
+            phase = Phase.Choice;
+            Debug.Log("INK_G4 choice open wave=" + pendingChoiceWave + " hp=" + health + " upgrade=" + upgrade);
+            return;
         }
 
         if (phase != Phase.AwaitResult || !result.Success)
@@ -744,6 +1072,12 @@ public sealed class InkMatchController : MonoBehaviour
             int delta = (int)(total - appliedBeacon);
             health = Mathf.Max(0, health - delta);
             appliedBeacon = total;
+            if (health <= 0 && !hpZeroConfirmed)
+            {
+                hpZeroConfirmed = true;
+                hpZeroTime = world != null ? world.SimulationTime : 0f;
+                hpZeroStep = result.Step;
+            }
             Debug.Log(
                 "INK_G3 beacon hit delta=" + delta +
                 " hp=" + health +
@@ -789,7 +1123,7 @@ public sealed class InkMatchController : MonoBehaviour
     {
         GUI.Label(new Rect(8f, 8f, 320f, 22f), "маяк " + health);
         GUI.Label(new Rect(8f, 30f, 320f, 22f), "чернила " + ink.ToString("0.0"));
-        float remain = phase == Phase.Match || phase == Phase.AwaitResult
+        float remain = phase == Phase.Match || phase == Phase.AwaitResult || phase == Phase.AwaitChoice || phase == Phase.Choice
             ? Mathf.Max(0f, matchSeconds - (world != null ? world.SimulationTime : 0f))
             : matchSeconds;
         GUI.Label(new Rect(8f, 52f, 320f, 22f), "время " + remain.ToString("0.0"));
@@ -805,22 +1139,62 @@ public sealed class InkMatchController : MonoBehaviour
                 bonusEnabled = next;
             }
 
-            bool basic = GUI.Toggle(new Rect(rect.x + 12f, rect.y + 84f, 250f, 22f), strokePreset == StrokePreset.Basic, "Базовый · 3 м · 0,5/м");
-            if (basic && strokePreset != StrokePreset.Basic)
+            float startY = 84f;
+            if (!g4Mode)
             {
-                SetStrokePreset(StrokePreset.Basic);
+                bool basic = GUI.Toggle(new Rect(rect.x + 12f, rect.y + 84f, 250f, 22f), strokePreset == StrokePreset.Basic, "Базовый · 3 м · 0,5/м");
+                if (basic && strokePreset != StrokePreset.Basic)
+                {
+                    SetStrokePreset(StrokePreset.Basic);
+                }
+
+                bool wide = GUI.Toggle(new Rect(rect.x + 12f, rect.y + 108f, 250f, 22f), strokePreset == StrokePreset.Wide, "Широкий · 4 м · 0,3/м");
+                if (wide && strokePreset != StrokePreset.Wide)
+                {
+                    SetStrokePreset(StrokePreset.Wide);
+                }
+
+                startY = 140f;
+            }
+            else
+            {
+                GUI.Label(new Rect(rect.x + 12f, rect.y + 84f, 250f, 22f), "Штрих 4 м · 0,3/м");
+                startY = 116f;
             }
 
-            bool wide = GUI.Toggle(new Rect(rect.x + 12f, rect.y + 108f, 250f, 22f), strokePreset == StrokePreset.Wide, "Широкий · 4 м · 0,3/м");
-            if (wide && strokePreset != StrokePreset.Wide)
-            {
-                SetStrokePreset(StrokePreset.Wide);
-            }
-
-            if (GUI.Button(new Rect(rect.x + 12f, rect.y + 140f, 120f, 32f), "Начать"))
+            if (GUI.Button(new Rect(rect.x + 12f, rect.y + startY, 120f, 32f), "Начать"))
             {
                 BeginMatch(keepBonus: true);
             }
+        }
+        else if (phase == Phase.Choice || phase == Phase.AwaitChoice)
+        {
+            Rect rect = ChoiceGuiRect();
+            GUI.Box(rect, phase == Phase.AwaitChoice ? "Пауза" : "Выбор улучшения");
+            int wave = pendingChoiceWave > 0 ? pendingChoiceWave : nextWave + 1;
+            bool left = (wave % 2) == 1;
+            bool mixed = (wave % 2) == 0;
+            GUI.Label(new Rect(rect.x + 12f, rect.y + 28f, 290f, 22f), "Волна " + wave + " · " + (left ? "слева" : "справа"));
+            GUI.Label(
+                new Rect(rect.x + 12f, rect.y + 50f, 290f, 22f),
+                mixed ? "400 обычных · 100 скоростных" : "500 обычных");
+            if (wave >= 3)
+            {
+                GUI.Label(new Rect(rect.x + 12f, rect.y + 72f, 290f, 22f), "Сейчас: " + UpgradeLabel(upgrade));
+            }
+
+            GUI.enabled = phase == Phase.Choice;
+            if (GUI.Button(new Rect(rect.x + 12f, rect.y + 104f, 290f, 36f), "Быстрый розжиг · 0,15 с"))
+            {
+                SelectUpgrade(Upgrade.FastIgnite);
+            }
+
+            if (GUI.Button(new Rect(rect.x + 12f, rect.y + 148f, 290f, 36f), "Усиленное течение · 1,25"))
+            {
+                SelectUpgrade(Upgrade.StrongCurrent);
+            }
+
+            GUI.enabled = true;
         }
         else if (phase == Phase.Result)
         {
@@ -846,5 +1220,27 @@ public sealed class InkMatchController : MonoBehaviour
         resultRect.x = Screen.width * 0.5f - 140f;
         resultRect.y = Screen.height * 0.5f - 70f;
         return resultRect;
+    }
+
+    private Rect ChoiceGuiRect()
+    {
+        choiceRect.x = Screen.width * 0.5f - 160f;
+        choiceRect.y = Screen.height * 0.5f - 110f;
+        return choiceRect;
+    }
+
+    private static string UpgradeLabel(Upgrade value)
+    {
+        if (value == Upgrade.FastIgnite)
+        {
+            return "быстрый розжиг";
+        }
+
+        if (value == Upgrade.StrongCurrent)
+        {
+            return "усиленное течение";
+        }
+
+        return "нет";
     }
 }

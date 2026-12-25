@@ -54,6 +54,8 @@ public struct PoolSpawnRequest
     public Vector4 Disk3;
     /// <summary>Disks used by spawn. 0 keeps the G2 four-disk layout.</summary>
     public int DiskCount;
+    /// <summary>0 keeps every spawned particle on team 0. 1 assigns team 1 on mixed two-disk ranks.</summary>
+    public int MixTeams;
 }
 
 public struct ZoneReadbackResult

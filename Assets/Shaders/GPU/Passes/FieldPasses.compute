@@ -96,6 +96,18 @@ StructuredBuffer<uint> teamId;
 uint ParticleCount;
 float SampleStrength;
 int SkipDeadTeam;
+int UseTeamCurrent;
+float CurrentUpgrade;
+
+struct SampleTeamSlot
+{
+    float4 Radii;
+    float4 Weights;
+    float4 Motion;
+    float4 Classic;
+};
+
+StructuredBuffer<SampleTeamSlot> Teams;
 
 [numthreads(PARTICLE_THREADS, 1, 1)]
 void SampleVelocityField(uint3 id : SV_DispatchThreadID)
@@ -118,7 +130,17 @@ void SampleVelocityField(uint3 id : SV_DispatchThreadID)
         fieldVel = FieldRead.SampleLevel(sampler_linear_clamp, uv, 0);
     }
 
-    velocity[id.x] += FieldUVToWorldVelocity(fieldVel) * SampleStrength;
+    float scale = SampleStrength;
+    if (UseTeamCurrent != 0)
+    {
+        uint team = min(teamId[id.x], 7u);
+        float stored = Teams[team].Motion.z;
+        float teamMul = stored > 0.0 ? stored : 1.0;
+        float upgrade = CurrentUpgrade > 0.0 ? CurrentUpgrade : 1.0;
+        scale *= teamMul * upgrade;
+    }
+
+    velocity[id.x] += FieldUVToWorldVelocity(fieldVel) * scale;
 }
 
 // --- SteerToVelocityField (Reynolds-style alignment: steer toward field velocity, not accumulate) ---

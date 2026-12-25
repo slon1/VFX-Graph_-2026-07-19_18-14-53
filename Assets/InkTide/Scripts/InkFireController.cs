@@ -28,6 +28,10 @@ public sealed class InkFireController : MonoBehaviour
     private int nextOrder = 1;
     private int lastBurningCount;
     private int killTotal;
+    private readonly System.Collections.Generic.List<IgnitionRecord> ignitions =
+        new System.Collections.Generic.List<IgnitionRecord>(16);
+    private bool horizonLatched;
+    private int horizonStep;
     private string comboText = "";
     private string busyText = "";
     private float busyUntil;
@@ -36,6 +40,7 @@ public sealed class InkFireController : MonoBehaviour
     private bool hudReadPending;
 
     public int KillTotal => killTotal;
+    public int IgnitionCount => ignitions.Count;
     public string ComboText => comboText;
     public uint LastFlash { get; private set; }
     public uint LastZoneTotal { get; private set; }
@@ -292,8 +297,16 @@ public sealed class InkFireController : MonoBehaviour
         slot.BurnEndLogged = false;
         slot.LastTotal = 0;
         slot.LastFlash = 0;
+        slot.BonusGranted = false;
         LastFinalReady = false;
-        slot.Clock.Start();
+        ignitions.Add(new IgnitionRecord
+        {
+            Slot = index,
+            Order = slot.Order,
+            PlaceStep = world.SimulationStep,
+        });
+        float charge = match != null ? match.ActiveChargeSeconds : InkFireClock.ChargeSeconds;
+        slot.Clock.Start(charge);
         Debug.Log(
             "INK_FIRE place slot=" + index +
             " x=" + center.x.ToString("0.###") +
@@ -373,6 +386,7 @@ public sealed class InkFireController : MonoBehaviour
 
     public void NotifyRestart()
     {
+        EnsureReady();
         for (int i = 0; i < slots.Length; i++)
         {
             slots[i].Active = false;
@@ -383,6 +397,9 @@ public sealed class InkFireController : MonoBehaviour
         }
 
         killTotal = 0;
+        ignitions.Clear();
+        horizonLatched = false;
+        horizonStep = 0;
         comboText = "";
         LastFlash = 0;
         LastZoneTotal = 0;
@@ -523,6 +540,8 @@ public sealed class InkFireController : MonoBehaviour
         slots[index].CounterReady = true;
         slots[index].RetryFinal = false;
         ZoneCounter counter = result.Counters[index];
+        SettleIgnition(index, slots[index].Order, counter.Flash, counter.Total, result.Step);
+        GrantIgnitionBonus(index, counter.Flash);
         LastFlash = counter.Flash;
         LastZoneTotal = counter.Total;
         LastFinalReady = true;
@@ -702,6 +721,115 @@ public sealed class InkFireController : MonoBehaviour
         {
             GUI.Box(new Rect(Screen.width * 0.5f - 70f, 64f, 140f, 28f), busyText);
         }
+    }
+
+    public void LatchHorizon(int step)
+    {
+        horizonLatched = true;
+        horizonStep = step;
+    }
+
+    public bool TrySumIgnitions(out uint flash, out uint kills)
+    {
+        flash = 0;
+        kills = 0;
+        for (int i = 0; i < ignitions.Count; i++)
+        {
+            if (!ignitions[i].Settled)
+            {
+                return false;
+            }
+
+            flash += ignitions[i].Flash;
+            kills += ignitions[i].Total;
+        }
+
+        return true;
+    }
+
+    public void SettleFromSnapshot(ZoneReadbackResult result)
+    {
+        if (!result.Success || result.Counters == null)
+        {
+            return;
+        }
+
+        if (horizonLatched && result.Step < horizonStep)
+        {
+            return;
+        }
+
+        if (horizonLatched && result.Step > horizonStep)
+        {
+            return;
+        }
+
+        for (int i = 0; i < ignitions.Count; i++)
+        {
+            IgnitionRecord ignition = ignitions[i];
+            if (ignition.Settled)
+            {
+                continue;
+            }
+
+            int slot = ignition.Slot;
+            if (slot < 0 || slot >= slots.Length || slot >= result.Counters.Length)
+            {
+                continue;
+            }
+
+            if (slots[slot].Order != ignition.Order)
+            {
+                continue;
+            }
+
+            SettleIgnition(slot, ignition.Order, result.Counters[slot].Flash, result.Counters[slot].Total, result.Step);
+            GrantIgnitionBonus(slot, result.Counters[slot].Flash);
+        }
+    }
+
+    private void SettleIgnition(int slot, int order, uint flash, uint total, int step)
+    {
+        if (horizonLatched && step > horizonStep)
+        {
+            return;
+        }
+
+        for (int i = 0; i < ignitions.Count; i++)
+        {
+            IgnitionRecord ignition = ignitions[i];
+            if (ignition.Slot != slot || ignition.Order != order || ignition.Settled)
+            {
+                continue;
+            }
+
+            ignition.Flash = flash;
+            ignition.Total = total;
+            ignition.Settled = true;
+            ignitions[i] = ignition;
+            return;
+        }
+    }
+
+    private void GrantIgnitionBonus(int slot, uint flash)
+    {
+        if (match == null || flash == 0 || slots[slot] == null || slots[slot].BonusGranted)
+        {
+            return;
+        }
+
+        slots[slot].BonusGranted = true;
+        match.TryGrantFlashBonus(slot, flash);
+    }
+
+    private struct IgnitionRecord
+    {
+        public int Slot;
+        public int Order;
+        public int PlaceStep;
+        public uint Flash;
+        public uint Total;
+        public bool Settled;
     }
 
     private sealed class Slot
