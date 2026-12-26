@@ -45,6 +45,7 @@ float4 SpawnDisk2;
 float4 SpawnDisk3;
 int SpawnDiskCount;
 int SpawnMixTeams;
+int SpawnMixPeriod;
 int ZoneCount;
 int MarkDeadCount;
 int MarkKeepPerGroup;
@@ -111,7 +112,8 @@ void PoolSpawn(uint3 id : SV_DispatchThreadID)
     if (SpawnMixTeams != 0 && disks == 2u)
     {
         uint localRank = slot / 2u;
-        if ((localRank % 5u) == 4u)
+        uint period = SpawnMixPeriod > 0 ? (uint)SpawnMixPeriod : 5u;
+        if ((localRank % period) == period - 1u)
         {
             team = 1u;
         }

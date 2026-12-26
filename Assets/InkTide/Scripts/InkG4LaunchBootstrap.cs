@@ -6,7 +6,21 @@ public sealed class InkG4LaunchBootstrap : MonoBehaviour
 {
     private void Awake()
     {
-        if (!InkG4Launch.TryGetProbe(out bool mixed, out string upgrade, out bool left, out int seed, out bool loop))
+        if (InkG4Launch.TryGetControlFastEvery(out int controlFastEvery))
+        {
+            InkMatchController controlMatch = GetComponent<InkMatchController>();
+            controlMatch?.ConfigureControl(controlFastEvery);
+            InkG4ControlMatch driver = GetComponent<InkG4ControlMatch>()
+                ?? gameObject.AddComponent<InkG4ControlMatch>();
+            driver.Configure(controlFastEvery);
+            return;
+        }
+
+        if (!InkG4Launch.TryGetProbeFull(
+                out bool mixed, out string upgrade, out bool left, out int seed, out bool loop,
+                out float beaconRadius, out bool repulsionTrial, out bool repulsionField,
+                out float repulsionStrength, out bool strokeEnabled, out float capture01,
+                out float fireAt, out float fireX, out float fireZ))
         {
             return;
         }
@@ -25,12 +39,14 @@ public sealed class InkG4LaunchBootstrap : MonoBehaviour
 
         if (match != null)
         {
-            match.ConfigureProbe(mixed, left, seed, start);
+            match.ConfigureProbe(
+                mixed, left, seed, start, beaconRadius,
+                repulsionTrial, repulsionField, repulsionStrength);
         }
 
         if (probe != null)
         {
-            probe.Configure(mixed, left, seed, loop, start);
+            probe.Configure(mixed, left, seed, loop, start, strokeEnabled, repulsionTrial, capture01, fireAt, fireX, fireZ);
             probe.enabled = true;
         }
     }

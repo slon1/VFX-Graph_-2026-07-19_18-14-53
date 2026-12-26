@@ -801,6 +801,7 @@ public sealed class SimulationWorld : MonoBehaviour
         context.SpawnCount = 0;
         context.SpawnDiskCount = 4;
         context.SpawnMixTeams = 0;
+        context.SpawnMixPeriod = 0;
         context.CurrentUpgradeScale = currentUpgradeScale;
         context.SimulationStep = 0;
         context.SkipDeadTeam = Effect.SkipDeadTeam;
@@ -1378,6 +1379,7 @@ public sealed class SimulationWorld : MonoBehaviour
         {
             context.SpawnCount = 0;
             context.SpawnMixTeams = 0;
+            context.SpawnMixPeriod = 0;
             LastSpawnAccepted = 0;
             return;
         }
@@ -1390,6 +1392,7 @@ public sealed class SimulationWorld : MonoBehaviour
         context.SpawnDisk3 = pendingSpawn.Disk3;
         context.SpawnDiskCount = pendingSpawn.DiskCount > 0 ? pendingSpawn.DiskCount : 4;
         context.SpawnMixTeams = pendingSpawn.MixTeams;
+        context.SpawnMixPeriod = pendingSpawn.MixPeriod;
         LastSpawnAccepted = pendingSpawn.Count;
         LastSpawnRequestId = ++spawnRequestSerial;
         LastSpawnStep = simulationStep;

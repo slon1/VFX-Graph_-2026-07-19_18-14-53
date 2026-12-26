@@ -45,6 +45,22 @@ public sealed class PerfArgs
 	public bool HasScene { get; private set; }
 	public string Scene { get; private set; } = "";
 
+	public const int DefaultG4PerfPool = 10000;
+	public const int DefaultG4PerfLive = 10000;
+	public const int MaxG4PerfPool = 200000;
+
+	public bool HasG4Pool { get; private set; }
+	public bool HasG4Live { get; private set; }
+
+	/// <summary>Resolved G4 Perf pool (default-filled). Valid only when <see cref="G4PerfError"/> is null.</summary>
+	public int G4Pool { get; private set; } = DefaultG4PerfPool;
+
+	/// <summary>Resolved G4 Perf live target (default-filled). Valid only when <see cref="G4PerfError"/> is null.</summary>
+	public int G4Live { get; private set; } = DefaultG4PerfLive;
+
+	/// <summary>Non-null when an explicit -m3d_g4_pool/-m3d_g4_live request is invalid; the run must not start.</summary>
+	public string G4PerfError { get; private set; }
+
 	public bool HasOverride => HasForce || HasRender || HasMaxNeighbors || HasWalk;
 
 	public IReadOnlyList<string> Warnings => warnings;
@@ -159,10 +175,77 @@ public sealed class PerfArgs
 			if (token == "-m3d_scene")
 			{
 				parsed.ReadScene(NextValue(args, ref i));
+				continue;
+			}
+
+			if (token == "-m3d_g4_pool")
+			{
+				parsed.ReadG4Pool(NextValue(args, ref i));
+				continue;
+			}
+
+			if (token == "-m3d_g4_live")
+			{
+				parsed.ReadG4Live(NextValue(args, ref i));
+				continue;
 			}
 		}
 
+		parsed.ResolveG4Perf();
 		return parsed;
+	}
+
+	private void ReadG4Pool(string value)
+	{
+		if (value != null
+			&& int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int pool)
+			&& pool > 0)
+		{
+			HasG4Pool = true;
+			G4Pool = pool;
+			return;
+		}
+
+		warnings.Add(value == null ? "g4_pool=" : "g4_pool=" + value);
+		G4PerfError = "g4_pool invalid value '" + (value ?? "") + "'";
+	}
+
+	private void ReadG4Live(string value)
+	{
+		if (value != null
+			&& int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out int live)
+			&& live > 0)
+		{
+			HasG4Live = true;
+			G4Live = live;
+			return;
+		}
+
+		warnings.Add(value == null ? "g4_live=" : "g4_live=" + value);
+		G4PerfError = "g4_live invalid value '" + (value ?? "") + "'";
+	}
+
+	private void ResolveG4Perf()
+	{
+		int pool = HasG4Pool ? G4Pool : DefaultG4PerfPool;
+		int live = HasG4Live ? G4Live : DefaultG4PerfLive;
+		G4Pool = pool;
+		G4Live = live;
+		if (G4PerfError != null)
+		{
+			return;
+		}
+
+		if (pool > MaxG4PerfPool)
+		{
+			G4PerfError = "g4_pool=" + pool + " exceeds max " + MaxG4PerfPool;
+			return;
+		}
+
+		if (live > pool)
+		{
+			G4PerfError = "g4_live=" + live + " exceeds g4_pool=" + pool;
+		}
 	}
 
 	/// <summary>

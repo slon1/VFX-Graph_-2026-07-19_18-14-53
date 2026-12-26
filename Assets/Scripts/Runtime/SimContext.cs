@@ -100,6 +100,7 @@ public sealed class SimContext
     public Vector4 SpawnDisk3 { get; internal set; }
     public int SpawnDiskCount { get; internal set; }
     public int SpawnMixTeams { get; internal set; }
+    public int SpawnMixPeriod { get; internal set; }
 
     /// <summary>Upgrade scale for SampleVelocityField team current. Default 1.</summary>
     public float CurrentUpgradeScale { get; internal set; } = 1f;

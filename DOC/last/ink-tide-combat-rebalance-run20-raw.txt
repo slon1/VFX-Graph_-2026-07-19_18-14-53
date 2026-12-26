@@ -1,0 +1,116 @@
+﻿# Прогон 20% (fastEvery=5). Извлечено из консоли Unity 2026-12-25.
+# Начало партии: INK_G3 start bonus=0 ...
+
+INK_G4 wave=1 side=L mixed=0 seed=1 due=1 t=1,006 step=103
+INK_G4 spawn wave=1 seed=1 request=1 claimed=500 missing=0 step=104
+INK_G4 composition wave=1 request=1 side=L mixed=0 mixPeriod=0 claimed=500 reqD0r=250 reqD0f=0 reqD1r=250 reqD1f=0 expD0r=250 expD0f=0 expD1r=250 expD1f=0 liveD0r=250 liveD0f=0 liveD1r=250 liveD1f=0 missD0r=0 missD0f=0 missD1r=0 missD1f=0
+INK_G3 beacon hit delta=1 hp=99 total=1 step=1150
+INK_G3 beacon hit delta=1 hp=98 total=2 step=1161
+INK_G4 pause wave=2 t=16,008 step=1689
+INK_G4 choice open wave=2 hp=98 upgrade=None
+INK_G4 growth wave=2 radius=3->4 step=1689
+INK_G4 choice upgrade=StrongCurrent wave=2
+INK_G4 wave=2 side=R mixed=1 seed=2 due=16 t=16,008 step=1689
+INK_G4 spawn wave=2 seed=2 request=2 claimed=500 missing=0 step=1690
+INK_G4 composition wave=2 request=2 side=R mixed=1 mixPeriod=5 claimed=500 reqD0r=200 reqD0f=50 reqD1r=200 reqD1f=50 expD0r=200 expD0f=50 expD1r=200 expD1f=50 liveD0r=372 liveD0f=50 liveD1r=210 liveD1f=50 missD0r=0 missD0f=0 missD1r=0 missD1f=0
+INK_G3 beacon hit delta=1 hp=97 total=3 step=1786
+INK_G3 beacon hit delta=1 hp=96 total=4 step=1974
+INK_G3 beacon hit delta=1 hp=95 total=5 step=1984
+INK_G3 beacon hit delta=1 hp=94 total=6 step=2050
+INK_G3 beacon hit delta=1 hp=93 total=7 step=2110
+INK_G3 beacon hit delta=1 hp=92 total=8 step=2124
+INK_G3 beacon hit delta=1 hp=91 total=9 step=2127
+INK_G3 beacon hit delta=1 hp=90 total=10 step=2132
+INK_G3 beacon hit delta=1 hp=89 total=11 step=2146
+INK_G3 beacon hit delta=1 hp=88 total=12 step=2155
+INK_G3 beacon hit delta=1 hp=87 total=13 step=2160
+INK_G3 beacon hit delta=1 hp=86 total=14 step=2194
+INK_G3 beacon hit delta=1 hp=85 total=15 step=2213
+INK_G3 beacon hit delta=1 hp=84 total=16 step=2220
+INK_G3 beacon hit delta=1 hp=83 total=17 step=2309
+INK_G3 beacon hit delta=1 hp=82 total=18 step=2404
+INK_G3 beacon hit delta=1 hp=81 total=19 step=2430
+INK_G3 beacon hit delta=1 hp=80 total=20 step=2459
+INK_G3 beacon hit delta=2 hp=78 total=22 step=2468
+INK_G3 beacon hit delta=1 hp=77 total=23 step=2471
+INK_G3 beacon hit delta=1 hp=76 total=24 step=2594
+INK_G3 beacon hit delta=1 hp=75 total=25 step=2626
+INK_G3 beacon hit delta=1 hp=74 total=26 step=2692
+INK_G4 pause wave=3 t=31,005 step=3266
+INK_G4 choice open wave=3 hp=74 upgrade=StrongCurrent
+INK_G4 growth wave=3 radius=4->4.5 step=3266
+INK_G4 choice upgrade=StrongCurrent wave=3
+INK_G4 wave=3 side=L mixed=0 seed=3 due=31 t=31,005 step=3266
+INK_G4 spawn wave=3 seed=3 request=3 claimed=500 missing=0 step=3267
+INK_G4 composition wave=3 request=3 side=L mixed=0 mixPeriod=0 claimed=500 reqD0r=250 reqD0f=0 reqD1r=250 reqD1f=0 expD0r=250 expD0f=0 expD1r=250 expD1f=0 liveD0r=254 liveD0f=1 liveD1r=255 liveD1f=0 missD0r=0 missD0f=0 missD1r=0 missD1f=0
+INK_G3 beacon hit delta=1 hp=73 total=27 step=3492
+INK_G3 beacon hit delta=1 hp=72 total=28 step=3527
+INK_G3 beacon hit delta=1 hp=71 total=29 step=3533
+INK_G3 beacon hit delta=1 hp=70 total=30 step=3554
+INK_G3 beacon hit delta=1 hp=69 total=31 step=3711
+INK_G3 beacon hit delta=1 hp=68 total=32 step=4134
+INK_G3 beacon hit delta=1 hp=67 total=33 step=4472
+INK_G3 beacon hit delta=1 hp=66 total=34 step=4662
+INK_G3 beacon hit delta=1 hp=65 total=35 step=4707
+INK_G3 beacon hit delta=1 hp=64 total=36 step=4749
+INK_G4 wave=4 side=R mixed=1 seed=4 due=46 t=46,001 step=4926
+INK_G4 spawn wave=4 seed=4 request=4 claimed=500 missing=0 step=4927
+INK_G4 composition wave=4 request=4 side=R mixed=1 mixPeriod=5 claimed=500 reqD0r=200 reqD0f=50 reqD1r=200 reqD1f=50 expD0r=200 expD0f=50 expD1r=200 expD1f=50 liveD0r=206 liveD0f=50 liveD1r=203 liveD1f=50 missD0r=0 missD0f=0 missD1r=0 missD1f=0
+INK_G3 beacon hit delta=1 hp=63 total=37 step=5061
+INK_G3 beacon hit delta=1 hp=62 total=38 step=5199
+INK_G3 beacon hit delta=1 hp=61 total=39 step=5208
+INK_G3 beacon hit delta=1 hp=60 total=40 step=5537
+INK_G3 beacon hit delta=1 hp=59 total=41 step=5855
+INK_G3 beacon hit delta=1 hp=58 total=42 step=5875
+INK_G3 beacon hit delta=1 hp=57 total=43 step=5881
+INK_G3 beacon hit delta=1 hp=56 total=44 step=5911
+INK_G3 beacon hit delta=1 hp=55 total=45 step=5950
+INK_G3 beacon hit delta=1 hp=54 total=46 step=6189
+INK_G3 beacon hit delta=1 hp=53 total=47 step=6449
+INK_G3 beacon hit delta=1 hp=52 total=48 step=6461
+INK_G3 beacon hit delta=1 hp=51 total=49 step=6485
+INK_G3 beacon hit delta=1 hp=50 total=50 step=6519
+INK_G3 beacon hit delta=1 hp=49 total=51 step=6527
+INK_G4 wave=5 side=L mixed=0 seed=5 due=61 t=61,002 step=6539
+INK_G4 spawn wave=5 seed=5 request=5 claimed=500 missing=0 step=6540
+INK_G4 composition wave=5 request=5 side=L mixed=0 mixPeriod=0 claimed=500 reqD0r=250 reqD0f=0 reqD1r=250 reqD1f=0 expD0r=250 expD0f=0 expD1r=250 expD1f=0 liveD0r=253 liveD0f=0 liveD1r=286 liveD1f=0 missD0r=0 missD0f=0 missD1r=0 missD1f=0
+INK_G3 beacon hit delta=1 hp=48 total=52 step=6542
+INK_G3 beacon hit delta=1 hp=47 total=53 step=6666
+INK_G3 beacon hit delta=1 hp=46 total=54 step=6939
+INK_G3 beacon hit delta=1 hp=45 total=55 step=7095
+INK_G3 beacon hit delta=1 hp=44 total=56 step=7217
+INK_G3 beacon hit delta=1 hp=43 total=57 step=7222
+INK_G3 beacon hit delta=1 hp=42 total=58 step=7225
+INK_G3 beacon hit delta=1 hp=41 total=59 step=7230
+INK_G3 beacon hit delta=1 hp=40 total=60 step=7235
+INK_G3 beacon hit delta=1 hp=39 total=61 step=7240
+INK_G3 beacon hit delta=1 hp=38 total=62 step=7276
+INK_G3 beacon hit delta=3 hp=35 total=65 step=7279
+INK_G3 beacon hit delta=1 hp=34 total=66 step=7282
+INK_G3 beacon hit delta=4 hp=30 total=70 step=7285
+INK_G3 beacon hit delta=6 hp=24 total=76 step=7287
+INK_G3 beacon hit delta=1 hp=23 total=77 step=7290
+INK_G3 beacon hit delta=1 hp=22 total=78 step=7299
+INK_G3 beacon hit delta=1 hp=21 total=79 step=7437
+INK_G3 beacon hit delta=1 hp=20 total=80 step=7800
+INK_G3 beacon hit delta=1 hp=19 total=81 step=7862
+INK_G3 beacon hit delta=1 hp=18 total=82 step=7875
+INK_G4 wave=6 side=R mixed=1 seed=6 due=76 t=76,006 step=7963
+INK_G4 spawn wave=6 seed=6 request=6 claimed=500 missing=0 step=7964
+INK_G4 composition wave=6 request=6 side=R mixed=1 mixPeriod=5 claimed=500 reqD0r=200 reqD0f=50 reqD1r=200 reqD1f=50 expD0r=200 expD0f=50 expD1r=200 expD1f=50 liveD0r=202 liveD0f=50 liveD1r=208 liveD1f=50 missD0r=0 missD0f=0 missD1r=0 missD1f=0
+INK_G3 beacon hit delta=1 hp=17 total=83 step=8099
+INK_G3 beacon hit delta=1 hp=16 total=84 step=8125
+INK_G3 beacon hit delta=1 hp=15 total=85 step=8805
+INK_G3 beacon hit delta=2 hp=13 total=87 step=8831
+INK_G3 beacon hit delta=1 hp=12 total=88 step=8833
+INK_G3 beacon hit delta=2 hp=10 total=90 step=8838
+INK_G3 beacon hit delta=1 hp=9 total=91 step=8841
+INK_G3 beacon hit delta=1 hp=8 total=92 step=8848
+INK_G3 beacon hit delta=1 hp=7 total=93 step=8851
+INK_G3 beacon hit delta=1 hp=6 total=94 step=8858
+INK_G3 beacon hit delta=1 hp=5 total=95 step=8864
+INK_G3 beacon hit delta=1 hp=4 total=96 step=9263
+INK_G3 beacon hit delta=1 hp=3 total=97 step=9271
+INK_G3 beacon hit delta=1 hp=2 total=98 step=9273
+INK_G3 beacon hit delta=1 hp=1 total=99 step=9281
+INK_G3 beacon hit delta=1 hp=0 total=100 step=9325

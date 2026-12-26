@@ -8,6 +8,7 @@ public sealed class InkFireClock
 {
     public const float ChargeSeconds = 0.3f;
     public const float FastChargeSeconds = 0.15f;
+    public const float TrialChargeSeconds = 0.5f;
     public const float BurnSeconds = 1.5f;
     public const float FlashHoldUnscaled = 0.12f;
 

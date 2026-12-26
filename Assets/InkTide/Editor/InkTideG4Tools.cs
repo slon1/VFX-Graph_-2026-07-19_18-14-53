@@ -53,11 +53,13 @@ public static class InkTideG4Tools
             teams[0].MinSpeed = 4f;
             teams[0].MaxSpeed = 8f;
             teams[0].CurrentResponse = 1f;
+            teams[0].SeparationWeight = 2f;
             teams[0].InterGroupSeparationMultiplier = 1f;
             teams[1].Cruise = 8f;
             teams[1].MinSpeed = 4f;
             teams[1].MaxSpeed = 8f;
             teams[1].CurrentResponse = 0.6f;
+            teams[1].SeparationWeight = 2f;
             teams[1].InterGroupSeparationMultiplier = 1f;
         }
 
@@ -156,6 +158,35 @@ public static class InkTideG4Tools
 
         scenes.Add(new EditorBuildSettingsScene(scenePath, true));
         EditorBuildSettings.scenes = scenes.ToArray();
+    }
+
+    [MenuItem("Tools/InkTide/G4 Control 20%")]
+    public static void QueueControl20()
+    {
+        QueueControlMatch(InkMatchController.FastEveryFifth);
+    }
+
+    [MenuItem("Tools/InkTide/G4 Control 10%")]
+    public static void QueueControl10()
+    {
+        QueueControlMatch(InkMatchController.FastEveryTenth);
+    }
+
+    private static void QueueControlMatch(int fastEvery)
+    {
+        InkG4Launch.QueueEditorControlLaunch(fastEvery);
+        if (EditorApplication.isPlaying)
+        {
+            EditorApplication.isPlaying = false;
+        }
+
+        if (SceneManager.GetActiveScene().path != PlayScene)
+        {
+            EditorSceneManager.OpenScene(PlayScene, OpenSceneMode.Single);
+        }
+
+        EditorApplication.isPlaying = true;
+        Debug.Log("INK_G4_CONTROL queued fastEvery=" + fastEvery + " (scene not saved)");
     }
 
     private const string RightLoopRawOut = "DOC/last/g4-probe-right-loop-fixed-raw.txt";

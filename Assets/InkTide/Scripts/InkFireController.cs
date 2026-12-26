@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -10,6 +11,9 @@ using UnityEngine.Rendering;
 public sealed class InkFireController : MonoBehaviour
 {
     public const float Radius = 5f;
+    public const float RepulsionRadiusMultiplier = 1.1f;
+    public const float RepulsionRadius = Radius * RepulsionRadiusMultiplier;
+    public const float RepulsionEdge = 0.25f;
     public const uint KillMask = 0b11;
 
     [SerializeField] private SimulationWorld world;
@@ -38,6 +42,15 @@ public sealed class InkFireController : MonoBehaviour
     private bool refillQueued;
     private int refillSerial;
     private bool hudReadPending;
+    private EffectAsset repulsionEffect;
+    private IReadOnlyList<SwarmPoint> baselinePoints;
+    private readonly Vector2[] repulsionCenters = new Vector2[DeadSlot.MaxFireSlots];
+    private readonly float[] repulsionWeights = new float[DeadSlot.MaxFireSlots];
+    private readonly SwarmPoint[] repulsionPoints = new SwarmPoint[DeadSlot.MaxFireSlots];
+    private int appliedRepulsionCount;
+
+    public event Action<int> SlotClockAdvanced;
+    public event Action<int> FirstBurnStepDetected;
 
     public int KillTotal => killTotal;
     public int IgnitionCount => ignitions.Count;
@@ -70,6 +83,42 @@ public sealed class InkFireController : MonoBehaviour
     {
         get => startLive;
         set => startLive = Mathf.Max(0, value);
+    }
+
+    public int LastPlacedSlot { get; private set; } = -1;
+
+    public bool HasTemporarySwarmPoints => repulsionEffect != null;
+
+    /// <summary>Index of the first temporary repulsion point, or int.MaxValue when none is applied.</summary>
+    public int TemporarySwarmPointStartIndex =>
+        repulsionEffect != null ? baselinePoints.Count : int.MaxValue;
+
+    public bool TryGetSlotClock(
+        int slotIndex, out Vector2 center, out float charge01,
+        out bool started, out bool burning, out bool firstBurnStep)
+    {
+        center = default;
+        charge01 = 0f;
+        started = false;
+        burning = false;
+        firstBurnStep = false;
+        if (slotIndex < 0 || slotIndex >= slots.Length)
+        {
+            return false;
+        }
+
+        Slot slot = slots[slotIndex];
+        if (slot == null || slot.Clock == null)
+        {
+            return false;
+        }
+
+        center = slot.Center;
+        charge01 = slot.Clock.Charge01;
+        started = slot.Clock.Started;
+        burning = slot.Clock.Burning;
+        firstBurnStep = slot.Clock.FirstBurnStep;
+        return slot.Active || slot.Clock.Started;
     }
 
     public bool HasFreeSlot
@@ -179,6 +228,8 @@ public sealed class InkFireController : MonoBehaviour
         {
             input.Tapped -= OnTapped;
         }
+
+        RestoreBaselinePoints();
     }
 
     private void Update()
@@ -191,6 +242,9 @@ public sealed class InkFireController : MonoBehaviour
 
         bool paused = world.Paused;
         float dt = paused ? 0f : Time.deltaTime * (world.Effect != null ? world.Effect.SimulationSpeed : 1f);
+        bool repulsionActive = match != null && match.FireRepulsionFieldEnabled;
+        float repulsionStrength = match != null ? match.FireRepulsionStrength : 0f;
+        int repulsionCount = 0;
         int zoneCount = 0;
         for (int i = 0; i < slots.Length; i++)
         {
@@ -205,6 +259,17 @@ public sealed class InkFireController : MonoBehaviour
             {
                 slot.Clock.Advance(dt, Time.unscaledTime);
             }
+
+            SlotClockAdvanced?.Invoke(i);
+            if (repulsionActive && repulsionStrength > 0f && slot.Clock.Burning)
+            {
+                float fade = slot.Clock.FirstBurnStep ? 1f
+                    : 1f - Mathf.Clamp01((slot.Clock.Age - slot.Clock.Charge) / InkFireClock.BurnSeconds);
+                repulsionCenters[repulsionCount] = slot.Center;
+                repulsionWeights[repulsionCount] = -repulsionStrength * fade;
+                repulsionCount++;
+            }
+
             bool burning = slot.Clock.Burning || slot.Clock.FirstBurnStep;
             try
             {
@@ -234,6 +299,9 @@ public sealed class InkFireController : MonoBehaviour
             }
         }
 
+        SyncTemporaryPoints(repulsionCount,
+            match != null ? match.FireRepulsionEdge : RepulsionEdge,
+            match != null ? match.FireRepulsionRadius : RepulsionRadius);
         SortZonesByCreation(zoneCount);
         for (int i = 0; i < zoneCount; i++)
         {
@@ -244,6 +312,7 @@ public sealed class InkFireController : MonoBehaviour
             {
                 slot.BurnStartLogged = true;
                 LogBurnStart(index);
+                FirstBurnStepDetected?.Invoke(index);
             }
 
             zoneScratch[i] = new ZoneCommand
@@ -299,6 +368,7 @@ public sealed class InkFireController : MonoBehaviour
         slot.LastFlash = 0;
         slot.BonusGranted = false;
         LastFinalReady = false;
+        LastPlacedSlot = index;
         ignitions.Add(new IgnitionRecord
         {
             Slot = index,
@@ -336,6 +406,60 @@ public sealed class InkFireController : MonoBehaviour
     {
         busyText = reason;
         busyUntil = Time.unscaledTime + 1.2f;
+    }
+
+    private void SyncTemporaryPoints(int count, float edge, float radius)
+    {
+        EffectAsset effect = world.Effect;
+        if (repulsionEffect != effect || count == 0)
+        {
+            RestoreBaselinePoints();
+        }
+
+        if (effect == null || count == 0)
+        {
+            return;
+        }
+
+        if (repulsionEffect == null)
+        {
+            repulsionEffect = effect;
+            baselinePoints = effect.SwarmPoints;
+        }
+
+        for (int i = 0; i < count; i++)
+        {
+            SwarmPoint point = repulsionPoints[i] ??= new SwarmPoint();
+            point.PositionXZ = repulsionCenters[i];
+            point.Weight = repulsionWeights[i];
+            point.Radius = radius;
+            point.Edge = edge;
+        }
+
+        if (appliedRepulsionCount != count)
+        {
+            var points = new List<SwarmPoint>(baselinePoints.Count + count);
+            points.AddRange(baselinePoints);
+            for (int i = 0; i < count; i++)
+            {
+                points.Add(repulsionPoints[i]);
+            }
+
+            effect.SetSwarmPoints(points);
+            appliedRepulsionCount = count;
+        }
+    }
+
+    private void RestoreBaselinePoints()
+    {
+        if (repulsionEffect != null)
+        {
+            repulsionEffect.SetSwarmPoints(baselinePoints);
+        }
+
+        repulsionEffect = null;
+        baselinePoints = null;
+        appliedRepulsionCount = 0;
     }
 
     public bool TryRefill()
@@ -417,6 +541,8 @@ public sealed class InkFireController : MonoBehaviour
             slots[i].BurnEndLogged = false;
         }
         meter?.CancelAttempt("restart");
+        LastPlacedSlot = -1;
+        RestoreBaselinePoints();
         world?.ClearZones();
     }
 

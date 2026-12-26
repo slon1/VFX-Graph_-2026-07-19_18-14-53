@@ -56,6 +56,8 @@ public struct PoolSpawnRequest
     public int DiskCount;
     /// <summary>0 keeps every spawned particle on team 0. 1 assigns team 1 on mixed two-disk ranks.</summary>
     public int MixTeams;
+    /// <summary>Team-1 period over the local rank within a disk when MixTeams is on. 0 keeps the legacy every-5 rule; 5 gives 20%, 10 gives 10%.</summary>
+    public int MixPeriod;
 }
 
 public struct ZoneReadbackResult

@@ -131,3 +131,9 @@ INK_G4 choice upgrade=FastIgnite wave=3
 Игровой слой: `InkMatchController.cs`, `InkFireClock.cs`, `InkFireController.cs`, `InkInput.cs`, `InkG4PauseGate.cs`, `InkG4Launch.cs`, `InkG4LaunchBootstrap.cs`, `InkG4Probe.cs`, `InkTideG4Tools.cs`, `InkTide_G4_Play.asset`, `InkTide_G4_Play.unity`, `InkTideG4Tests.cs`, `EditorBuildSettings.asset`.
 
 Рапорт и логи: `DOC/last/G4-report.md`, `DOC/last/g4-calibration.txt`, `DOC/last/g4-probe-windows.txt`, `DOC/last/g4-probe-windows-reshoot-raw.txt`, `DOC/last/g4-probe-right-loop-fixed-raw.txt`, `DOC/last/g4-probe-windows-reshoot-stroke31-invalid.txt`, `DOC/last/g4-ember-loop-test-result.xml`, `DOC/last/g4-editmode-full-20261225.log`.
+
+## 9. Стресс-тест на S10
+
+**Закрыт.** В `InkTide_G4_Perf` цель **200 000 частиц** подтверждена за **300 с** со средним временем кадра **23,48 мс**. Оценка границы **30 FPS — 290–300 тыс. частиц** по экстраполяции. Измерения закончились на 200k. [Рапорт стресс-теста](g4-s10-particle-stress-report.md)
+
+Выживаемость в обычной партии G4 на S10 при **100 HP и 300 с** остаётся открытой.

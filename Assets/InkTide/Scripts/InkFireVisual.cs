@@ -1,6 +1,6 @@
 using UnityEngine;
 
-/// <summary>Simple additive ring, visible without bloom.</summary>
+/// <summary>Translucent fire zone, visible without bloom.</summary>
 public sealed class InkFireVisual : MonoBehaviour
 {
     private Transform ring;
@@ -32,8 +32,15 @@ public sealed class InkFireVisual : MonoBehaviour
             return;
         }
 
+        if (material.HasProperty("_Surface"))
+        {
+            material.SetFloat("_Surface", 1f);
+            material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            material.SetOverrideTag("RenderType", "Transparent");
+        }
+
         material.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
-        material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.One);
+        material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
         material.SetInt("_ZWrite", 0);
         material.renderQueue = 3000;
         meshRenderer.sharedMaterial = material;
@@ -55,15 +62,15 @@ public sealed class InkFireVisual : MonoBehaviour
         Color color;
         if (flash)
         {
-            color = new Color(1f, 0.95f, 0.55f, 1f);
+            color = new Color(1f, 0.95f, 0.55f, 0.25f);
         }
         else if (burning)
         {
-            color = new Color(1f, 0.45f, 0.12f, 0.85f);
+            color = new Color(1f, 0.45f, 0.12f, 0.14f);
         }
         else
         {
-            float a = 0.25f + 0.55f * charge01;
+            float a = Mathf.Lerp(0.06f, 0.16f, charge01);
             color = new Color(1f, 0.7f, 0.2f, a);
         }
 

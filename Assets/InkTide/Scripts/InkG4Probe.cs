@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -29,6 +30,9 @@ public sealed class InkG4Probe : MonoBehaviour
     [SerializeField] private float interceptStrokeSeconds = 0.6f;
     [SerializeField] private int interceptStrokeSegments = 16;
     [SerializeField] private float interceptFireAt = 6.2f;
+    [SerializeField] private float repulsionFireAt = 6.2f;
+    [SerializeField] private float repulsionFireX = -30f;
+    [SerializeField] private float repulsionFireZ = 14f;
     [SerializeField] private float interceptFireX = -30f;
     [SerializeField] private float interceptFireZ = 14f;
     [SerializeField] private int interceptFireLimit = 1;
@@ -55,17 +59,66 @@ public sealed class InkG4Probe : MonoBehaviour
     private float finishAt;
     private InkMatchController.Upgrade upgrade;
     private bool completed;
+    private bool strokeEnabled = true;
+    private bool repulsionTrial;
+    private float captureCharge01;
+    private bool capturePausedCharge;
+    private bool capturePausedFlash;
+    private float captureReachedCharge01;
+    private int placeStep = -1;
+    private int burnStep = -1;
+    private int endSnapshotStep = -1;
+    private List<int> cohortInsideAtPlace;
+    private List<int> cohortBandAtPlace;
+    private int endInsideTotal = -1;
+    private int endBandTotal = -1;
+    private int insideStayed;
+    private int insideBand;
+    private int insideBeyond;
+    private int insideDead;
+    private int bandEntered;
+    private int bandStayed;
+    private int bandBeyond;
+    private int bandDead;
 
     public bool Completed => completed;
+    public bool RepulsionTrial => repulsionTrial;
+    public bool CapturePausedCharge => capturePausedCharge;
+    public bool CapturePausedFlash => capturePausedFlash;
+    public float CaptureReachedCharge01 => captureReachedCharge01;
     public static string LastDoneLine { get; private set; }
 
-    public void Configure(bool mixedWave, bool leftSide, int waveSeed, bool loopTactic, InkMatchController.Upgrade startUpgrade)
+    public int PlaceStep => placeStep;
+    public int CohortInsideAtPlace => cohortInsideAtPlace != null ? cohortInsideAtPlace.Count : -1;
+    public int CohortBandAtPlace => cohortBandAtPlace != null ? cohortBandAtPlace.Count : -1;
+
+    public void Configure(
+        bool mixedWave, bool leftSide, int waveSeed, bool loopTactic, InkMatchController.Upgrade startUpgrade,
+        bool strokeEnabledValue = true, bool repulsionTrialValue = false, float capture01 = 0f,
+        float fireAtValue = -1f, float fireXValue = float.NaN, float fireZValue = float.NaN)
     {
         mixed = mixedWave;
         left = leftSide;
         seed = waveSeed;
         loop = loopTactic;
         upgrade = startUpgrade;
+        strokeEnabled = strokeEnabledValue;
+        repulsionTrial = repulsionTrialValue;
+        captureCharge01 = Mathf.Clamp01(capture01);
+        if (fireAtValue >= 0f)
+        {
+            repulsionFireAt = fireAtValue;
+        }
+
+        if (!float.IsNaN(fireXValue))
+        {
+            repulsionFireX = left ? -Mathf.Abs(fireXValue) : Mathf.Abs(fireXValue);
+        }
+
+        if (!float.IsNaN(fireZValue))
+        {
+            repulsionFireZ = fireZValue;
+        }
         loopCenter = Vector2.zero;
         tapPoint = Vector2.zero;
         interceptStrokeX = left ? -Mathf.Abs(interceptStrokeX) : Mathf.Abs(interceptStrokeX);
@@ -111,6 +164,33 @@ public sealed class InkG4Probe : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        BindFire();
+        if (fire != null)
+        {
+            fire.SlotClockAdvanced += OnSlotClockAdvanced;
+            fire.FirstBurnStepDetected += OnFirstBurnStepDetected;
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (fire != null)
+        {
+            fire.SlotClockAdvanced -= OnSlotClockAdvanced;
+            fire.FirstBurnStepDetected -= OnFirstBurnStepDetected;
+        }
+    }
+
+    private void BindFire()
+    {
+        if (fire == null)
+        {
+            fire = GetComponent<InkFireController>();
+        }
+    }
+
     private void Start()
     {
         match?.BeginMatch(keepBonus: true);
@@ -139,6 +219,24 @@ public sealed class InkG4Probe : MonoBehaviour
         horizonRetries = 0;
         latchedStep = 0;
         finishAt = 0f;
+        capturePausedCharge = false;
+        capturePausedFlash = false;
+        captureReachedCharge01 = 0f;
+        placeStep = -1;
+        burnStep = -1;
+        endSnapshotStep = -1;
+        cohortInsideAtPlace = null;
+        cohortBandAtPlace = null;
+        endInsideTotal = -1;
+        endBandTotal = -1;
+        insideStayed = 0;
+        insideBand = 0;
+        insideBeyond = 0;
+        insideDead = 0;
+        bandEntered = 0;
+        bandStayed = 0;
+        bandBeyond = 0;
+        bandDead = 0;
         loopPrev = LoopPoint(0, left, loopCenter, loopRadius);
         interceptPrev = new Vector3(interceptStrokeX, 0f, -interceptStrokeHalf);
         Debug.Log(
@@ -146,7 +244,18 @@ public sealed class InkG4Probe : MonoBehaviour
             " side=" + (left ? "L" : "R") +
             " seed=" + seed +
             " tactic=" + (loop ? "loop" : "intercept") +
-            " upgrade=" + upgrade);
+            " beaconRadius=" + BeaconRadiusText() +
+            " upgrade=" + upgrade +
+            " repulsionTrial=" + (repulsionTrial ? 1 : 0) +
+            " repulsionField=" + (match != null && match.FireRepulsionFieldEnabled ? 1 : 0) +
+            " repulsionStrength=" + (match != null
+                ? match.FireRepulsionStrength.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)
+                : "0") +
+            " charge=" + (match != null
+                ? match.ActiveChargeSeconds.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)
+                : "0") +
+            " stroke=" + (strokeEnabled ? 1 : 0) +
+            " capture01=" + captureCharge01.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture));
     }
 
     private void Update()
@@ -229,16 +338,28 @@ public sealed class InkG4Probe : MonoBehaviour
 
     private void DriveIntercept(float since)
     {
-        DrawInterceptStroke(since);
-        if (!tapped && since >= interceptFireAt && accepted < interceptFireLimit)
+        if (strokeEnabled)
+        {
+            DrawInterceptStroke(since);
+        }
+
+        float fireAt = repulsionTrial ? repulsionFireAt : interceptFireAt;
+        if (!tapped && since >= fireAt && accepted < interceptFireLimit)
         {
             tapped = true;
-            PlaceFire(new Vector2(interceptFireX, interceptFireZ));
+            Vector2 point = repulsionTrial
+                ? new Vector2(repulsionFireX, repulsionFireZ)
+                : new Vector2(interceptFireX, interceptFireZ);
+            PlaceFire(point);
         }
     }
 
     private void PlaceFire(Vector2 point)
     {
+        if (repulsionTrial && placeStep < 0)
+        {
+            CapturePlacementSnapshot(point);
+        }
         bool ok = fire != null && match.TryAcceptFire(out _) && fire.TryPlace(point);
         if (ok)
         {
@@ -253,6 +374,213 @@ public sealed class InkG4Probe : MonoBehaviour
         else
         {
             rejected++;
+        }
+    }
+
+    private void OnSlotClockAdvanced(int slot)
+    {
+        if (captureCharge01 <= 0f || capturePausedCharge || fire == null || slot != fire.LastPlacedSlot)
+        {
+            return;
+        }
+
+        if (!fire.TryGetSlotClock(slot, out _, out float charge01, out bool started, out bool burning, out _)
+            || !started || burning)
+        {
+            return;
+        }
+
+        if (charge01 >= captureCharge01)
+        {
+            capturePausedCharge = true;
+            captureReachedCharge01 = charge01;
+            if (world != null)
+            {
+                world.Paused = true;
+            }
+
+            Debug.Log(
+                "INK_G4_PROBE capture_charge_ready step=" + (world != null ? world.SimulationStep : 0) +
+                " charge01=" + charge01.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture));
+        }
+    }
+
+    private void OnFirstBurnStepDetected(int slot)
+    {
+        if (fire == null || slot != fire.LastPlacedSlot)
+        {
+            return;
+        }
+
+        burnStep = world != null ? world.SimulationStep : -1;
+        if (repulsionTrial && endSnapshotStep < 0 && tapped)
+        {
+            CaptureEndSnapshot(firstFirePoint);
+        }
+
+        if (captureCharge01 > 0f && !capturePausedFlash)
+        {
+            capturePausedFlash = true;
+            if (world != null)
+            {
+                world.Paused = true;
+            }
+
+            Debug.Log("INK_G4_PROBE capture_flash_ready step=" + burnStep);
+        }
+    }
+
+    private void CapturePlacementSnapshot(Vector2 center)
+    {
+        placeStep = world != null ? world.SimulationStep : -1;
+        cohortInsideAtPlace = new List<int>();
+        cohortBandAtPlace = new List<int>();
+        if (!TryReadParticles(out Vector3[] positions, out uint[] teams))
+        {
+            Debug.LogWarning("INK_G4_COHORT place failed step=" + placeStep);
+            return;
+        }
+
+        cohortInsideAtPlace = CollectAliveIndices(
+            positions, teams, center, 0f, InkFireController.Radius);
+        cohortBandAtPlace = CollectAliveIndices(
+            positions, teams, center, InkFireController.Radius, InkFireController.RepulsionRadius);
+        Debug.Log(
+            "INK_G4_COHORT place step=" + placeStep +
+            " inside=" + cohortInsideAtPlace.Count +
+            " band=" + cohortBandAtPlace.Count +
+            " x=" + center.x.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+            " z=" + center.y.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    private void CaptureEndSnapshot(Vector2 center)
+    {
+        endSnapshotStep = world != null ? world.SimulationStep : -1;
+        if (!TryReadParticles(out Vector3[] positions, out uint[] teams))
+        {
+            Debug.LogWarning("INK_G4_COHORT end failed step=" + endSnapshotStep);
+            return;
+        }
+
+        ClassifyCohort(
+            positions, teams, center, InkFireController.Radius, InkFireController.RepulsionRadius,
+            cohortInsideAtPlace, out insideStayed, out insideBand, out insideBeyond, out insideDead);
+        ClassifyCohort(
+            positions, teams, center, InkFireController.Radius, InkFireController.RepulsionRadius,
+            cohortBandAtPlace, out bandEntered, out bandStayed, out bandBeyond, out bandDead);
+        endInsideTotal = CollectAliveIndices(
+            positions, teams, center, 0f, InkFireController.Radius).Count;
+        endBandTotal = CollectAliveIndices(
+            positions, teams, center, InkFireController.Radius, InkFireController.RepulsionRadius).Count;
+        Debug.Log(
+            "INK_G4_COHORT end step=" + endSnapshotStep +
+            " insideStayed=" + insideStayed + " insideBand=" + insideBand +
+            " insideBeyond=" + insideBeyond + " insideDead=" + insideDead +
+            " bandEntered=" + bandEntered + " bandStayed=" + bandStayed +
+            " bandBeyond=" + bandBeyond + " bandDead=" + bandDead +
+            " endInside=" + endInsideTotal + " endBand=" + endBandTotal);
+    }
+
+    private bool TryReadParticles(out Vector3[] positions, out uint[] teams)
+    {
+        positions = null;
+        teams = null;
+        if (world == null)
+        {
+            return false;
+        }
+
+        if (!world.TryGetParticleBuffer(BuiltinAttributes.Position, out GraphicsBuffer positionBuffer)
+            || !world.TryGetParticleBuffer(BuiltinAttributes.TeamId, out GraphicsBuffer teamBuffer))
+        {
+            return false;
+        }
+
+        if (positionBuffer.count == 0 || positionBuffer.count != teamBuffer.count)
+        {
+            return false;
+        }
+
+        positions = new Vector3[positionBuffer.count];
+        teams = new uint[teamBuffer.count];
+        positionBuffer.GetData(positions);
+        teamBuffer.GetData(teams);
+        return positions.Length == teams.Length;
+    }
+
+    public static List<int> CollectAliveIndices(
+        Vector3[] positions, uint[] teamIds, Vector2 center, float minRadius, float maxRadius)
+    {
+        var result = new List<int>();
+        if (positions == null || teamIds == null)
+        {
+            return result;
+        }
+
+        int count = Mathf.Min(positions.Length, teamIds.Length);
+        float minSq = minRadius * minRadius;
+        float maxSq = maxRadius * maxRadius;
+        for (int i = 0; i < count; i++)
+        {
+            if (teamIds[i] == DeadSlot.TeamId)
+            {
+                continue;
+            }
+
+            float dx = positions[i].x - center.x;
+            float dz = positions[i].z - center.y;
+            float distSq = dx * dx + dz * dz;
+            if (distSq >= minSq && distSq < maxSq)
+            {
+                result.Add(i);
+            }
+        }
+
+        return result;
+    }
+
+    public static void ClassifyCohort(
+        Vector3[] positions, uint[] teamIds, Vector2 center,
+        float innerRadius, float outerRadius, IReadOnlyList<int> cohort,
+        out int inInner, out int inBand, out int inOuter, out int dead)
+    {
+        inInner = 0;
+        inBand = 0;
+        inOuter = 0;
+        dead = 0;
+        if (cohort == null)
+        {
+            return;
+        }
+
+        float innerSq = innerRadius * innerRadius;
+        float outerSq = outerRadius * outerRadius;
+        for (int i = 0; i < cohort.Count; i++)
+        {
+            int index = cohort[i];
+            if (positions == null || teamIds == null
+                || index < 0 || index >= positions.Length || index >= teamIds.Length
+                || teamIds[index] == DeadSlot.TeamId)
+            {
+                dead++;
+                continue;
+            }
+
+            float dx = positions[index].x - center.x;
+            float dz = positions[index].z - center.y;
+            float distSq = dx * dx + dz * dz;
+            if (distSq < innerSq)
+            {
+                inInner++;
+            }
+            else if (distSq < outerSq)
+            {
+                inBand++;
+            }
+            else
+            {
+                inOuter++;
+            }
         }
     }
 
@@ -291,6 +619,12 @@ public sealed class InkG4Probe : MonoBehaviour
             match.HandleStrokeSegment(0, interceptPrev, next, InkMatchController.WideStrokeRadius);
             interceptPrev = next;
         }
+    }
+
+    private string BeaconRadiusText()
+    {
+        float radius = match != null ? match.ActiveBeaconRadius : InkG4Launch.DefaultBeaconRadius;
+        return radius.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture);
     }
 
     private void RequestHorizon()
@@ -371,6 +705,7 @@ public sealed class InkG4Probe : MonoBehaviour
             " side=" + (left ? "L" : "R") +
             " seed=" + seed +
             " tactic=" + (loop ? "loop" : "intercept") +
+            " beaconRadius=" + BeaconRadiusText() +
             " upgrade=" + upgrade +
             " spawnAt=" + spawnAt.ToString("0.###") +
             " spawnStep=" + spawnStep +
@@ -397,6 +732,29 @@ public sealed class InkG4Probe : MonoBehaviour
             " hpZero=" + (match != null && match.HpZeroConfirmed ? 1 : 0) +
             " hpZeroAt=" + (match != null ? match.HpZeroTime.ToString("0.###") : "0") +
             " hpZeroStep=" + (match != null ? match.HpZeroStep : 0) +
+            " repulsionTrial=" + (repulsionTrial ? 1 : 0) +
+            " repulsionField=" + (match != null && match.FireRepulsionFieldEnabled ? 1 : 0) +
+            " repulsionStrength=" + (repulsionTrial && match != null
+                ? match.FireRepulsionStrength.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture)
+                : "0") +
+            " stroke=" + (strokeEnabled ? 1 : 0) +
+            " fireAt=" + (repulsionTrial ? repulsionFireAt : interceptFireAt).ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+            " capture01=" + captureCharge01.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+            " placeStep=" + placeStep +
+            " burnStep=" + burnStep +
+            " endSnapshotStep=" + endSnapshotStep +
+            " cohortInside0=" + (cohortInsideAtPlace != null ? cohortInsideAtPlace.Count : -1) +
+            " cohortBand0=" + (cohortBandAtPlace != null ? cohortBandAtPlace.Count : -1) +
+            " insideStayed=" + insideStayed +
+            " insideBand=" + insideBand +
+            " insideBeyond=" + insideBeyond +
+            " insideDead=" + insideDead +
+            " bandEntered=" + bandEntered +
+            " bandStayed=" + bandStayed +
+            " bandBeyond=" + bandBeyond +
+            " bandDead=" + bandDead +
+            " endInside=" + endInsideTotal +
+            " endBand=" + endBandTotal +
             " step=" + step;
         Debug.Log(LastDoneLine);
         if (accounted != claimed)

@@ -57,6 +57,7 @@ public sealed class PoolSpawnPass : ParticleKernelPass
     private static readonly int Disk3Id = Shader.PropertyToID("SpawnDisk3");
     private static readonly int DiskCountId = Shader.PropertyToID("SpawnDiskCount");
     private static readonly int MixTeamsId = Shader.PropertyToID("SpawnMixTeams");
+    private static readonly int MixPeriodId = Shader.PropertyToID("SpawnMixPeriod");
 
     private static readonly AttributeId[] SpawnReads =
     {
@@ -100,6 +101,7 @@ public sealed class PoolSpawnPass : ParticleKernelPass
         context.Cmd.SetComputeVectorParam(Kernel.Shader, Disk3Id, context.SpawnDisk3);
         SetInt(context, DiskCountId, context.SpawnDiskCount);
         SetInt(context, MixTeamsId, context.SpawnMixTeams);
+        SetInt(context, MixPeriodId, context.SpawnMixPeriod);
     }
 }
 

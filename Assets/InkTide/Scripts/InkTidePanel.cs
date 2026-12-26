@@ -14,6 +14,7 @@ public sealed class InkTidePanel : MonoBehaviour
     private const float DefaultA = 0.6f;
     private const float DefaultCruise = 6f;
     private const float DefaultTurn = 4f;
+    private static readonly Rect CollapsedRect = new Rect(8f, 8f, 90f, 24f);
 
     [SerializeField] private SimulationWorld world;
     [SerializeField] private InkInput input;
@@ -47,14 +48,17 @@ public sealed class InkTidePanel : MonoBehaviour
 
     public bool ContainsScreenPoint(Vector2 screen)
     {
-        if (collapsed)
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        if (!isActiveAndEnabled)
         {
-            Rect closed = new Rect(panelRect.x, Screen.height - panelRect.y - 24f, 90f, 24f);
-            return closed.Contains(new Vector2(screen.x, Screen.height - screen.y));
+            return false;
         }
 
-        Rect gui = new Rect(panelRect.x, Screen.height - panelRect.y - panelRect.height, panelRect.width, panelRect.height);
+        Rect gui = collapsed ? CollapsedRect : panelRect;
         return gui.Contains(new Vector2(screen.x, Screen.height - screen.y));
+#else
+        return false;
+#endif
     }
 
     private void Awake()
@@ -142,7 +146,7 @@ public sealed class InkTidePanel : MonoBehaviour
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         if (collapsed)
         {
-            if (GUI.Button(new Rect(8f, 8f, 90f, 24f), "InkTide"))
+            if (GUI.Button(CollapsedRect, "InkTide"))
             {
                 collapsed = false;
             }
@@ -441,7 +445,15 @@ public sealed class InkTidePanel : MonoBehaviour
         }
 
         IReadOnlyList<SwarmPoint> points = effect.SwarmPoints;
-        for (int i = 0; i < points.Count; i++)
+        int pointLimit = points.Count;
+        if (fire != null)
+        {
+            // Temporary repulsion points appended by the fire trial are not panel-owned:
+            // rewriting their weight would flip repulsion into attraction.
+            pointLimit = Mathf.Min(pointLimit, fire.TemporarySwarmPointStartIndex);
+        }
+
+        for (int i = 0; i < pointLimit; i++)
         {
             points[i].Weight = attraction;
         }

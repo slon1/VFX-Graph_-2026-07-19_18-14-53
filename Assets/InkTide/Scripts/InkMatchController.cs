@@ -40,6 +40,15 @@ public sealed class InkMatchController : MonoBehaviour
     public const float WideStrokeCostPerMeter = 0.3f;
     public const float StrongCurrentScale = 1.25f;
     public const float FastCurrentResponse = 0.6f;
+    public const float BeaconRadiusBeforeWave2 = 4f;
+    public const float BeaconRadiusBeforeWave3 = 4.5f;
+    public const int FastEveryFifth = 5;
+    public const int FastEveryTenth = 10;
+    // Rebalance trial defaults (owner-selected). Diagnostic probe windows keep
+    // InkG4Launch.DefaultRepulsionStrength / InkFireController.RepulsionRadius.
+    public const float TrialRepulsionStrength = 10f;
+    public const float TrialRepulsionRadius = 10f;
+    public const float TrialRepulsionEdge = 0.25f;
 
     [SerializeField] private SimulationWorld world;
     [SerializeField] private InkFireController fire;
@@ -59,6 +68,13 @@ public sealed class InkMatchController : MonoBehaviour
     [SerializeField] private float fireCost = 15f;
     [SerializeField] private float fireCooldown = 0.75f;
     [SerializeField] private float beaconRadius = 3f;
+    [SerializeField] private bool beaconGrowthTrial;
+    [SerializeField] private bool fireRepulsionTrial;
+    [SerializeField] private bool fireRepulsionFieldEnabled = true;
+    [SerializeField] private float fireRepulsionStrength = TrialRepulsionStrength;
+    [SerializeField] private float fireRepulsionEdge = TrialRepulsionEdge;
+    [SerializeField] private float fireRepulsionRadius = TrialRepulsionRadius;
+    [SerializeField] private int fastEvery = 5;
     [SerializeField] private int perfSeed = 1;
     [SerializeField] private bool g4Mode;
 
@@ -96,22 +112,26 @@ public sealed class InkMatchController : MonoBehaviour
     private int pendingClaimWave;
     private int pendingClaimSeed;
     private int pendingClaimMixed;
+    private int pendingClaimMixPeriod;
     private bool pendingClaimLeft;
     private int finalStep;
     private bool finalStepLatched;
-    private Rect startRect = new Rect(0f, 0f, 280f, 204f);
+    private Rect startRect = new Rect(0f, 0f, 280f, 228f);
     private Rect resultRect = new Rect(0f, 0f, 280f, 140f);
-    private Rect choiceRect = new Rect(0f, 0f, 320f, 220f);
+    private Rect choiceRect = new Rect(0f, 0f, 320f, 232f);
     private float matchClock;
     private Upgrade upgrade;
     private int pendingChoiceWave;
     private int resumeWave;
     private bool choiceReadIssued;
     private bool probeRun;
+    private bool controlRun;
     private bool probeMixed;
     private bool probeLeft = true;
     private int probeSeed = 1;
     private Upgrade probeUpgrade;
+    private float activeBeaconRadius;
+    private float probeBeaconRadius;
 
     public Phase CurrentPhase => phase;
     public bool CombatEnabled => phase == Phase.Match && world != null && !world.Paused;
@@ -119,10 +139,63 @@ public sealed class InkMatchController : MonoBehaviour
     public StrokePreset Preset => strokePreset;
     public float ActiveStrokeRadius => strokePreset == StrokePreset.Wide ? WideStrokeRadius : BasicStrokeRadius;
     public float ActiveStrokeCostPerMeter => strokePreset == StrokePreset.Wide ? WideStrokeCostPerMeter : strokeCostPerMeter;
-    public float ActiveChargeSeconds => upgrade == Upgrade.FastIgnite ? InkFireClock.FastChargeSeconds : InkFireClock.ChargeSeconds;
+    public float ActiveChargeSeconds => fireRepulsionTrial
+        ? InkFireClock.TrialChargeSeconds
+        : upgrade == Upgrade.FastIgnite ? InkFireClock.FastChargeSeconds : InkFireClock.ChargeSeconds;
     public Upgrade CurrentUpgrade => upgrade;
     public bool G4Mode => g4Mode;
     public bool ProbeRun => probeRun;
+    public bool ControlRun => controlRun;
+    public bool BeaconGrowthTrial => beaconGrowthTrial;
+    public bool FireRepulsionTrial => fireRepulsionTrial;
+    public bool FireRepulsionFieldEnabled => fireRepulsionTrial && fireRepulsionFieldEnabled;
+    public float FireRepulsionStrength => Mathf.Max(0f, fireRepulsionStrength);
+    public float FireRepulsionEdge => probeRun ? InkFireController.RepulsionEdge : fireRepulsionEdge;
+    public float FireRepulsionRadius => probeRun ? InkFireController.RepulsionRadius : fireRepulsionRadius;
+    public int FastPeriod => fastEvery == FastEveryTenth ? FastEveryTenth : FastEveryFifth;
+    private bool ShowRepulsionControls => isActiveAndEnabled && phase == Phase.Match && g4Mode && fireRepulsionTrial && !probeRun;
+
+    public float ActiveBeaconRadius
+    {
+        get
+        {
+            if (activeBeaconRadius > 0f)
+            {
+                return activeBeaconRadius;
+            }
+
+            if (probeRun && probeBeaconRadius > 0f)
+            {
+                return probeBeaconRadius;
+            }
+
+            return beaconRadius;
+        }
+    }
+
+    /// <summary>Radius the beacon will have after the choice on the current pause (unchanged outside the trial).</summary>
+    public float PendingBeaconRadius
+    {
+        get
+        {
+            if (!beaconGrowthTrial || probeRun || !g4Mode)
+            {
+                return ActiveBeaconRadius;
+            }
+
+            if (pendingChoiceWave == 2)
+            {
+                return BeaconRadiusBeforeWave2;
+            }
+
+            if (pendingChoiceWave == 3)
+            {
+                return BeaconRadiusBeforeWave3;
+            }
+
+            return ActiveBeaconRadius;
+        }
+    }
     public float MatchClock => g4Mode ? matchClock : Time.time;
     public float Ink => ink;
     public float InkSpentStroke => inkSpentStroke;
@@ -166,7 +239,8 @@ public sealed class InkMatchController : MonoBehaviour
             beacon = host.AddComponent<InkBeaconVisual>();
         }
 
-        beacon.Configure(beaconRadius);
+        activeBeaconRadius = ActiveBeaconRadius;
+        beacon.Configure(activeBeaconRadius);
     }
 
     private void Start()
@@ -177,7 +251,7 @@ public sealed class InkMatchController : MonoBehaviour
             return;
         }
 
-        if (InkG4Launch.TryGetProbe(out _, out _, out _, out _, out _))
+        if (InkG4Launch.TryGetProbe(out _, out _, out _, out _, out _, out _))
         {
             return;
         }
@@ -269,7 +343,7 @@ public sealed class InkMatchController : MonoBehaviour
             return ChoiceGuiRect().Contains(gui);
         }
 
-        return false;
+        return ShowRepulsionControls && RepulsionGuiRect().Contains(gui);
     }
 
     public bool TryAcceptFire(out string reason)
@@ -565,15 +639,92 @@ public sealed class InkMatchController : MonoBehaviour
         choiceReadIssued = false;
         upgrade = Upgrade.None;
         phase = Phase.Start;
+        // Restart keeps the trial choice but returns the beacon to its base (probe-fixed) radius.
+        activeBeaconRadius = probeRun && probeBeaconRadius > 0f ? probeBeaconRadius : beaconRadius;
+        beacon?.Configure(activeBeaconRadius);
     }
 
-    public void ConfigureProbe(bool mixed, bool left, int seed, Upgrade startUpgrade)
+    public void SetBeaconGrowthTrial(bool enabled)
+    {
+        if (phase == Phase.Start)
+        {
+            beaconGrowthTrial = enabled;
+        }
+    }
+
+    public void SetFireRepulsionTrial(bool enabled)
+    {
+        if (phase == Phase.Start)
+        {
+            fireRepulsionTrial = enabled;
+            fireRepulsionFieldEnabled = true;
+        }
+    }
+
+    public void SetFastPeriod(int period)
+    {
+        if (phase == Phase.Start && (period == FastEveryFifth || period == FastEveryTenth))
+        {
+            fastEvery = period;
+        }
+    }
+
+    /// <summary>Temporary ordinary-match control run (not a probe window): growth + field on, bonus off, share from the queue.</summary>
+    public void ConfigureControl(int fastPeriod)
+    {
+        controlRun = true;
+        probeRun = false;
+        g4Mode = true;
+        bonusEnabled = false;
+        beaconGrowthTrial = true;
+        fireRepulsionTrial = true;
+        fireRepulsionFieldEnabled = true;
+        fastEvery = fastPeriod == FastEveryTenth ? FastEveryTenth : FastEveryFifth;
+    }
+
+    public void ConfigureProbe(bool mixed, bool left, int seed, Upgrade startUpgrade, float fixedBeaconRadius)
+    {
+        ConfigureProbe(mixed, left, seed, startUpgrade, fixedBeaconRadius, false, false, fireRepulsionStrength);
+    }
+
+    public void ConfigureProbe(
+        bool mixed, bool left, int seed, Upgrade startUpgrade, float fixedBeaconRadius,
+        bool repulsionTrial, bool repulsionField, float repulsionStrength)
     {
         probeRun = true;
+        fireRepulsionTrial = repulsionTrial;
+        fireRepulsionFieldEnabled = repulsionField;
+        if (repulsionTrial)
+        {
+            beaconGrowthTrial = false;
+        }
+
+        if (InkG4Launch.IsAllowedRepulsionStrength(repulsionStrength))
+        {
+            fireRepulsionStrength = repulsionStrength;
+        }
+        else
+        {
+            Debug.LogError(
+                "INK_G4_PROBE invalid repulsionStrength=" + repulsionStrength.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+                " allowed=0..10");
+            fireRepulsionStrength = InkG4Launch.DefaultRepulsionStrength;
+        }
         probeMixed = mixed;
         probeLeft = left;
         probeSeed = Mathf.Max(1, seed);
         probeUpgrade = startUpgrade;
+        if (InkG4Launch.IsAllowedBeaconRadius(fixedBeaconRadius))
+        {
+            probeBeaconRadius = fixedBeaconRadius;
+        }
+        else
+        {
+            Debug.LogError(
+                "INK_G4_PROBE invalid beaconRadius=" + fixedBeaconRadius.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+                " allowed=3,4,4.5");
+            probeBeaconRadius = beaconRadius;
+        }
         g4Mode = true;
         bonusEnabled = true;
         strokePreset = StrokePreset.Wide;
@@ -623,6 +774,8 @@ public sealed class InkMatchController : MonoBehaviour
         }
 
         ApplyUpgrade(next);
+        int choiceWave = pendingChoiceWave;
+        ApplyBeaconGrowth(choiceWave);
         resumeWave = pendingChoiceWave;
         pendingChoiceWave = 0;
         finalStepLatched = false;
@@ -633,6 +786,31 @@ public sealed class InkMatchController : MonoBehaviour
         }
 
         Debug.Log("INK_G4 choice upgrade=" + upgrade + " wave=" + (nextWave + 1));
+    }
+
+    private void ApplyBeaconGrowth(int choiceWave)
+    {
+        if (!beaconGrowthTrial || !g4Mode || probeRun)
+        {
+            return;
+        }
+
+        float next = choiceWave == 2
+            ? BeaconRadiusBeforeWave2
+            : choiceWave == 3 ? BeaconRadiusBeforeWave3 : 0f;
+        if (next <= 0f || Mathf.Approximately(activeBeaconRadius, next))
+        {
+            return;
+        }
+
+        float previous = ActiveBeaconRadius;
+        activeBeaconRadius = next;
+        beacon?.Configure(activeBeaconRadius);
+        Debug.Log(
+            "INK_G4 growth wave=" + choiceWave +
+            " radius=" + previous.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+            "->" + activeBeaconRadius.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture) +
+            " step=" + (world != null ? world.SimulationStep : 0));
     }
 
     private void EnterChoicePause(int upcomingWave)
@@ -713,6 +891,7 @@ public sealed class InkMatchController : MonoBehaviour
 
         PoolSpawnRequest request = MakeWave(left, seed);
         request.MixTeams = mixed ? 1 : 0;
+        request.MixPeriod = mixed ? FastPeriod : 0;
         bool ok = world.TryEnqueuePoolSpawn(request);
         if (!ok)
         {
@@ -734,6 +913,7 @@ public sealed class InkMatchController : MonoBehaviour
         pendingClaimWave = waveNumber;
         pendingClaimSeed = seed;
         pendingClaimMixed = mixed ? 1 : 0;
+        pendingClaimMixPeriod = mixed ? FastPeriod : 0;
         pendingClaimLeft = left;
         Debug.Log(
             (g4Mode ? "INK_G4" : "INK_G3") + " wave=" + waveNumber +
@@ -753,11 +933,11 @@ public sealed class InkMatchController : MonoBehaviour
         }
 
         lastSeenSpawnRequest = world.LastSpawnRequestId;
-        RequestSpawnClaim(pendingClaimWave, pendingClaimSeed, pendingClaimMixed, pendingClaimLeft);
+        RequestSpawnClaim(pendingClaimWave, pendingClaimSeed, pendingClaimMixed, pendingClaimMixPeriod, pendingClaimLeft);
         pendingClaimWave = 0;
     }
 
-    private void RequestSpawnClaim(int waveNumber, int seed, int mixed, bool left)
+    private void RequestSpawnClaim(int waveNumber, int seed, int mixed, int mixPeriod, bool left)
     {
         if (spawnReadPending || world == null)
         {
@@ -795,15 +975,16 @@ public sealed class InkMatchController : MonoBehaviour
                 " step=" + result.Step);
             if (g4Mode)
             {
-                LogSpawnComposition(waveNumber, result.RequestId, lastSpawnClaimed, mixed, left);
+                LogSpawnComposition(waveNumber, result.RequestId, lastSpawnClaimed, mixed, mixPeriod, left);
             }
         });
     }
 
-    private void LogSpawnComposition(int waveNumber, int requestId, int claimed, int mixed, bool left)
+    private void LogSpawnComposition(int waveNumber, int requestId, int claimed, int mixed, int mixPeriod, bool left)
     {
-        int requestedRegular = mixed != 0 ? 200 : 250;
-        int requestedFast = mixed != 0 ? 50 : 0;
+        int period = mixPeriod > 0 ? mixPeriod : FastEveryFifth;
+        int requestedFast = mixed != 0 ? (WaveSize / 2) / period : 0;
+        int requestedRegular = (WaveSize / 2) - requestedFast;
         int regular0 = 0;
         int fast0 = 0;
         int regular1 = 0;
@@ -849,8 +1030,8 @@ public sealed class InkMatchController : MonoBehaviour
         int accepted = Mathf.Min(claimed, WaveSize);
         int disk0 = (accepted + 1) / 2;
         int disk1 = accepted / 2;
-        int expectFast0 = mixed != 0 ? disk0 / 5 : 0;
-        int expectFast1 = mixed != 0 ? disk1 / 5 : 0;
+        int expectFast0 = mixed != 0 ? disk0 / period : 0;
+        int expectFast1 = mixed != 0 ? disk1 / period : 0;
         int expectRegular0 = disk0 - expectFast0;
         int expectRegular1 = disk1 - expectFast1;
         Debug.Log(
@@ -858,6 +1039,7 @@ public sealed class InkMatchController : MonoBehaviour
             " request=" + requestId +
             " side=" + (left ? "L" : "R") +
             " mixed=" + mixed +
+            " mixPeriod=" + (mixed != 0 ? period : 0) +
             " claimed=" + claimed +
             " reqD0r=" + requestedRegular +
             " reqD0f=" + requestedFast +
@@ -905,7 +1087,7 @@ public sealed class InkMatchController : MonoBehaviour
         return new ZoneCommand
         {
             Center = Vector2.zero,
-            Radius = beaconRadius,
+            Radius = ActiveBeaconRadius,
             TeamMask = 0b11,
             Action = (uint)ZoneAction.Kill,
             SlotId = (uint)DeadSlot.BeaconSlot,
@@ -1128,6 +1310,11 @@ public sealed class InkMatchController : MonoBehaviour
             : matchSeconds;
         GUI.Label(new Rect(8f, 52f, 320f, 22f), "время " + remain.ToString("0.0"));
 
+        if (ShowRepulsionControls)
+        {
+            DrawRepulsionControls();
+        }
+
         if (phase == Phase.Start)
         {
             Rect rect = StartGuiRect();
@@ -1159,7 +1346,28 @@ public sealed class InkMatchController : MonoBehaviour
             else
             {
                 GUI.Label(new Rect(rect.x + 12f, rect.y + 84f, 250f, 22f), "Штрих 4 м · 0,3/м");
-                startY = 116f;
+                bool growth = GUI.Toggle(new Rect(rect.x + 12f, rect.y + 108f, 250f, 22f), beaconGrowthTrial, "Рост маяка (проба)");
+                if (growth != beaconGrowthTrial)
+                {
+                    beaconGrowthTrial = growth;
+                }
+
+                bool repulsion = GUI.Toggle(new Rect(rect.x + 12f, rect.y + 132f, 250f, 22f), fireRepulsionTrial, "Поле отталкивания (проба)");
+                if (repulsion != fireRepulsionTrial)
+                {
+                    SetFireRepulsionTrial(repulsion);
+                }
+
+                bool tenPercent = GUI.Toggle(
+                    new Rect(rect.x + 12f, rect.y + 156f, 250f, 22f),
+                    FastPeriod == FastEveryTenth,
+                    FastPeriod == FastEveryTenth ? "Скоростные 10% · каждый 10-й" : "Скоростные 20% · каждый 5-й");
+                if (tenPercent != (FastPeriod == FastEveryTenth))
+                {
+                    SetFastPeriod(tenPercent ? FastEveryTenth : FastEveryFifth);
+                }
+
+                startY = 190f;
             }
 
             if (GUI.Button(new Rect(rect.x + 12f, rect.y + startY, 120f, 32f), "Начать"))
@@ -1175,21 +1383,31 @@ public sealed class InkMatchController : MonoBehaviour
             bool left = (wave % 2) == 1;
             bool mixed = (wave % 2) == 0;
             GUI.Label(new Rect(rect.x + 12f, rect.y + 28f, 290f, 22f), "Волна " + wave + " · " + (left ? "слева" : "справа"));
+            int fastCount = mixed ? WaveSize / FastPeriod : 0;
             GUI.Label(
                 new Rect(rect.x + 12f, rect.y + 50f, 290f, 22f),
-                mixed ? "400 обычных · 100 скоростных" : "500 обычных");
+                mixed ? (WaveSize - fastCount) + " обычных · " + fastCount + " скоростных" : "500 обычных");
             if (wave >= 3)
             {
                 GUI.Label(new Rect(rect.x + 12f, rect.y + 72f, 290f, 22f), "Сейчас: " + UpgradeLabel(upgrade));
             }
 
+            if (beaconGrowthTrial && !probeRun && (wave == 2 || wave == 3))
+            {
+                GUI.Label(
+                    new Rect(rect.x + 12f, rect.y + 92f, 290f, 22f),
+                    "Маяк вырастет с " + FormatRadius(ActiveBeaconRadius) + " до " + FormatRadius(PendingBeaconRadius) + " м");
+            }
+
             GUI.enabled = phase == Phase.Choice;
-            if (GUI.Button(new Rect(rect.x + 12f, rect.y + 104f, 290f, 36f), "Быстрый розжиг · 0,15 с"))
+            if (GUI.Button(
+                new Rect(rect.x + 12f, rect.y + 120f, 290f, 36f),
+                fireRepulsionTrial ? "Быстрый розжиг · проба: заряд 0,5 с" : "Быстрый розжиг · 0,15 с"))
             {
                 SelectUpgrade(Upgrade.FastIgnite);
             }
 
-            if (GUI.Button(new Rect(rect.x + 12f, rect.y + 148f, 290f, 36f), "Усиленное течение · 1,25"))
+            if (GUI.Button(new Rect(rect.x + 12f, rect.y + 164f, 290f, 36f), "Усиленное течение · 1,25"))
             {
                 SelectUpgrade(Upgrade.StrongCurrent);
             }
@@ -1208,10 +1426,32 @@ public sealed class InkMatchController : MonoBehaviour
         }
     }
 
+    private static Rect RepulsionGuiRect()
+    {
+        return new Rect(Screen.width - 218f, Screen.height - 144f, 210f, 136f);
+    }
+
+    private void DrawRepulsionControls()
+    {
+        Rect rect = RepulsionGuiRect();
+        GUI.Box(rect, "Отталкивание");
+        fireRepulsionFieldEnabled = GUI.Toggle(
+            new Rect(rect.x + 10f, rect.y + 21f, 190f, 18f), fireRepulsionFieldEnabled, "Поле включено");
+        GUI.Label(new Rect(rect.x + 10f, rect.y + 39f, 190f, 18f), "Сила " + FireRepulsionStrength.ToString("0.00"));
+        fireRepulsionStrength = GUI.HorizontalSlider(
+            new Rect(rect.x + 10f, rect.y + 57f, 190f, 14f), FireRepulsionStrength, 0f, InkG4Launch.MaxRepulsionStrength);
+        GUI.Label(new Rect(rect.x + 10f, rect.y + 70f, 190f, 18f), "Смягчение края " + fireRepulsionEdge.ToString("0.00"));
+        fireRepulsionEdge = GUI.HorizontalSlider(
+            new Rect(rect.x + 10f, rect.y + 87f, 190f, 14f), fireRepulsionEdge, 0f, 0.5f);
+        GUI.Label(new Rect(rect.x + 10f, rect.y + 102f, 190f, 18f), "Радиус поля " + fireRepulsionRadius.ToString("0.0") + " м");
+        fireRepulsionRadius = GUI.HorizontalSlider(
+            new Rect(rect.x + 10f, rect.y + 119f, 190f, 14f), fireRepulsionRadius, 1f, 10f);
+    }
+
     private Rect StartGuiRect()
     {
         startRect.x = Screen.width * 0.5f - 140f;
-        startRect.y = Screen.height * 0.5f - 102f;
+        startRect.y = Screen.height * 0.5f - 114f;
         return startRect;
     }
 
@@ -1227,6 +1467,11 @@ public sealed class InkMatchController : MonoBehaviour
         choiceRect.x = Screen.width * 0.5f - 160f;
         choiceRect.y = Screen.height * 0.5f - 110f;
         return choiceRect;
+    }
+
+    private static string FormatRadius(float radius)
+    {
+        return radius.ToString("0.###", System.Globalization.CultureInfo.InvariantCulture).Replace('.', ',');
     }
 
     private static string UpgradeLabel(Upgrade value)

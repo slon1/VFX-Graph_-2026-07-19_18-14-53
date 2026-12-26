@@ -1,7 +1,9 @@
+using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.TestTools;
 
 [TestFixture]
 public class InkTideG4Tests
@@ -21,14 +23,44 @@ public class InkTideG4Tests
     }
 
     [Test]
+    public void Panel_OnlyBlocksInputWhereItIsDrawn()
+    {
+        GameObject host = new GameObject("InkTide panel input test");
+        try
+        {
+            InkTidePanel panel = host.AddComponent<InkTidePanel>();
+            Vector2 button = new Vector2(16f, Screen.height - 16f);
+            Vector2 arena = new Vector2(16f, Screen.height - 80f);
+
+            Assert.IsTrue(panel.ContainsScreenPoint(arena));
+            panel.enabled = false;
+            Assert.IsFalse(panel.ContainsScreenPoint(arena));
+            Assert.IsFalse(panel.ContainsScreenPoint(button));
+
+            panel.enabled = true;
+            SetField(panel, "collapsed", true);
+            Assert.IsTrue(panel.ContainsScreenPoint(button));
+            Assert.IsFalse(panel.ContainsScreenPoint(arena));
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
     public void Asset_G4EnablesSharedNeighborhoodAndTeamCurrent()
     {
         EffectAsset g4 = AssetDatabase.LoadAssetAtPath<EffectAsset>(G4Asset);
         EffectAsset g3 = AssetDatabase.LoadAssetAtPath<EffectAsset>(G3Asset);
         Assert.AreEqual(6f, g4.Teams[0].Cruise);
         Assert.AreEqual(8f, g4.Teams[1].Cruise);
+        Assert.AreEqual(4f, g4.Teams[0].Turn);
+        Assert.AreEqual(4f, g4.Teams[1].Turn);
         Assert.AreEqual(1f, g4.Teams[0].CurrentResponse);
         Assert.AreEqual(0.6f, g4.Teams[1].CurrentResponse, 1e-5f);
+        Assert.AreEqual(2f, g4.Teams[0].SeparationWeight);
+        Assert.AreEqual(2f, g4.Teams[1].SeparationWeight);
         Assert.AreEqual(1f, g4.Teams[0].InterGroupSeparationMultiplier);
         Assert.AreEqual(1f, g4.Teams[1].InterGroupSeparationMultiplier);
         Assert.IsTrue(FindForce(g4).SharedNeighborhood);
@@ -73,6 +105,59 @@ public class InkTideG4Tests
             Assert.AreEqual(50, fast0);
             Assert.AreEqual(200, regular1);
             Assert.AreEqual(50, fast1);
+        }
+        finally
+        {
+            SimulationWorldTestCleanup.DestroyHost(host);
+        }
+    }
+
+    [Test]
+    public void Spawn_MixedWaveTenthFastPerDisk()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        GameObject host = CreateWorld(out SimulationWorld world);
+        try
+        {
+            PauseMotion(world);
+            world.DispatchMarkDead(0, 1);
+            PoolSpawnRequest wave = InkMatchController.MakeWave(true, 2);
+            wave.MixTeams = 1;
+            wave.MixPeriod = InkMatchController.FastEveryTenth;
+            Assert.IsTrue(world.TryEnqueuePoolSpawn(wave));
+            Step(world);
+            CountDisks(world, out int regular0, out int fast0, out int regular1, out int fast1);
+            Assert.AreEqual(225, regular0);
+            Assert.AreEqual(25, fast0);
+            Assert.AreEqual(225, regular1);
+            Assert.AreEqual(25, fast1);
+        }
+        finally
+        {
+            SimulationWorldTestCleanup.DestroyHost(host);
+        }
+    }
+
+    [Test]
+    public void Spawn_ShortPoolKeepsMixPeriodRule()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        GameObject host = CreateWorld(out SimulationWorld world);
+        try
+        {
+            PauseMotion(world);
+            world.DispatchMarkDead(0, 1);
+            PoolSpawnRequest wave = InkMatchController.MakeWave(false, 4);
+            wave.Count = 24;
+            wave.MixTeams = 1;
+            wave.MixPeriod = InkMatchController.FastEveryTenth;
+            Assert.IsTrue(world.TryEnqueuePoolSpawn(wave));
+            Step(world);
+            CountDisks(world, out int regular0, out int fast0, out int regular1, out int fast1);
+            Assert.AreEqual(11, regular0);
+            Assert.AreEqual(1, fast0);
+            Assert.AreEqual(11, regular1);
+            Assert.AreEqual(1, fast1);
         }
         finally
         {
@@ -271,6 +356,367 @@ public class InkTideG4Tests
         finally
         {
             SimulationWorldTestCleanup.DestroyHost(host);
+        }
+    }
+
+    private static InkMatchController CreateGrowthMatch(GameObject host, SimulationWorld world, bool growth)
+    {
+        InkMatchController match = host.AddComponent<InkMatchController>();
+        InkInput input = host.AddComponent<InkInput>();
+        InkFireController fire = host.AddComponent<InkFireController>();
+        SerializedObject matchSo = new SerializedObject(match);
+        matchSo.FindProperty("g4Mode").boolValue = true;
+        matchSo.FindProperty("world").objectReferenceValue = world;
+        matchSo.FindProperty("input").objectReferenceValue = input;
+        matchSo.FindProperty("fire").objectReferenceValue = fire;
+        matchSo.ApplyModifiedPropertiesWithoutUndo();
+        SerializedObject fireSo = new SerializedObject(fire);
+        fireSo.FindProperty("world").objectReferenceValue = world;
+        fireSo.FindProperty("match").objectReferenceValue = match;
+        fireSo.ApplyModifiedPropertiesWithoutUndo();
+        if (growth)
+        {
+            match.SetBeaconGrowthTrial(true);
+        }
+
+        return match;
+    }
+
+    private static void OpenChoicePause(InkMatchController match, SimulationWorld world, int nextWave, float simulationTime)
+    {
+        SetField(match, "nextWave", nextWave);
+        SetField(world, "simulationTime", simulationTime);
+        match.TickEarlyPause();
+        Assert.AreEqual(InkMatchController.Phase.AwaitChoice, match.CurrentPhase);
+        var counters = new ZoneCounter[DeadSlot.MaxZones];
+        match.ApplyCounterSnapshot(new ZoneReadbackResult
+        {
+            Success = true,
+            Generation = world.WorldGeneration,
+            Step = world.SimulationStep,
+            Counters = counters,
+        });
+        Assert.AreEqual(InkMatchController.Phase.Choice, match.CurrentPhase);
+    }
+
+    private static float BeaconZoneRadius(InkMatchController match)
+    {
+        MethodInfo zone = typeof(InkMatchController).GetMethod("BeaconZone", BindingFlags.Instance | BindingFlags.NonPublic);
+        Assert.IsNotNull(zone, "BeaconZone");
+        object command = zone.Invoke(match, null);
+        FieldInfo radius = command.GetType().GetField("Radius");
+        Assert.IsNotNull(radius, "ZoneCommand.Radius");
+        return (float)radius.GetValue(command);
+    }
+
+    [Test]
+    public void Growth_Off_KeepsBaseRadiusOnBothChoices()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        GameObject host = CreateWorld(out SimulationWorld world);
+        InkMatchController match = CreateGrowthMatch(host, world, growth: false);
+        try
+        {
+            match.BeginMatch(true);
+            Assert.IsFalse(match.BeaconGrowthTrial);
+            Assert.AreEqual(3f, match.ActiveBeaconRadius, 1e-5f);
+
+            OpenChoicePause(match, world, 1, 16f);
+            Assert.AreEqual(3f, match.PendingBeaconRadius, 1e-5f);
+            match.SelectUpgrade(InkMatchController.Upgrade.FastIgnite);
+            Assert.AreEqual(3f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(3f, BeaconZoneRadius(match), 1e-5f);
+
+            OpenChoicePause(match, world, 2, 31f);
+            Assert.AreEqual(3f, match.PendingBeaconRadius, 1e-5f);
+            match.SelectUpgrade(InkMatchController.Upgrade.StrongCurrent);
+            Assert.AreEqual(3f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(3f, BeaconZoneRadius(match), 1e-5f);
+        }
+        finally
+        {
+            SimulationWorldTestCleanup.DestroyHost(host);
+        }
+    }
+
+    [Test]
+    public void Growth_On_AppliesBeforeResumeAndResetsOnReplay()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        GameObject host = CreateWorld(out SimulationWorld world);
+        InkMatchController match = CreateGrowthMatch(host, world, growth: true);
+        try
+        {
+            match.BeginMatch(true);
+            Assert.IsTrue(match.BeaconGrowthTrial);
+            Assert.AreEqual(3f, match.ActiveBeaconRadius, 1e-5f);
+
+            OpenChoicePause(match, world, 1, 16f);
+            Assert.AreEqual(3f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(4f, match.PendingBeaconRadius, 1e-5f);
+            int stepAtChoice = world.SimulationStep;
+            match.SelectUpgrade(InkMatchController.Upgrade.FastIgnite);
+            Assert.AreEqual(InkMatchController.Phase.Match, match.CurrentPhase);
+            Assert.IsFalse(world.Paused);
+            Assert.AreEqual(stepAtChoice, world.SimulationStep, "SelectUpgrade itself must not step the world");
+            Assert.AreEqual(4f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(4f, BeaconZoneRadius(match), 1e-5f);
+
+            OpenChoicePause(match, world, 2, 31f);
+            Assert.AreEqual(4f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(4.5f, match.PendingBeaconRadius, 1e-5f);
+            match.SelectUpgrade(InkMatchController.Upgrade.StrongCurrent);
+            Assert.AreEqual(4.5f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(4.5f, BeaconZoneRadius(match), 1e-5f);
+
+            match.PlayAgain();
+            Assert.IsTrue(match.BeaconGrowthTrial, "restart keeps the trial choice");
+            Assert.AreEqual(3f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(3f, BeaconZoneRadius(match), 1e-5f);
+        }
+        finally
+        {
+            SimulationWorldTestCleanup.DestroyHost(host);
+        }
+    }
+
+    [Test]
+    public void Growth_On_ZeroHealthOnBoundaryDoesNotGrow()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        GameObject host = CreateWorld(out SimulationWorld world);
+        InkMatchController match = CreateGrowthMatch(host, world, growth: true);
+        try
+        {
+            match.BeginMatch(true);
+            SetField(match, "nextWave", 1);
+            SetField(world, "simulationTime", 16f);
+            match.TickEarlyPause();
+            Assert.AreEqual(InkMatchController.Phase.AwaitChoice, match.CurrentPhase);
+
+            var counters = new ZoneCounter[DeadSlot.MaxZones];
+            counters[DeadSlot.BeaconSlot].Total = 100;
+            match.ApplyCounterSnapshot(new ZoneReadbackResult
+            {
+                Success = true,
+                Generation = world.WorldGeneration,
+                Step = world.SimulationStep,
+                Counters = counters,
+            });
+            Assert.AreEqual(InkMatchController.Phase.Result, match.CurrentPhase);
+            Assert.AreEqual("Поражение", match.ResultText);
+            Assert.AreEqual(3f, match.ActiveBeaconRadius, 1e-5f);
+
+            match.SelectUpgrade(InkMatchController.Upgrade.StrongCurrent);
+            Assert.AreEqual(3f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(3f, BeaconZoneRadius(match), 1e-5f);
+        }
+        finally
+        {
+            SimulationWorldTestCleanup.DestroyHost(host);
+        }
+    }
+
+    [Test]
+    public void Rebalance_TrialDefaultsAreTenTenQuarterAndGlobalsUnchanged()
+    {
+        GameObject host = new GameObject("G4 rebalance trial defaults");
+        try
+        {
+            InkMatchController match = host.AddComponent<InkMatchController>();
+            Assert.AreEqual(InkMatchController.TrialRepulsionStrength, match.FireRepulsionStrength, 1e-5f);
+            Assert.AreEqual(InkMatchController.TrialRepulsionRadius, match.FireRepulsionRadius, 1e-5f);
+            Assert.AreEqual(InkMatchController.TrialRepulsionEdge, match.FireRepulsionEdge, 1e-5f);
+            Assert.AreEqual(10f, InkMatchController.TrialRepulsionStrength);
+            Assert.AreEqual(10f, InkMatchController.TrialRepulsionRadius);
+            Assert.AreEqual(0.25f, InkMatchController.TrialRepulsionEdge);
+            Assert.AreEqual(0.6f, InkG4Launch.DefaultRepulsionStrength, 1e-5f);
+            Assert.AreEqual(5.5f, InkFireController.RepulsionRadius, 1e-5f);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
+    public void Control_ConfigureSetsOrdinaryMatchRun()
+    {
+        GameObject host = new GameObject("G4 control configure test");
+        try
+        {
+            InkMatchController match = host.AddComponent<InkMatchController>();
+            match.ConfigureControl(InkMatchController.FastEveryTenth);
+            Assert.IsTrue(match.ControlRun);
+            Assert.IsFalse(match.ProbeRun);
+            Assert.IsFalse(match.BonusEnabled);
+            Assert.IsTrue(match.BeaconGrowthTrial);
+            Assert.IsTrue(match.FireRepulsionTrial);
+            Assert.IsTrue(match.FireRepulsionFieldEnabled);
+            Assert.AreEqual(InkMatchController.FastEveryTenth, match.FastPeriod);
+            Assert.AreEqual(InkFireClock.TrialChargeSeconds, match.ActiveChargeSeconds, 1e-5f);
+            Assert.AreEqual(9.6f, InkG4ControlMatch.LoopFireAtSeconds);
+            Assert.AreEqual(6.2f, InkG4ControlMatch.InterceptFireAtSeconds);
+            Assert.AreEqual(5, InkG4ControlMatch.EndWave);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
+    public void Control_QueueRoundTripsFastEveryOnce()
+    {
+        InkG4Launch.QueueEditorControlLaunch(InkMatchController.FastEveryTenth);
+        Assert.IsTrue(InkG4Launch.TryGetControlFastEvery(out int fastEvery));
+        Assert.AreEqual(InkMatchController.FastEveryTenth, fastEvery);
+        Assert.IsFalse(InkG4Launch.TryGetControlFastEvery(out _));
+        Assert.Throws<System.ArgumentException>(() => InkG4Launch.QueueEditorControlLaunch(7));
+    }
+
+    [Test]
+    public void Perf_RescaleSpawnsSumsExactlyToPool()
+    {
+        SwarmSource swarm = new SwarmSource();
+        swarm.Spawns = new System.Collections.Generic.List<SwarmSource.Spawn>();
+        for (int i = 0; i < 4; i++)
+        {
+            swarm.Spawns.Add(new SwarmSource.Spawn { Count = 2500 });
+        }
+
+        Assert.AreEqual(20000, InkG4PerfDriver.RescaleSpawns(swarm, 20000));
+        int sum = 0;
+        for (int i = 0; i < swarm.Spawns.Count; i++)
+        {
+            Assert.AreEqual(5000, swarm.Spawns[i].Count);
+            sum += swarm.Spawns[i].Count;
+        }
+
+        Assert.AreEqual(20000, sum);
+
+        Assert.AreEqual(10001, InkG4PerfDriver.RescaleSpawns(swarm, 10001));
+        sum = 0;
+        for (int i = 0; i < swarm.Spawns.Count; i++)
+        {
+            sum += swarm.Spawns[i].Count;
+        }
+
+        Assert.AreEqual(10001, sum);
+    }
+
+    [Test]
+    public void Perf_MakePerfSpawnUsesTenthFastShare()
+    {
+        PoolSpawnRequest request = InkG4PerfDriver.MakePerfSpawn(1234, 7);
+        Assert.AreEqual(1234, request.Count);
+        Assert.AreEqual(1, request.MixTeams);
+        Assert.AreEqual(InkMatchController.FastEveryTenth, request.MixPeriod);
+        Assert.AreEqual(10, request.MixPeriod);
+    }
+
+    [Test]
+    public void Rebalance_FastPeriodToggleOnlyAcceptsFifthOrTenth()
+    {
+        GameObject host = new GameObject("G4 fast period test");
+        try
+        {
+            InkMatchController match = host.AddComponent<InkMatchController>();
+            Assert.AreEqual(InkMatchController.FastEveryFifth, match.FastPeriod);
+            match.SetFastPeriod(InkMatchController.FastEveryTenth);
+            Assert.AreEqual(InkMatchController.FastEveryTenth, match.FastPeriod);
+            match.SetFastPeriod(7);
+            Assert.AreEqual(InkMatchController.FastEveryTenth, match.FastPeriod);
+            match.SetFastPeriod(InkMatchController.FastEveryFifth);
+            Assert.AreEqual(InkMatchController.FastEveryFifth, match.FastPeriod);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
+    public void Growth_OnWithRepulsionTrial_StillGrowsAndKeepsTrialCharge()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        GameObject host = CreateWorld(out SimulationWorld world);
+        InkMatchController match = CreateGrowthMatch(host, world, growth: true);
+        try
+        {
+            match.SetFireRepulsionTrial(true);
+            match.BeginMatch(true);
+            Assert.IsTrue(match.BeaconGrowthTrial);
+            Assert.IsTrue(match.FireRepulsionTrial);
+            Assert.AreEqual(InkFireClock.TrialChargeSeconds, match.ActiveChargeSeconds, 1e-5f);
+
+            OpenChoicePause(match, world, 1, 16f);
+            Assert.AreEqual(4f, match.PendingBeaconRadius, 1e-5f);
+            match.SelectUpgrade(InkMatchController.Upgrade.StrongCurrent);
+            Assert.AreEqual(4f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(4f, BeaconZoneRadius(match), 1e-5f);
+
+            OpenChoicePause(match, world, 2, 31f);
+            Assert.AreEqual(4.5f, match.PendingBeaconRadius, 1e-5f);
+            match.SelectUpgrade(InkMatchController.Upgrade.StrongCurrent);
+            Assert.AreEqual(4.5f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(InkFireClock.TrialChargeSeconds, match.ActiveChargeSeconds, 1e-5f);
+        }
+        finally
+        {
+            SimulationWorldTestCleanup.DestroyHost(host);
+        }
+    }
+
+    [Test]
+    public void ProbeRadius_ValidParsedAndInvalidRejected()
+    {
+        MethodInfo parse = typeof(InkG4Launch).GetMethod("TryParseProbeArgs", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static);
+        Assert.IsNotNull(parse, "TryParseProbeArgs");
+
+        object[] good =
+        {
+            new[] { "-inkG4Probe", "-inkG4BeaconRadius", "4.5" }, false, null, false, 0, false, 0f, false,
+        };
+        Assert.IsTrue((bool)parse.Invoke(null, good));
+        Assert.IsTrue((bool)good[7], "found");
+        Assert.AreEqual(4.5f, (float)good[6], 1e-5f);
+
+        object[] bad =
+        {
+            new[] { "-inkG4Probe", "-inkG4BeaconRadius", "5.5" }, false, null, false, 0, false, 0f, false,
+        };
+        LogAssert.Expect(LogType.Error, "INK_G4_PROBE invalid beaconRadius=5.5 allowed=3,4,4.5");
+        Assert.IsFalse((bool)parse.Invoke(null, bad), "radius 5.5 must be rejected in this trial");
+
+        object[] wrongCulture =
+        {
+            new[] { "-inkG4Probe", "-inkG4BeaconRadius", "4,5" }, false, null, false, 0, false, 0f, false,
+        };
+        LogAssert.Expect(LogType.Error, "INK_G4_PROBE invalid beaconRadius=4,5 allowed=3,4,4.5");
+        Assert.IsFalse((bool)parse.Invoke(null, wrongCulture), "comma decimal must be rejected");
+
+        LogAssert.Expect(LogType.Error, "INK_G4_PROBE invalid beaconRadius=5 allowed=3,4,4.5");
+        Assert.Throws<System.ArgumentException>(
+            () => InkG4Launch.QueueEditorProbeLaunch("-inkG4Probe", "-inkG4BeaconRadius", "5"));
+    }
+
+    [Test]
+    public void Probe_FixedRadiusBecomesActive()
+    {
+        GameObject host = new GameObject("G4 probe radius");
+        try
+        {
+            InkMatchController match = host.AddComponent<InkMatchController>();
+            Assert.AreEqual(3f, match.ActiveBeaconRadius, 1e-5f);
+            match.ConfigureProbe(true, true, 1, InkMatchController.Upgrade.None, 4.5f);
+            Assert.IsTrue(match.ProbeRun);
+            Assert.AreEqual(4.5f, match.ActiveBeaconRadius, 1e-5f);
+            Assert.AreEqual(4.5f, match.PendingBeaconRadius, 1e-5f, "probe radius stays fixed");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(host);
         }
     }
 
@@ -960,6 +1406,201 @@ public class InkTideG4Tests
     {
         MethodInfo feed = typeof(InkInput).GetMethod("Feed", BindingFlags.Instance | BindingFlags.NonPublic);
         feed.Invoke(input, new object[] { 0, phase, screen, 1f, 100f });
+    }
+
+    [Test]
+    public void Repulsion_TrialChargeHalfSecond_FieldOnAndOff_AndGrowthSuppressed()
+    {
+        GameObject host = new GameObject("G4 repulsion trial charge");
+        try
+        {
+            InkMatchController match = host.AddComponent<InkMatchController>();
+            Assert.AreEqual(InkFireClock.ChargeSeconds, match.ActiveChargeSeconds, 1e-5f);
+
+            match.ConfigureProbe(true, true, 1, InkMatchController.Upgrade.None, 3f, true, false, 0.45f);
+            Assert.IsTrue(match.FireRepulsionTrial);
+            Assert.IsFalse(match.FireRepulsionFieldEnabled, "field-off control keeps trial charge below");
+            Assert.AreEqual(InkFireClock.TrialChargeSeconds, match.ActiveChargeSeconds, 1e-5f);
+
+            match.ConfigureProbe(true, true, 1, InkMatchController.Upgrade.None, 3f, true, true, 0.45f);
+            Assert.IsTrue(match.FireRepulsionFieldEnabled);
+            Assert.AreEqual(0.45f, match.FireRepulsionStrength, 1e-5f);
+            Assert.AreEqual(InkFireClock.TrialChargeSeconds, match.ActiveChargeSeconds, 1e-5f);
+
+            match.SetBeaconGrowthTrial(true);
+            SetField(match, "pendingChoiceWave", 2);
+            Assert.AreEqual(3f, match.PendingBeaconRadius, 1e-5f, "probe windows keep the fixed radius; manual combined growth is covered by Growth_OnWithRepulsionTrial");
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
+    public void Repulsion_ProbeArgs_FullParsedAndInvalidRejected()
+    {
+        MethodInfo parse = typeof(InkG4Launch).GetMethod("TryParseProbeArgsFull", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Static);
+        Assert.IsNotNull(parse, "TryParseProbeArgsFull");
+
+        object[] good =
+        {
+            new[]
+            {
+                "-inkG4Probe", "-inkG4BeaconRadius", "3", "-inkG4Repulsion", "0",
+                "-inkG4RepulsionStrength", "0.45", "-inkG4Stroke", "0", "-inkG4Capture01", "0.9",
+                "-inkG4FireAt", "4.5", "-inkG4FireX", "-30", "-inkG4FireZ", "6.5",
+                "-inkG4Tactic", "intercept", "-inkG4Side", "L", "-inkG4Seed", "2",
+            },
+            false, null, false, 0, false, 0f, false, false, 0f, true, 0f, -1f, float.NaN, float.NaN, false,
+        };
+        Assert.IsTrue((bool)parse.Invoke(null, good));
+        Assert.IsTrue((bool)good[15], "found");
+        Assert.IsTrue((bool)good[7], "repulsionTrial");
+        Assert.IsFalse((bool)good[8], "repulsionField stays off for control");
+        Assert.AreEqual(0.45f, (float)good[9], 1e-5f);
+        Assert.IsFalse((bool)good[10], "stroke off");
+        Assert.AreEqual(0.9f, (float)good[11], 1e-5f);
+        Assert.AreEqual(4.5f, (float)good[12], 1e-5f);
+        Assert.AreEqual(-30f, (float)good[13], 1e-5f);
+        Assert.AreEqual(6.5f, (float)good[14], 1e-5f);
+        Assert.IsFalse((bool)good[5], "intercept tactic");
+
+        object[] badStrength =
+        {
+            new[] { "-inkG4Probe", "-inkG4Repulsion", "1", "-inkG4RepulsionStrength", "0,45" },
+            false, null, false, 0, false, 0f, false, false, 0f, true, 0f, -1f, float.NaN, float.NaN, false,
+        };
+        LogAssert.Expect(LogType.Error, "INK_G4_PROBE invalid repulsionStrength=0,45 allowed=0..10");
+        Assert.IsFalse((bool)parse.Invoke(null, badStrength), "comma decimal strength must be rejected");
+
+        object[] badRepulsion =
+        {
+            new[] { "-inkG4Probe", "-inkG4Repulsion", "2" },
+            false, null, false, 0, false, 0f, false, false, 0f, true, 0f, -1f, float.NaN, float.NaN, false,
+        };
+        LogAssert.Expect(LogType.Error, "INK_G4_PROBE invalid repulsion=2 allowed=0,1");
+        Assert.IsFalse((bool)parse.Invoke(null, badRepulsion), "repulsion flag 2 must be rejected");
+
+        LogAssert.Expect(LogType.Error, "INK_G4_PROBE invalid repulsionStrength=-1 allowed=0..10");
+        Assert.Throws<System.ArgumentException>(
+            () => InkG4Launch.QueueEditorProbeLaunch("-inkG4Probe", "-inkG4RepulsionStrength", "-1"));
+    }
+
+    [Test]
+    public void Repulsion_CohortClassify_ZonesDeadAndBoundaries()
+    {
+        Vector3[] positions =
+        {
+            new Vector3(4.9f, 0f, 0f),
+            new Vector3(5f, 0f, 0f),
+            new Vector3(0f, 0f, 5.4f),
+            new Vector3(5.5f, 0f, 0f),
+            new Vector3(1f, 0f, 0f),
+            new Vector3(10f, 0f, 0f),
+        };
+        uint[] teams = { 0u, 1u, 0u, 0u, DeadSlot.TeamId, 1u };
+        Vector2 center = Vector2.zero;
+
+        var inside = InkG4Probe.CollectAliveIndices(positions, teams, center, 0f, 5f);
+        var band = InkG4Probe.CollectAliveIndices(positions, teams, center, 5f, 5.5f);
+        CollectionAssert.AreEqual(new[] { 0 }, inside);
+        CollectionAssert.AreEqual(new[] { 1, 2 }, band);
+
+        InkG4Probe.ClassifyCohort(
+            positions, teams, center, 5f, 5.5f, new List<int> { 0, 1, 2, 3, 4 },
+            out int inInner, out int inBand, out int inOuter, out int dead);
+        Assert.AreEqual(1, inInner);
+        Assert.AreEqual(2, inBand);
+        Assert.AreEqual(1, inOuter);
+        Assert.AreEqual(1, dead);
+
+        InkG4Probe.ClassifyCohort(
+            positions, teams, center, 5f, 5.5f, null,
+            out int emptyInner, out int emptyBand, out int emptyOuter, out int emptyDead);
+        Assert.AreEqual(0, emptyInner + emptyBand + emptyOuter + emptyDead);
+    }
+
+    [Test]
+    public void Repulsion_StartsAtFlashFadesDuringBurnAndPreservesBeaconTuning()
+    {
+        Assume.That(SystemInfo.supportsComputeShaders);
+        GameObject host = CreateWorld(out SimulationWorld world);
+        InkMatchController match = host.AddComponent<InkMatchController>();
+        InkFireController fire = host.AddComponent<InkFireController>();
+        InkTidePanel panel = host.AddComponent<InkTidePanel>();
+        SerializedObject matchSo = new SerializedObject(match);
+        matchSo.FindProperty("g4Mode").boolValue = true;
+        matchSo.FindProperty("world").objectReferenceValue = world;
+        matchSo.FindProperty("fire").objectReferenceValue = fire;
+        matchSo.ApplyModifiedPropertiesWithoutUndo();
+        SerializedObject fireSo = new SerializedObject(fire);
+        fireSo.FindProperty("world").objectReferenceValue = world;
+        fireSo.FindProperty("match").objectReferenceValue = match;
+        fireSo.ApplyModifiedPropertiesWithoutUndo();
+        SerializedObject panelSo = new SerializedObject(panel);
+        panelSo.FindProperty("world").objectReferenceValue = world;
+        panelSo.FindProperty("fire").objectReferenceValue = fire;
+        panelSo.ApplyModifiedPropertiesWithoutUndo();
+        try
+        {
+            match.ConfigureProbe(true, true, 1, InkMatchController.Upgrade.None, 3f, true, true, 0.45f);
+            match.BeginMatch(true);
+            Assert.AreEqual(1, world.Effect.SwarmPoints.Count, "runtime copy starts from beacon point only");
+
+            Assert.IsTrue(fire.TryPlace(new Vector2(-20f, 0f)));
+            Assert.AreEqual(InkFireClock.TrialChargeSeconds, FirstFireClock(fire).Charge, 1e-5f);
+
+            MethodInfo fireUpdate = typeof(InkFireController).GetMethod("Update", BindingFlags.Instance | BindingFlags.NonPublic);
+            for (int i = 0; i < 4; i++)
+            {
+                AdvanceFireClocks(fire, 0.05f);
+                fireUpdate.Invoke(fire, null);
+            }
+
+            Assert.IsFalse(FirstFireClock(fire).Burning);
+            Assert.AreEqual(1, world.Effect.SwarmPoints.Count, "no repulsion during charge");
+            for (int i = 0; i < 60 && !FirstFireClock(fire).Burning; i++)
+            {
+                AdvanceFireClocks(fire, 0.05f);
+                fireUpdate.Invoke(fire, null);
+            }
+
+            Assert.IsTrue(FirstFireClock(fire).Burning);
+            Assert.AreEqual(2, world.Effect.SwarmPoints.Count, "repulsion starts on the first burn step");
+            SwarmPoint temporary = world.Effect.SwarmPoints[1];
+            Assert.AreEqual(-20f, temporary.PositionXZ.x, 1e-5f);
+            Assert.AreEqual(0f, temporary.PositionXZ.y, 1e-5f);
+            Assert.AreEqual(-0.45f, temporary.Weight, 1e-5f);
+            Assert.AreEqual(InkFireController.RepulsionRadius, temporary.Radius, 1e-5f);
+            Assert.AreEqual(InkFireController.RepulsionEdge, temporary.Edge, 1e-5f);
+            Assert.AreEqual(1, fire.TemporarySwarmPointStartIndex);
+
+            SetField(panel, "attraction", 1.7f);
+            MethodInfo applySliders = typeof(InkTidePanel).GetMethod("ApplySliders", BindingFlags.Instance | BindingFlags.NonPublic);
+            applySliders.Invoke(panel, null);
+            Assert.AreEqual(1.7f, world.Effect.SwarmPoints[0].Weight, 1e-5f, "panel still edits beacon point");
+            Assert.AreEqual(-0.45f, temporary.Weight, 1e-5f, "panel must not rewrite temporary repulsion point");
+
+            AdvanceFireClocks(fire, 0.5f);
+            fireUpdate.Invoke(fire, null);
+            float expectedFade = 1f - (FirstFireClock(fire).Age - FirstFireClock(fire).Charge) / InkFireClock.BurnSeconds;
+            Assert.AreEqual(-0.45f * expectedFade, temporary.Weight, 1e-5f, "repulsion fades while burning");
+
+            AdvanceFireClocks(fire, InkFireClock.BurnSeconds);
+            fireUpdate.Invoke(fire, null);
+            Assert.IsTrue(FirstFireClock(fire).Finished);
+            Assert.AreEqual(1, world.Effect.SwarmPoints.Count, "temporary point removed at burn end");
+            Assert.AreEqual(1.7f, world.Effect.SwarmPoints[0].Weight, 1e-5f, "beacon tuning survives burn end");
+            Assert.AreEqual(int.MaxValue, fire.TemporarySwarmPointStartIndex);
+
+            fire.NotifyRestart();
+            Assert.AreEqual(1, world.Effect.SwarmPoints.Count);
+        }
+        finally
+        {
+            SimulationWorldTestCleanup.DestroyHost(host);
+        }
     }
 
     private static bool IsEnabled(string scenePath)

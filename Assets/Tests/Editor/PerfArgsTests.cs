@@ -685,6 +685,74 @@ public class PerfArgsTests
 		Assert.That(text, Does.StartWith("force=0,render=1,maxn=32,"));
 	}
 
+	[Test]
+	public void Parse_G4PerfAbsent_KeepsDefaultsAndNoError()
+	{
+		PerfArgs parsed = PerfArgs.Parse(new string[0]);
+
+		Assert.That(parsed.HasG4Pool, Is.False);
+		Assert.That(parsed.HasG4Live, Is.False);
+		Assert.That(parsed.G4Pool, Is.EqualTo(PerfArgs.DefaultG4PerfPool));
+		Assert.That(parsed.G4Live, Is.EqualTo(PerfArgs.DefaultG4PerfLive));
+		Assert.That(parsed.G4PerfError, Is.Null);
+	}
+
+	[Test]
+	public void Parse_G4PerfPair_ReadsValues()
+	{
+		PerfArgs parsed = PerfArgs.Parse(new[] { "-m3d_g4_pool", "20000", "-m3d_g4_live", "12000" });
+
+		Assert.That(parsed.HasG4Pool, Is.True);
+		Assert.That(parsed.HasG4Live, Is.True);
+		Assert.That(parsed.G4Pool, Is.EqualTo(20000));
+		Assert.That(parsed.G4Live, Is.EqualTo(12000));
+		Assert.That(parsed.G4PerfError, Is.Null);
+	}
+
+	[Test]
+	public void Parse_G4PerfLiveAbovePool_IsError()
+	{
+		PerfArgs parsed = PerfArgs.Parse(new[] { "-m3d_g4_pool", "10000", "-m3d_g4_live", "20000" });
+
+		Assert.That(parsed.G4PerfError, Does.Contain("exceeds"));
+	}
+
+	[Test]
+	public void Parse_G4PerfLiveOnlyAboveDefaultPool_IsError()
+	{
+		PerfArgs parsed = PerfArgs.Parse(new[] { "-m3d_g4_live", "20000" });
+
+		Assert.That(parsed.G4PerfError, Does.Contain("exceeds"));
+	}
+
+	[Test]
+	public void Parse_G4PerfPoolAboveMax_IsError()
+	{
+		PerfArgs parsed = PerfArgs.Parse(new[] { "-m3d_g4_pool", "200001", "-m3d_g4_live", "200001" });
+
+		Assert.That(parsed.G4PerfError, Does.Contain("exceeds max"));
+	}
+
+	[Test]
+	public void Parse_G4PerfPoolAtMax_IsAccepted()
+	{
+		PerfArgs parsed = PerfArgs.Parse(new[] { "-m3d_g4_pool", "200000", "-m3d_g4_live", "200000" });
+
+		Assert.That(parsed.G4Pool, Is.EqualTo(200000));
+		Assert.That(parsed.G4Live, Is.EqualTo(200000));
+		Assert.That(parsed.G4PerfError, Is.Null);
+	}
+
+	[Test]
+	public void Parse_G4PerfInvalidValues_AreErrors()
+	{
+		Assert.That(PerfArgs.Parse(new[] { "-m3d_g4_pool", "abc" }).G4PerfError, Is.Not.Null);
+		Assert.That(PerfArgs.Parse(new[] { "-m3d_g4_pool", "0" }).G4PerfError, Is.Not.Null);
+		Assert.That(PerfArgs.Parse(new[] { "-m3d_g4_live", "-5" }).G4PerfError, Is.Not.Null);
+		Assert.That(PerfArgs.Parse(new[] { "-m3d_g4_pool" }).G4PerfError, Is.Not.Null);
+		Assert.That(PerfArgs.Parse(new[] { "-m3d_g4_pool", "20000", "-m3d_live", "1" }).G4PerfError, Is.Null);
+	}
+
 	private static string FormatLoggedForce(
 		bool hasForcePass,
 		bool hasFieldCollect,

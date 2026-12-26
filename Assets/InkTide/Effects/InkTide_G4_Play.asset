@@ -204,7 +204,7 @@ MonoBehaviour:
     alignmentRadius: 3
     cohesionRadius: 3
     interGroupSeparationMultiplier: 1
-    separationWeight: 3
+    separationWeight: 2
     alignmentWeight: 0.8
     cohesionWeight: 0.6
     cruise: 6
@@ -249,7 +249,7 @@ MonoBehaviour:
     alignmentRadius: 3
     cohesionRadius: 3
     interGroupSeparationMultiplier: 1
-    separationWeight: 3
+    separationWeight: 2
     alignmentWeight: 0.8
     cohesionWeight: 0.6
     cruise: 8
